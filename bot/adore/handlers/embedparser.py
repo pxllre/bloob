@@ -1033,8 +1033,13 @@ class EmbedParser:
                     return await channel.send(view=view, allowed_mentions=allowed, reference=reference)
                 else:
                     embed, view, content, _ = result
+                    # A code with only `message:` and buttons builds an empty embed, which Discord refuses.
                     return await channel.send(
-                        content=content, embed=embed, view=view, allowed_mentions=allowed, reference=reference
+                        content=content,
+                        embed=embed if self.hasembed(embed) else None,
+                        view=view,
+                        allowed_mentions=allowed,
+                        reference=reference,
                     )
             else:
                 # Plain text - use variable replacement
@@ -1105,7 +1110,9 @@ class EmbedParser:
                     payload = {"view": view}
                 else:
                     embed, view, content, _ = result
-                    payload = {"content": content, "embed": embed}
+                    payload = {"content": content}
+                    if self.hasembed(embed):
+                        payload["embed"] = embed
                     # Only pass view if it's not None
                     if view:
                         payload["view"] = view
