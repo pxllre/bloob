@@ -76,47 +76,14 @@ class OverflowMenu(discord.ui.Item):
         return {"type": 25, "groups": [{"components": [i.to_component_dict() for i in self.items]}]}
 
 
-class SectionV2(discord.ui.Item):
-    """Discord's Section V2 (component 29): text with an accessory in front and one behind.
-    discord.py doesn't have it yet."""
-
-    def __init__(self, *texts: discord.ui.TextDisplay, leading: discord.ui.Item, trailing: discord.ui.Item) -> None:
-        super().__init__()
-        self.texts = list(texts)
-        self.leading = leading
-        self.trailing = trailing
-        for child in (*self.texts, leading, trailing):
-            child._parent = self
-
-    @property
-    def type(self) -> discord.ComponentType:
-        return discord.enums.try_enum(discord.ComponentType, 29)
-
-    @property
-    def _total_count(self) -> int:
-        return 1 + sum(child._total_count for child in (*self.texts, self.leading, self.trailing))
-
-    def _has_children(self) -> bool:
-        return True
+class MenuRow(discord.ui.ActionRow):
+    """An action row that also hands its OverflowMenu's items to the view (discord.py's row doesn't look inside)."""
 
     def walk_children(self):
-        for child in (*self.texts, self.leading, self.trailing):
+        for child in self.children:
             yield child
             if child._has_children():
                 yield from child.walk_children()
-
-    def _update_view(self, view) -> None:
-        super()._update_view(view)
-        for child in (*self.texts, self.leading, self.trailing):
-            child._update_view(view)
-
-    def to_component_dict(self) -> dict:
-        return {
-            "type": 29,
-            "components": [t.to_component_dict() for t in self.texts],
-            "leading_accessory": self.leading.to_component_dict(),
-            "trailing_accessory": self.trailing.to_component_dict(),
-        }
 
 
 class UserInfoView(discord.ui.LayoutView):
@@ -267,13 +234,13 @@ class UserInfoView(discord.ui.LayoutView):
         if self.show_history:
             items.append(self._make_tab_item("history", "History"))
 
-        avatar = discord.ui.Thumbnail(self.target.display_avatar.url)
-        thumb = avatar.to_component_dict
-        avatar.to_component_dict = lambda: {**thumb(), "size": 4}  # ThumbnailSize.SMALL
-
         container = discord.ui.Container(accent_colour=self.accent_colour)
+        container.add_item(MenuRow(OverflowMenu(items)))
         container.add_item(
-            SectionV2(discord.ui.TextDisplay(self._header_text()), leading=avatar, trailing=OverflowMenu(items))
+            discord.ui.Section(
+                discord.ui.TextDisplay(self._header_text()),
+                accessory=discord.ui.Thumbnail(self.target.display_avatar.url),
+            )
         )
         container.add_item(discord.ui.Separator())
         container.add_item(discord.ui.TextDisplay(self._build_info_body()))
