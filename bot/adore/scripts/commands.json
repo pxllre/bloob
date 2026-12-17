@@ -1,5 +1,5 @@
 {
-  "total_commands": 116,
+  "total_commands": 117,
   "total_subcommands": 582,
   "categories": {
     "server_setup": [
@@ -7621,6 +7621,18 @@
       }
     ],
     "info": [
+      {
+        "name": "dashboard",
+        "description": "Open bloob's dashboard inside Discord",
+        "syntax": "/dashboard",
+        "example": "/dashboard",
+        "aliases": [],
+        "permission": "none",
+        "is_group": false,
+        "subcommands": [],
+        "full_name": "dashboard",
+        "file": "dashboard.py"
+      },
       {
         "name": "help",
         "description": "View extended help for commands",

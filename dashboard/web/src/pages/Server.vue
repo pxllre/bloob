@@ -24,7 +24,7 @@ import Security from '../components/Security.vue'
 import ServerSettings from '../components/ServerSettings.vue'
 import Tickets from '../components/Tickets.vue'
 import VoiceMaster from '../components/VoiceMaster.vue'
-import { avatarUrl, logout, me } from '../session.ts'
+import { avatarUrl, inActivity, logout, me } from '../session.ts'
 import { keep, peek } from '../cache.ts'
 import { toast } from '../toast.ts'
 
@@ -274,7 +274,7 @@ const WHO: Record<Visibility, string> = { everyone: 'everyone', member: 'members
             <a href="https://cmds.bloob.lol" target="_blank" rel="noopener" class="aitem" role="menuitem" style="--i: 3">Commands</a>
             <a href="https://discord.gg/cupi" target="_blank" rel="noopener" class="aitem" role="menuitem" style="--i: 2">Support server</a>
             <hr />
-            <button type="button" class="aitem" role="menuitem" style="--i: 1" @click="logout">Log out</button>
+            <button v-if="!inActivity" type="button" class="aitem" role="menuitem" style="--i: 1" @click="logout">Log out</button>
           </div>
         </Transition>
         <button type="button" class="acard" :aria-expanded="menu" aria-haspopup="menu" @click="menu = canHover || !menu">

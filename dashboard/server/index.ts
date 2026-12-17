@@ -100,13 +100,12 @@ export function isActivityHost(host: string | undefined): boolean {
   return host.replace(/:\d+$/, '').toLowerCase() === ACTIVITY_HOST
 }
 
-// On activity.bloob.lol only the embedded Player, its Activity endpoints and static assets are reachable.
-const ACTIVITY_MUSIC_PATH = /^\/api\/guilds\/\d+\/music(?:\/(?:search|history))?$/
+// On activity.bloob.lol only the Activity's page, its endpoints, the API (Bearer token: the player and /dashboard's
+// whole dashboard) and static assets are reachable.
 
 export function isAllowedActivityPath(path: string): boolean {
   if (path === '/' || path === '/api/music/lyrics' || path === '/logo.png' || path === '/favicon.ico') return true
-  if (path.startsWith('/activity/') || path.startsWith('/assets/') || path.startsWith('/fonts/') || path.startsWith('/ingest/')) return true
-  return ACTIVITY_MUSIC_PATH.test(path)
+  return ['/activity/', '/api/', '/assets/', '/fonts/', '/ingest/'].some((p) => path.startsWith(p))
 }
 
 export const app = new Hono()

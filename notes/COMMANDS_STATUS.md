@@ -77,6 +77,7 @@ Tried `/antinuke config`, `/antiraid config` and `/confessions config` on a test
 | server | `/greet welcome\|leave\|boost …` `/role …\|stripstaff` |
 | utility | `/steal` `/snipe message\|edit\|reaction\|clear` `/embed create\|copy` |
 | context menus | Create Quote, Transcribe, Identify Song, Translate, OCR, Convert MP4 to GIF, Convert Image to GIF, Steal, Copy Embed (private reply, works as a user app too) |
+| dashboard | `/dashboard` (2026-12-18): opens bloob's Activity with the whole dashboard instead of the player. It leaves a 2-minute Redis note `activity:dashboard:<guild>:<user>` that the Activity takes through `/activity/mode`; without it (`/play`, Open player, App Launcher) the Activity is the player. Discord pictures go through the `/cdn` → `cdn.discordapp.com` URL mapping |
 | activity entry point | Launch (`PRIMARY_ENTRY_POINT`, type 4, created by Discord when Activities are enabled; preserved across global syncs by `sync_global` in `adore/events/ready.py` and counted in `tests/test_slash_budget.py`) |
 
 ### Small renames still needed in the done set (frees 6 slots)

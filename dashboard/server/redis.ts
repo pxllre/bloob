@@ -26,3 +26,17 @@ export function forgetKeys(...keys: string[]): Promise<void> {
     socket.on('close', () => resolve())
   })
 }
+
+// GETDEL: true when the key was there (the Activity's "open the dashboard" note from /dashboard, 2 minutes)
+export function takeKey(key: string): Promise<boolean> {
+  return new Promise((resolve) => {
+    let reply = ''
+    const socket = createConnection({ host: HOST, port: PORT }, () => {
+      socket.write((PASSWORD ? command('AUTH', PASSWORD) : '') + command('SELECT', DB) + command('GETDEL', key) + command('QUIT'))
+    })
+    socket.setTimeout(3000, () => socket.destroy())
+    socket.on('data', (chunk) => (reply += chunk.toString()))
+    socket.on('error', (err) => console.error('[dashboard] redis:', err.message))
+    socket.on('close', () => resolve(/^\$\d+\r\n/m.test(reply)))
+  })
+}

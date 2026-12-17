@@ -4,6 +4,8 @@ import { forget } from './cache.ts'
 export type Me = { id: string; username: string; name: string | null; avatar: string | null }
 
 export const me = ref<Me | null>(null)
+// the dashboard inside bloob's Discord Activity (/dashboard): signed in through Discord, so there's no Log out
+export const inActivity = new URLSearchParams(location.search).has('frame_id')
 
 let loading: Promise<Me | null> | null = null
 

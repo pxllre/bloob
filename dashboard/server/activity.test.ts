@@ -127,24 +127,14 @@ describe('Activity host routing', () => {
     assert.equal(isAllowedActivityPath('/ingest/static/array.js'), true)
     assert.equal(isAllowedActivityPath('/ingest/e/'), true)
 
-    assert.equal(isAllowedActivityPath('/api/guilds/12345/music/settings'), false)
-    assert.equal(isAllowedActivityPath('/api/guilds'), false)
-    assert.equal(isAllowedActivityPath('/api/me'), false)
+    assert.equal(isAllowedActivityPath('/api/guilds/12345/music/settings'), true)
+    assert.equal(isAllowedActivityPath('/api/guilds'), true)
+    assert.equal(isAllowedActivityPath('/api/me'), true)
     assert.equal(isAllowedActivityPath('/auth/login'), false)
     assert.equal(isAllowedActivityPath('/server/12345'), false)
     assert.equal(isAllowedActivityPath('/index.html'), false)
 
     // Blocked dashboard routes return 404 on activity.bloob.lol
-    const blockedApi = await app.request('http://activity.bloob.lol/api/guilds', {
-      headers: { host: 'activity.bloob.lol' }
-    })
-    assert.equal(blockedApi.status, 404)
-
-    const blockedSettings = await app.request('http://activity.bloob.lol/api/guilds/12345/music/settings', {
-      headers: { host: 'activity.bloob.lol' }
-    })
-    assert.equal(blockedSettings.status, 404)
-
     const blockedLogin = await app.request('http://activity.bloob.lol/auth/login', {
       headers: { host: 'activity.bloob.lol' }
     })

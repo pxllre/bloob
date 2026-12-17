@@ -27,7 +27,7 @@ Bloob is a discord.py 2.7 bot (Python 3.11, Postgres, Redis). This repo has two 
 
 ## Slash commands
 
-- Discord allows **100** top-level slash commands; the user's cap is **99**. 79 are in use (2026-12-07: 78 slash + 1 Activity Entry Point command preserved by `sync_global` in `events/ready.py`) and the
+- Discord allows **100** top-level slash commands; the user's cap is **99**. 80 are in use (2026-12-18: 79 slash + 1 Activity Entry Point command preserved by `sync_global` in `events/ready.py`) and the
   planned layout in `notes/COMMANDS_STATUS.md` uses about 95. Don't add a top-level command without checking that budget:
   `uv run pytest -s tests/test_slash_budget.py` prints the count and fails above 99. Put new commands in an existing group or a catch-all
   (`/utility`, `/lookup`, `/search`, `/media`, `/game`).

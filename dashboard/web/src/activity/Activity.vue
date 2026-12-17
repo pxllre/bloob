@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { Common, DiscordSDK, Events, Orientation, type EventPayloadData } from '@discord/embedded-app-sdk'
+import { Common, DiscordSDK, Events, Orientation, patchUrlMappings, type EventPayloadData } from '@discord/embedded-app-sdk'
 import { identify } from './posthog.ts'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { RouterView, useRouter } from 'vue-router'
 import Player from '../components/Player.vue'
 
-type Status = 'loading' | 'ready' | 'no_guild' | 'forbidden' | 'auth_error'
+type Status = 'loading' | 'ready' | 'dashboard' | 'no_guild' | 'forbidden' | 'auth_error'
 
 const DASHBOARD_URL = 'https://dash.bloob.lol'
 
@@ -32,6 +33,29 @@ let sdk: DiscordSDK | null = null
 let onLayout: ((ev: EventPayloadData<Events.ACTIVITY_LAYOUT_MODE_UPDATE>) => void) | null = null
 let onOrientation: ((ev: EventPayloadData<Events.ORIENTATION_UPDATE>) => void) | null = null
 let restoreFetch: typeof fetch | null = null
+const router = useRouter()
+
+// the whole dashboard (from /dashboard): its requests carry the Activity's token, Discord's pictures come through the
+// /cdn URL mapping (Developer Portal), and links to other sites open through Discord's "leaving Discord" prompt
+function openFullDashboard(token: string, guild: string) {
+  patchUrlMappings([{ prefix: '/cdn', target: 'cdn.discordapp.com' }], { patchSrcAttributes: true })
+  const patched = window.fetch.bind(window)
+  window.fetch = ((input: RequestInfo | URL, init?: RequestInit) => {
+    const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url
+    if (!url.startsWith('/')) return patched(input, init)
+    const headers = new Headers(init?.headers ?? (input instanceof Request ? input.headers : undefined))
+    headers.set('Authorization', `Bearer ${token}`)
+    return patched(input, { ...init, headers })
+  }) as typeof fetch
+  document.addEventListener('click', (ev) => {
+    const a = (ev.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null
+    if (!a || a.origin === location.origin) return
+    ev.preventDefault()
+    sdk?.commands.openExternalLink({ url: a.href }).catch(() => {})
+  })
+  router.push(`/server/${guild}`)
+  status.value = 'dashboard'
+}
 
 function base64Url(bytes: Uint8Array): string {
   let s = ''
@@ -226,6 +250,11 @@ async function boot() {
     const pic = u.avatar ? `https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.png?size=64` : `https://cdn.discordapp.com/embed/avatars/${Number((BigInt(u.id) >> 22n) % 6n)}.png`
     me.value = { name: u.global_name || u.username, avatar: `/activity/img?u=${encodeURIComponent(pic)}` }
 
+    const mode = (await fetch(`/activity/mode?guild=${sdk.guildId}`, { headers: { Authorization: `Bearer ${data.token}` } })
+      .then((r) => r.json())
+      .catch(() => null)) as { dashboard?: boolean } | null
+    if (mode?.dashboard) return openFullDashboard(data.token, sdk.guildId)
+
     if (sdk.channelId) {
       sdk.commands
         .getChannel({ channel_id: sdk.channelId })
@@ -284,7 +313,8 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="actroot" :class="{ pip: mini, portrait: isPortrait }">
+  <RouterView v-if="status === 'dashboard'" />
+  <div v-else class="actroot" :class="{ pip: mini, portrait: isPortrait }">
     <div v-if="previewMode && !isPip" class="actpreviewbar">
       <span>Preview</span>
       <button type="button" :class="{ on: status === 'ready' && !isPip && !isPortrait }" @click="status = 'ready'; isPip = false; isPortrait = false">Focused</button>

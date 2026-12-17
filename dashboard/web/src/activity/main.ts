@@ -1,4 +1,5 @@
 import { createApp, h } from 'vue'
+import { createMemoryHistory, createRouter } from 'vue-router'
 import '../styles.css'
 import './fonts.css'
 import './activity.css'
@@ -8,4 +9,13 @@ import { loadPostHog } from './posthog.ts'
 
 loadPostHog()
 
-createApp({ render: () => [h(Activity), h(Toasts)] }).mount('#app')
+// /dashboard opens the whole dashboard here; the address bar stays as Discord set it (frame_id and the rest)
+const router = createRouter({
+  history: createMemoryHistory(),
+  routes: [
+    { path: '/', component: () => import('../pages/Home.vue') },
+    { path: '/server/:id/:page?/:sub?', component: () => import('../pages/Server.vue') }
+  ]
+})
+
+createApp({ render: () => [h(Activity), h(Toasts)] }).use(router).mount('#app')

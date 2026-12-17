@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { defaultBanner } from '../art.ts'
-import { avatarUrl, logout, me } from '../session.ts'
+import { avatarUrl, inActivity, logout, me } from '../session.ts'
 import { keep, peek } from '../cache.ts'
 import { toast } from '../toast.ts'
 
@@ -84,7 +84,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
       <div class="me">
         <img :src="avatarUrl(me)" alt="" class="av" />
         <span>{{ me.username }}</span>
-        <button class="pill sm" @click="logout">Log out</button>
+        <button v-if="!inActivity" class="pill sm" @click="logout">Log out</button>
       </div>
     </header>
 

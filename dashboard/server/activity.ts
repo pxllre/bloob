@@ -1,5 +1,6 @@
 import { Hono } from 'hono'
-import { CLIENT_ID, exchangeActivityToken } from './auth.ts'
+import { CLIENT_ID, exchangeActivityToken, getSession } from './auth.ts'
+import { takeKey } from './redis.ts'
 
 // Discord's Activity proxy blocks requests to external hosts, so covers and avatars go through /activity/img.
 // Only exact music artwork CDNs and Discord's CDN are allowed over https, with no redirects off the allowlist.
@@ -146,6 +147,14 @@ export const activity = new Hono()
 activity.get('/config', (c) => c.json({ clientId: CLIENT_ID }))
 
 activity.post('/token', exchangeActivityToken)
+
+// /dashboard leaves a note for whoever ran it; with it the Activity shows the whole dashboard, without it the player
+activity.get('/mode', async (c) => {
+  const session = getSession(c)
+  const guild = c.req.query('guild') ?? ''
+  if (!session || !/^\d+$/.test(guild)) return c.json({ dashboard: false })
+  return c.json({ dashboard: await takeKey(`activity:dashboard:${guild}:${session.id}`) })
+})
 
 activity.get('/img', async (c) => {
   const raw = c.req.query('u') ?? ''
