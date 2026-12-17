@@ -27,11 +27,10 @@ def _join_position(guild: discord.Guild | None, user: discord.abc.User) -> int |
 class MenuItem(discord.ui.Item):
     """A Menu Action Item (component 26) in an OverflowMenu. Clicking it sends an interaction like a button."""
 
-    def __init__(self, label: str, custom_id: str, callback, *, disabled: bool = False) -> None:
+    def __init__(self, label: str, custom_id: str, callback) -> None:
         super().__init__()
         self.label = label
         self.custom_id = custom_id
-        self.disabled = disabled
         self.callback = callback
 
     @property
@@ -46,7 +45,7 @@ class MenuItem(discord.ui.Item):
         return True
 
     def to_component_dict(self) -> dict:
-        return {"type": 26, "custom_id": self.custom_id, "label": self.label, "disabled": self.disabled}
+        return {"type": 26, "custom_id": self.custom_id, "label": self.label}
 
 
 class OverflowMenu(discord.ui.Item):
@@ -77,14 +76,47 @@ class OverflowMenu(discord.ui.Item):
         return {"type": 25, "groups": [{"components": [i.to_component_dict() for i in self.items]}]}
 
 
-class MenuRow(discord.ui.ActionRow):
-    """An action row that also hands its OverflowMenu's items to the view (discord.py's row doesn't look inside)."""
+class SectionV2(discord.ui.Item):
+    """Discord's Section V2 (component 29): text with an accessory in front and one behind.
+    discord.py doesn't have it yet."""
+
+    def __init__(self, *texts: discord.ui.TextDisplay, leading: discord.ui.Item, trailing: discord.ui.Item) -> None:
+        super().__init__()
+        self.texts = list(texts)
+        self.leading = leading
+        self.trailing = trailing
+        for child in (*self.texts, leading, trailing):
+            child._parent = self
+
+    @property
+    def type(self) -> discord.ComponentType:
+        return discord.enums.try_enum(discord.ComponentType, 29)
+
+    @property
+    def _total_count(self) -> int:
+        return 1 + sum(child._total_count for child in (*self.texts, self.leading, self.trailing))
+
+    def _has_children(self) -> bool:
+        return True
 
     def walk_children(self):
-        for child in self.children:
+        for child in (*self.texts, self.leading, self.trailing):
             yield child
             if child._has_children():
                 yield from child.walk_children()
+
+    def _update_view(self, view) -> None:
+        super()._update_view(view)
+        for child in (*self.texts, self.leading, self.trailing):
+            child._update_view(view)
+
+    def to_component_dict(self) -> dict:
+        return {
+            "type": 29,
+            "components": [t.to_component_dict() for t in self.texts],
+            "leading_accessory": self.leading.to_component_dict(),
+            "trailing_accessory": self.trailing.to_component_dict(),
+        }
 
 
 class UserInfoView(discord.ui.LayoutView):
@@ -104,8 +136,6 @@ class UserInfoView(discord.ui.LayoutView):
         self.guild = guild
         self.accent_colour = accent_colour
         self.show_history = show_history
-        self.active_tab = "info"
-        self.body_text = self._build_info_body()
         self._render()
 
     def _header_text(self) -> str:
@@ -216,42 +246,38 @@ class UserInfoView(discord.ui.LayoutView):
                     view=embeds.interaction_card("This panel isn't for you.", level="warn"),
                     ephemeral=True,
                 )
-            self.active_tab = tab_key
-            if tab_key == "info":
-                self.body_text = self._build_info_body()
-            elif tab_key == "level":
-                self.body_text = await self._build_level_body()
+            if tab_key == "level":
+                body = await self._build_level_body()
             elif tab_key == "names":
-                self.body_text = await self._build_names_body()
-            elif tab_key == "history":
-                self.body_text = await self._build_history_body()
-            self._render()
-            await interaction.response.edit_message(view=self)
+                body = await self._build_names_body()
+            else:
+                body = await self._build_history_body()
+            card = discord.ui.LayoutView()
+            card.add_item(
+                discord.ui.Container(discord.ui.TextDisplay(f"### {label}\n{body}"), accent_colour=self.accent_colour)
+            )
+            await interaction.response.send_message(
+                view=card, ephemeral=True, allowed_mentions=discord.AllowedMentions.none()
+            )
 
-        return MenuItem(label, f"userinfo:{tab_key}", _callback, disabled=self.active_tab == tab_key)
+        return MenuItem(label, f"userinfo:{tab_key}", _callback)
 
     def _render(self) -> None:
-        self.clear_items()
-        container = discord.ui.Container(accent_colour=self.accent_colour)
-
-        section = discord.ui.Section(
-            discord.ui.TextDisplay(self._header_text()),
-            accessory=discord.ui.Thumbnail(self.target.display_avatar.url),
-        )
-        container.add_item(section)
-        container.add_item(discord.ui.Separator())
-        container.add_item(discord.ui.TextDisplay(self.body_text))
-        container.add_item(discord.ui.TextDisplay(self._footer_text()))
-
-        items = [
-            self._make_tab_item("info", "Info"),
-            self._make_tab_item("level", "Level"),
-            self._make_tab_item("names", "Names"),
-        ]
+        items = [self._make_tab_item("level", "Level"), self._make_tab_item("names", "Names")]
         if self.show_history:
             items.append(self._make_tab_item("history", "History"))
-        container.add_item(MenuRow(OverflowMenu(items)))
 
+        avatar = discord.ui.Thumbnail(self.target.display_avatar.url)
+        thumb = avatar.to_component_dict
+        avatar.to_component_dict = lambda: {**thumb(), "size": 4}  # ThumbnailSize.SMALL
+
+        container = discord.ui.Container(accent_colour=self.accent_colour)
+        container.add_item(
+            SectionV2(discord.ui.TextDisplay(self._header_text()), leading=avatar, trailing=OverflowMenu(items))
+        )
+        container.add_item(discord.ui.Separator())
+        container.add_item(discord.ui.TextDisplay(self._build_info_body()))
+        container.add_item(discord.ui.TextDisplay(self._footer_text()))
         self.add_item(container)
 
 
