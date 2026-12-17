@@ -10,7 +10,7 @@ dependencies = [
     "discord.py[voice] @ git+https://github.com/Rapptz/discord.py.git@026a882d526f04421c05951a91ada237a05d287c",
     # E2EE voice (DAVE). davey 0.2 needs prepare_transition/execute_transition calls this discord.py never makes,
     # so the key never activates and listeners hear silence. Keep below 0.2 until discord.py calls them.
-    "davey>=0.1.7,<0.2",
+    "davey>=0.2.1,<0.3",
     "jishaku>=2.5.0",
     # Environment & configuration
     "python-dotenv>=1.0.0",
@@ -19,12 +19,12 @@ dependencies = [
     "redis>=5.0.0",
     # HTTP & networking
     "aiohttp>=3.9.0",
-    "curl_cffi>=0.7.0",
+    "curl_cffi>=0.17.1",
     # Internal API
-    "fastapi>=0.115.0",
-    "uvicorn>=0.30.0",
+    "fastapi>=0.168.0",
+    "uvicorn>=0.57.0",
     # Telemetry
-    "posthog>=7.0.0",
+    "posthog>=8.17.0",
     # Images
     "Pillow>=10.0.0",
     "imageio>=2.31.0",
@@ -40,7 +40,7 @@ dependencies = [
     # Utilities
     "geopy>=2.4.0",
     # Media (yt-dlp: music playback and link lookups in services/music_sources.py)
-    "yt-dlp>=2024.0.0",
+    "yt-dlp>=2026.12.12",
     "shazamio>=0.8.0",
     # Text
     "uwuify>=1.2.0",
@@ -51,7 +51,7 @@ dependencies = [
 dev = [
     "pytest>=7.4.0",
     "pytest-asyncio>=0.21.0",
-    "ruff>=0.14.0",
+    "ruff>=0.17.7",
     "pre-commit>=3.7.0",
 ]
 
