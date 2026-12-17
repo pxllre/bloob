@@ -12,6 +12,7 @@ from utils.role_colors import (
     format_color_message,
     has_gradient_colors,
     parse_role_colors,
+    pick_role_color,
 )
 from utils.setup import hybrid
 
@@ -675,20 +676,22 @@ class Role(commands.Cog):
     @role.group(
         name="color",
         description="Change a role's color",
-        syntax="{prefix}role color (role) (color)",
-        example="{prefix}role color member #ff0000",
+        syntax="{prefix}role color (role)",
+        example="/role color set member",
         permission="manage_roles",
         bot="manage_roles",
         invoke_without_command=True,
         fallback="set",
     )
-    @app_commands.describe(role="Role to change color", hex_color="New color hex code")
-    async def role_color(self, ctx: commands.Context, role: discord.Role = None, hex_color: str = None):
+    @app_commands.describe(role="Role to change color (Discord's color picker opens)")
+    async def role_color(self, ctx: commands.Context, role: discord.Role = None):
         if ctx.invoked_subcommand is not None:
             return
 
-        if not role or not hex_color:
+        if not role:
             return await ctx.invoke(self.bot.get_command("help"), command="role color")
+        if not ctx.interaction:
+            return await embeds.warn(ctx, "Use **/role color set**: colors are picked in Discord's color picker")
 
         result = await self.bot.find.role(ctx.guild, role)
         if not result.found:
@@ -698,6 +701,12 @@ class Role(commands.Cog):
 
         if not await self._can_edit_role(ctx, role):
             return
+
+        hex_color = await pick_role_color(ctx, role)
+        if not hex_color:
+            if ctx.interaction.response.is_done():
+                return
+            return await embeds.warn(ctx, "Discord's **color picker** couldn't open, try again later")
 
         colors, error = await parse_role_colors(self.bot.find, hex_color)
         if error:
@@ -720,61 +729,6 @@ class Role(commands.Cog):
             ctx,
             format_color_message(role, primary.hex, secondary.hex if secondary else None),
         )
-
-    @role_color.command(
-        name="gradient",
-        description="Set a gradient color for a role",
-        syntax="{prefix}role color gradient (color) (second color) (role)",
-        example="{prefix}role color gradient #ffffff #000001 BigMoneyBoss",
-        permission="manage_roles",
-        bot="manage_roles",
-    )
-    @app_commands.describe(
-        color1="The first gradient color",
-        color2="The second gradient color",
-        role="Role to change",
-    )
-    async def role_color_gradient(
-        self,
-        ctx: commands.Context,
-        color1: str = None,
-        color2: str = None,
-        *,
-        role: discord.Role = None,
-    ):
-        if not color1 or not color2 or not role:
-            return await ctx.invoke(self.bot.get_command("help"), command="role color gradient")
-
-        if not has_gradient_colors(ctx.guild):
-            return await embeds.warn(
-                ctx,
-                "This server doesn't have **gradient role colors** unlocked (requires the Enhanced Role Styles perk)",
-            )
-
-        primary = await self.bot.find.color(color1)
-        if not primary.found:
-            return await embeds.warn(ctx, primary.error)
-
-        secondary = await self.bot.find.color(color2)
-        if not secondary.found:
-            return await embeds.warn(ctx, secondary.error)
-
-        result = await self.bot.find.role(ctx.guild, role)
-        if not result.found:
-            return await embeds.warn(ctx, result.error)
-
-        role = result.result
-
-        if not await self._can_edit_role(ctx, role):
-            return
-
-        await apply_role_color(
-            role,
-            primary.value,
-            secondary.value,
-            reason=f"Gradient color changed by {ctx.author}",
-        )
-        return await embeds.success(ctx, format_color_message(role, primary.hex, secondary.hex))
 
     @role.command(
         name="icon",

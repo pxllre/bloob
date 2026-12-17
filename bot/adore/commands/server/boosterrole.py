@@ -25,6 +25,7 @@ from utils.role_colors import (
     apply_role_color,
     has_gradient_colors,
     parse_role_colors,
+    pick_role_color,
 )
 from utils.setup import hybrid
 
@@ -569,21 +570,25 @@ class BoosterRole(commands.Cog):
     @boosterrole.command(
         name="color",
         description="Get your own custom booster color role",
-        syntax="{prefix}boosterrole color (color) [second color] [name]",
-        example="{prefix}boosterrole color #ff5733 #000001 Cool Role",
+        syntax="{prefix}boosterrole color [name]",
+        example="/boosterrole color Cool Role",
         permission="none",
         bot="manage_roles",
     )
-    @app_commands.describe(
-        color="Hex code or color name",
-        second_color="Second color for a gradient",
-        name="Name for your role (a new role defaults to your name)",
-    )
-    async def boosterrole_color(self, ctx: commands.Context, color: str, second_color: str = None, *, name: str = None):
+    @app_commands.describe(name="Name for your role (a new role defaults to your name)")
+    async def boosterrole_color(self, ctx: commands.Context, *, name: str = None):
         if not await self.is_booster(ctx.author):
             return await embeds.warn(ctx, "You must be a **server booster** to use this command")
+        if not ctx.interaction:
+            return await embeds.warn(ctx, "Use **/boosterrole color**: colors are picked in Discord's color picker")
 
-        colors, error = await parse_role_colors(self.bot.find, f"{color} {second_color or ''}")
+        color = await pick_role_color(ctx, await self.get_member_booster_role(ctx.author))
+        if not color:
+            if ctx.interaction.response.is_done():
+                return
+            return await embeds.warn(ctx, "Discord's **color picker** couldn't open, try again later")
+
+        colors, error = await parse_role_colors(self.bot.find, color)
         if error:
             return await embeds.warn(ctx, error)
         primary, secondary = colors
