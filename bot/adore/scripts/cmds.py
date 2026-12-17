@@ -19,13 +19,14 @@ The scan never imports discord.py, so it runs anywhere with plain Python.
 It writes the result to two places so both the bot and the website stay in sync:
 
   - adore/scripts/commands.json              (canonical output)
-  - tools/bloop/src/data/commands.json       (consumed by the website commands page)
+  - $BLOOP_COMMANDS_JSON, when set            (the website's copy: bloob-status's tools/bloop/src/data/commands.json)
 
 Usage:  python3 adore/scripts/cmds.py
 """
 
 import ast
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -736,7 +737,7 @@ def main() -> None:
     project_root = script_dir.parent
     commands_dir = project_root / "commands"
     output_file = script_dir / "commands.json"
-    bloop_output = project_root.parent / "tools" / "bloop" / "src" / "data" / "commands.json"
+    bloop_path = os.environ.get("BLOOP_COMMANDS_JSON", "")
 
     print("=" * 60)
     print("Command Documentation Generator")
@@ -782,7 +783,10 @@ def main() -> None:
     output_file.write_text(payload, encoding="utf-8")
     print(f"\nOutput saved to: {output_file}")
 
-    # Mirror the sectioned format into tools/bloop so the web commands page stays in sync.
+    # Mirror the sectioned format into the website's copy so its commands page stays in sync.
+    if not bloop_path:
+        return
+    bloop_output = Path(bloop_path)
     try:
         bloop_output.parent.mkdir(parents=True, exist_ok=True)
         bloop_payload = json.dumps(build_bloop_sections(ordered_categories), separators=(",", ":"), ensure_ascii=False)
