@@ -65,7 +65,7 @@ function onMove(e: PointerEvent) {
           <b>Average {{ fmt(Math.round(avg)) }}</b>
         </div>
         <i v-if="hover !== null && kind === 'lines'" class="vline" :style="{ left: `${((hover + 0.5) / days.length) * 100}%` }" />
-        <div v-if="hover !== null" class="tip" :style="{ left: `${((hover + 0.5) / days.length) * 100}%` }">
+        <div v-if="hover !== null" class="tip" :style="{ left: `clamp(70px, ${((hover + 0.5) / days.length) * 100}%, calc(100% - 70px))` }">
           <span>{{ long(days[hover]) }}</span>
           <template v-if="series.length === 1"><b>{{ fmt(series[0].values[hover]) }}</b></template>
           <span v-for="s in series" v-else :key="s.label" class="trow2"><i :style="{ background: s.color }" />{{ s.label }}<b>{{ fmt(s.values[hover]) }}</b></span>

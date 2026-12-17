@@ -464,4 +464,28 @@ async function toggleAdmins() {
   .bpwide { width: 104px; height: 44px; }
   .bpbar > span { font-size: 13px; }
 }
+@media (max-width: 600px) {
+  .bp { padding-bottom: 96px; }
+  .bpside { max-width: none; }
+  .bplabel { margin: 22px 0 10px; font-size: 16px; }
+  .bpcard { padding: 0 16px; }
+  .bprow { padding: 16px 0; }
+  .bpline { gap: 12px; }
+  .bpinput { height: 48px; }
+  .bptext { min-height: 120px; }
+  .bpfonts, .bpeffects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bptile { padding: 14px 8px 12px; min-height: 76px; justify-content: center; }
+  .bpdots { gap: 12px; }
+  .bpdot { width: 44px; height: 44px; }
+  .bpcustom { flex-wrap: nowrap; }
+  .bphex { flex: 1; width: auto; min-width: 0; }
+  .bppic { flex-wrap: wrap; row-gap: 10px; }
+  .bppic .m { flex: 1 1 100px; min-width: 0; margin-right: 0; }
+  .bppic .pill { height: 40px; }
+  .bpwide { width: 120px; height: 52px; }
+  .bpav { top: 76px; width: 80px; height: 80px; }
+  .bpinfo { padding: 50px 16px 18px; }
+  .bpbar { bottom: max(12px, env(safe-area-inset-bottom)); width: calc(100vw - 24px); padding: 8px 8px 8px 16px; gap: 8px; }
+  .bpbar .pill { height: 40px; }
+}
 </style>

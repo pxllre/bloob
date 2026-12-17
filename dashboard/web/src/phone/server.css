@@ -1,0 +1,81 @@
+/* phones: server pages (only rules inside @media (max-width: 900px) or narrower) */
+
+@media (max-width: 900px) {
+  /* Server page: owner rows, fake owner picker, activity tabs */
+  .row:has(.ownerpick) { flex-wrap: wrap; row-gap: 8px; }
+  .ownerpick { flex: 1 1 100%; min-width: 0; }
+  .ownerchip { display: flex; height: 44px; max-width: 100%; }
+  .ownername { flex: 1; min-width: 0; padding: 0 12px 0 8px; font-size: 14px; }
+  .ownerx { width: 44px; flex-shrink: 0; }
+  .ownermenu { left: 0; right: 0; width: auto; transform-origin: top left; }
+  .ownermenu .field { height: 44px; }
+  .ownermenu .picklist { max-height: 240px; }
+  .pickrow { height: 44px; }
+  .row.stack .tabs { display: flex; width: 100%; }
+  .row.stack .tabs button { flex: 1 0 auto; justify-content: center; padding: 0 12px; height: 40px; font-size: 13px; }
+  .row.stack .tabs .hl { height: 40px; }
+  .chip { max-width: 100%; height: 34px; }
+  .chip > :not(img):not(i) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* VoiceMaster: text and number boxes get their own line, bigger tap targets */
+  .row:has(.vmname), .row:has(.vmunit) { flex-wrap: wrap; row-gap: 8px; }
+  .field.vmname { width: 100%; flex: 1 1 100%; height: 44px; }
+  .field.vmbitrate { width: 84px; height: 44px; }
+  .vmunit { font-size: 14px; }
+  .shead.spread .pill.light { height: 40px; flex-shrink: 0; }
+  .ignname { flex: 1; }
+  .ignname, .userlink { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .userlink { min-width: 0; }
+  .row .iconbtn { width: 40px; height: 40px; }
+  .row:has(> .ignname, > .userlink) { min-height: 56px; }
+
+  /* Server Logs */
+  .logrow { gap: 4px; }
+  .logrow .rowend { gap: 0; }
+  .logrow .rowend .switch { margin-right: 6px; }
+  .logname { flex: 1; padding: 12px 0; }
+  .evchip { height: 38px; padding: 0 14px; font-size: 13px; }
+  .evlist { gap: 8px; }
+  .evmore { padding: 8px 10px; margin: 0 6px 8px; font-size: 13px; }
+  .evmain { padding-top: 16px; }
+
+  /* Music settings and the Player page's own volume row (not the Activity) */
+  .mu .row:has(.settingsvol) { flex-wrap: wrap; row-gap: 6px; }
+  .mu .settingsvol { width: 100%; flex: 1 1 100%; }
+  .mu .settingsvol span { width: 44px; font-size: 13px; }
+  .mu:not(.embedded) input[type=range] { height: 28px; }
+  .mu:not(.embedded) input[type=range]::-webkit-slider-runnable-track { height: 6px; }
+  .mu:not(.embedded) input[type=range]::-webkit-slider-thumb { width: 20px; height: 20px; margin-top: -7px; opacity: 1; }
+  .mu:not(.embedded) input[type=range]::-moz-range-thumb { width: 20px; height: 20px; opacity: 1; }
+  .mu .switch { width: 48px; height: 28px; }
+
+  /* Player page: roomy cover, big controls spread across the width, finger-sized rows */
+  .mu:not(.embedded) { gap: 12px; }
+  .mu:not(.embedded) .muplayer { padding: 18px 16px 16px; border-radius: 24px; }
+  .mu:not(.embedded) .mucover { width: min(300px, 76vw); }
+  .mu:not(.embedded) .mumeta h2 { font-size: 22px; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .mu:not(.embedded) .muartist { font-size: 15px; }
+  .mu:not(.embedded) .mucontrols { justify-content: space-between; gap: 0; margin-top: 10px; }
+  .mu:not(.embedded) .muic { width: 48px; height: 48px; }
+  .mu:not(.embedded) .muic svg { width: 24px; height: 24px; }
+  .mu:not(.embedded) .muplay { width: 68px; height: 68px; }
+  .mu:not(.embedded) .mubottom { gap: 8px; margin-top: 10px; }
+  .mu:not(.embedded) .muwhere { display: flex; justify-content: space-between; align-items: center; }
+  .mu:not(.embedded) .linkbtn { padding: 10px 0 10px 16px; margin: -10px 0; }
+  .mu:not(.embedded) .mutrigger { height: 52px; }
+  .mu:not(.embedded) .murow { min-height: 60px; padding: 6px 4px; gap: 10px; }
+  .mu:not(.embedded) .mux, .mu:not(.embedded) .muicbtn { width: 40px; height: 40px; }
+  .mu:not(.embedded) .muhead { padding: 0 4px; }
+  .mu:not(.embedded) .muhead .pill.sm { height: 40px; }
+  .mu:not(.embedded) .mutabs { margin-top: 2px; }
+  .mu:not(.embedded) .mutabs .tabs { width: 100%; display: flex; }
+  .mu:not(.embedded) .mutabs .tabs button { flex: 1; justify-content: center; height: 40px; }
+  .mumodal { padding: 10px 10px 0; align-items: flex-start; }
+  .mumodalbox { max-height: calc(100dvh - 20px); border-radius: 22px; }
+  .mumodalbody { overscroll-behavior: contain; }
+  .mumodalbox .murow { min-height: 60px; padding: 6px 4px; }
+  .mumodalbox .muicbtn { width: 40px; height: 40px; }
+}
+@media (max-width: 600px) {
+  .mu:not(.embedded) .murow .mudur { display: none; }
+}

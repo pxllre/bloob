@@ -121,7 +121,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
           </span>
           <strong>{{ g.name }}</strong>
           <span class="role">{{ g.owner ? 'Owner' : g.manage ? 'Manager' : 'Member' }}</span>
-          <RouterLink v-if="g.added" :to="`/server/${g.id}`" class="pill">Open dashboard <span aria-hidden="true">→</span></RouterLink>
+          <RouterLink v-if="g.added" :to="`/server/${g.id}`" class="pill">Open <span class="long">dashboard </span><span aria-hidden="true">→</span></RouterLink>
           <a v-else :href="g.invite!" target="_blank" rel="noopener" class="pill">Add bloob <span aria-hidden="true">+</span></a>
         </li>
         <li v-if="!query && tab !== 'added'">

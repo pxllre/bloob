@@ -3,6 +3,10 @@ import { RouterView, createRouter, createWebHistory } from 'vue-router'
 import Toasts from './components/Toasts.vue'
 import { loadMe } from './session.ts'
 import './styles.css'
+import './phone/moderation.css'
+import './phone/community.css'
+import './phone/tickets.css'
+import './phone/server.css'
 
 const router = createRouter({
   history: createWebHistory(),

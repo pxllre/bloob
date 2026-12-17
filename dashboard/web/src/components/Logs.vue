@@ -225,7 +225,7 @@ const hex = (n: number) => (n ? `#${n.toString(16).padStart(6, '0')}` : 'var(--m
     <p class="m slead">Each channel gets the events you pick. One channel can carry any mix.</p>
     <div class="shead spread">
       <h2>Log channels <span class="hcount">{{ data.groups.length }}</span></h2>
-      <button type="button" class="pill light" @click="openAdd"><Icon name="plus" />Add log channel</button>
+      <button type="button" class="pill light" @click="openAdd"><Icon name="plus" />Add channel</button>
     </div>
     <div v-if="!data.groups.length" class="box empty">
       <span class="eicon"><Icon name="logs" /></span>

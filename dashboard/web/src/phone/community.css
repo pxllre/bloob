@@ -1,0 +1,88 @@
+/* phones: community pages (only rules inside @media (max-width: 900px) or narrower) */
+
+@media (max-width: 900px) {
+  /* setting rows inside the cards of Confessions, Greetings, Birthdays, Levels */
+  .box.gcard { padding: 0 16px; }
+  .box.gcard .grow { padding: 16px 0; }
+  .box.gcard .grow.gline:not(:has(> .switch:last-child)) { flex-direction: column; align-items: stretch; gap: 12px; }
+  .box.gcard .grow.gline:has(> .switch:last-child) { gap: 14px; }
+  .box.gcard .grow .crowhead { flex-direction: column; align-items: stretch; gap: 10px; }
+  .box.gcard .grow .crowhead > .pill { align-self: flex-start; }
+  .box.gcard .grow.gline > .pill, .box.gcard .grow.gline > .toggle { align-self: flex-start; }
+  .box.gcard .grow.gline > .sel { align-self: stretch; margin-left: 0; }
+  .box.gcard .grow.gline > .sel .selbtn { width: 100%; justify-content: space-between; }
+  .box.gcard .crowhead { gap: 12px; }
+  .box.gcard .gsel .selbtn { height: 48px; }
+  .box.gcard .gnum { flex-wrap: wrap; }
+  .box.gcard .gnum .field { height: 44px; font-size: 16px; }
+  .box.gcard .gsuggest { min-width: 0; width: 100%; max-width: 100%; }
+
+  /* message editors */
+  .gwrite .gtext { min-height: 140px; font-size: 16px; padding: 12px; }
+  .gtools { gap: 8px 12px; }
+  .gtools .m { flex: 1 1 100%; margin-right: 0; }
+  .gtools a, .gtools button { min-height: 40px; display: inline-flex; align-items: center; }
+  .cvars, .lvars { gap: 8px; }
+  .cvar { padding: 5px 9px; }
+  .lvar { padding: 8px 11px; font-size: 13px; }
+  .cpreview, .bpreview { padding: 12px; }
+
+  /* footers: full-width buttons */
+  .gfoot { flex-direction: column; align-items: stretch; gap: 10px; }
+  .gfoot > span { margin-right: 0; }
+  .gfoot .pill { width: 100%; height: 44px; justify-content: center; }
+  .gwarn { align-items: flex-start; }
+
+  /* greetings: tap target and summary */
+  .gcard .gsum { min-height: 64px; gap: 10px; }
+  .gcard .gsumtext small { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; }
+  .ghead { margin-top: 22px; }
+
+  /* section heads with buttons */
+  .csec, .lsec { margin-top: 22px; }
+
+  /* confession items */
+  .citem .cwhen { margin-left: 0; }
+  .ccontent { padding: 10px 12px 12px; font-size: 15px; }
+  .cauthor { padding: 10px 12px; }
+  .cacts { padding: 10px 12px 12px; gap: 8px; }
+  .cacts .pill { flex: 1 1 calc(50% - 4px); height: 40px; justify-content: center; }
+  .cpager .pill, .cpager button { min-height: 40px; }
+
+  /* lists as stacked cards: no header row */
+  .box .sthead.fcols3, .box .sthead.lbcols, .box .sthead.grantcols, .box .sthead.histcols { display: none; }
+  .box .strow.static.fcols3 { grid-template-columns: minmax(0, 1fr) 40px; row-gap: 4px; }
+  .box .strow.static.fcols3 > :nth-child(2) { grid-column: 1; grid-row: 2; }
+  .box .strow.static.fcols3 > :nth-child(1) { grid-row: 1; }
+  .box .strow.static.fcols3 > :nth-child(3) { grid-column: 2; grid-row: 1 / 3; }
+  .box .strow.static.trustcols { grid-template-columns: minmax(0, 1fr) 40px; row-gap: 6px; padding: 12px 14px; }
+  .box .strow.static.trustcols > :nth-child(1) { grid-column: 1; grid-row: 1; }
+  .box .strow.static.trustcols > :nth-child(2) { display: block; grid-column: 1; grid-row: 2; }
+  .box .strow.static.trustcols > :nth-child(3) { display: block; grid-column: 1; grid-row: 3; }
+  .box .strow.static.trustcols > :nth-child(4) { grid-column: 2; grid-row: 1 / 4; }
+  .box .strow.static.grantcols { grid-template-columns: minmax(0, 1fr) auto; row-gap: 6px; padding: 12px 14px; }
+  .box .strow.static.grantcols > :nth-child(2), .box .strow.static.grantcols > :nth-child(3) { display: block; grid-column: 1; }
+  .box .strow.static.grantcols > :nth-child(4) { grid-column: 2; grid-row: 1 / 4; height: 40px; }
+  .box .strow.static.histcols { grid-template-columns: minmax(0, 1fr) auto; padding: 12px 14px; }
+
+  /* birthday me row and list */
+  .bme { grid-template-columns: minmax(0, 1fr); }
+  .bme .pill { height: 48px; }
+  .bvargrid { grid-template-columns: minmax(0, 1fr); }
+  .bvaritem { padding: 10px 12px; }
+  .blistgrid .bentry { min-height: 60px; padding: 10px; }
+  .bentry .etext { min-width: 0; }
+  .bentry .why { white-space: normal; }
+  .bentry .bwhen { flex-shrink: 0; }
+
+  /* leaderboard: rank + member + edit on top, progress and XP underneath */
+  .box .strow.static.lbcols { grid-template-columns: 34px minmax(0, 1fr) 40px; grid-template-areas: "rank who edit" ". prog prog"; row-gap: 10px; column-gap: 10px; padding: 12px 14px; }
+  .box .strow.static.lbcols > :nth-child(1) { grid-area: rank; }
+  .box .strow.static.lbcols > :nth-child(2) { grid-area: who; }
+  .box .strow.static.lbcols > :nth-child(3) { grid-area: prog; display: flex; }
+  .box .strow.static.lbcols > :nth-child(4) { display: none; }
+  .box .strow.static.lbcols > :nth-child(5) { grid-area: edit; }
+  .lbedit { width: 40px; height: 40px; }
+  .lmodetabs { margin-top: 14px; }
+  .lfield { height: 46px; font-size: 16px; }
+}

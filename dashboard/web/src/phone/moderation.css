@@ -1,0 +1,164 @@
+/* phones: moderation pages (only rules inside @media (max-width: 900px) or narrower) */
+@media (max-width: 900px) {
+  /* tap targets */
+  .rowx { width: 40px; height: 40px; font-size: 20px; }
+  .pager .pill.sm, .adecide .pill.sm, .mcasedlinks .pill.sm, .hpotfoot .pill.sm { height: 42px; }
+  .fchip { height: 34px; }
+  .rolesbtn { height: 40px; }
+  .pid { min-height: 32px; }
+  .userlink { min-height: 32px; }
+
+  /* filter bar: search on top, the dropdowns share the next line */
+  .filterbar { gap: 8px; }
+  .filterbar > span:empty { display: none; }
+  .filterbar .search { flex: 1 1 100%; height: 44px; }
+  .filterright { width: 100%; flex: 1 1 100%; }
+  .filterright > .sel { flex: 1 1 0; min-width: 0; }
+  .filterright .selbtn { width: 100%; height: 42px; justify-content: space-between; }
+  .filterright > .pill { height: 42px; flex: none; }
+
+  /* lists sit closer to the screen edges */
+  .modlist { padding: 12px 8px 8px; border-radius: 18px; }
+  .modlisthead { padding: 0 4px 10px; }
+  .pager { gap: 8px; }
+  .pager .pill.sm { flex: 1; justify-content: center; }
+  .pager .m { text-align: center; white-space: nowrap; font-size: 12.5px; }
+  .chipsbar { margin-top: 12px; }
+
+  /* a case: number, action and time on top, who did what under it */
+  .mcasetop { gap: 6px 10px; padding: 12px 12px 10px; }
+  .mcasetop .caseid { order: 0; min-width: 0; }
+  .mcasetop .cbadge { order: 1; min-width: 0; }
+  .mcasetop .when { order: 2; margin-left: auto; white-space: normal; text-align: right; }
+  .mcasetop .mcasepeople { order: 3; flex: 1 1 100%; min-width: 0; gap: 4px 8px; }
+  .mcasetop .userlink { max-width: 100%; min-width: 0; font-size: 14px; }
+  .mcasetop .userlink > b, .mcasetop .userlink > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mcasereason { flex-direction: column; gap: 2px; padding: 10px 12px 12px; }
+  .mcasedetails { flex-direction: column; align-items: stretch; gap: 12px; padding: 12px; }
+  .mcasedetails dl { flex-direction: column; gap: 10px; }
+  .mcasedetails dl div { flex-direction: row; justify-content: space-between; gap: 12px; }
+  .mcasedetails dd { overflow-wrap: anywhere; text-align: right; }
+  .mcasedlinks { width: 100%; }
+  .mcasedlinks .pill { flex: 1; justify-content: center; }
+  .entry { min-height: 48px; padding: 10px 6px; }
+  .etext > span.reason, .etext > span { overflow-wrap: anywhere; }
+
+  /* members list: name with its tags under it, two counts on the right */
+  .memframe .mthead { display: none; }
+  .mtrow { height: auto; min-height: 60px; padding: 10px 12px; gap: 10px; grid-template-columns: minmax(0, 1fr) auto auto; }
+  .mtrow .who { gap: 10px; }
+  .mtrow .who img { width: 36px; height: 36px; }
+  .mtrow .mwho { flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; }
+  .mtrow .mwho .nm { max-width: 100%; font-size: 14.5px; }
+  .mtrow .mtags { flex-wrap: wrap; gap: 2px 8px; }
+  .mtrow .mtags .cbadge { font-size: 12.5px; }
+  .mtrow > .num { font-size: 15px; }
+  .mtrow > .num::after { display: block; color: var(--muted); font-size: 11px; font-weight: 500; text-align: right; }
+  .mtrow > :nth-child(2)::after { content: "msgs"; }
+  .mtrow > :nth-child(4)::after { content: "punish."; }
+  .mtrow > .num { text-align: right; }
+  .bcount { height: 30px; }
+
+  /* member profile */
+  .pfacts { margin-top: 18px; border-radius: 18px; }
+  .pfacts > div, .pfacts > button { padding: 14px 16px; min-height: 76px; }
+  .pfacts > :nth-child(n + 3) { box-shadow: inset 0 1px 0 rgb(255 255 255 / .06); }
+  .pfacts > :nth-child(2n) { box-shadow: inset 1px 0 0 rgb(255 255 255 / .06); }
+  .pfacts > :nth-child(2n):nth-child(n + 3) { box-shadow: inset 1px 1px 0 rgb(255 255 255 / .06); }
+  .pfacts > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .pfacts b { font-size: 20px; flex-wrap: wrap; row-gap: 0; }
+  .pline { font-size: 13.5px; gap: 2px 14px; }
+  .pid { font-size: 13.5px; }
+  .pnamerow { gap: 6px 10px; }
+  .pwho h1 { overflow-wrap: anywhere; }
+  .proles { gap: 6px; }
+  .rolechip { height: 30px; }
+  .pbar { gap: 10px; }
+  .pbar > * { max-width: 100%; }
+  .activebox { padding: 14px 10px 10px; }
+  .sanc { padding: 12px; flex-direction: column; align-items: flex-start; gap: 4px; }
+  .lhead { padding: 0 4px 12px; }
+
+  /* appeals */
+  .appealcase .answers { margin: 4px 12px 0; }
+  .adecide { padding: 12px 12px 2px; }
+  .adecide .pill { flex: 1; justify-content: center; }
+  .reviewed { padding: 10px 12px 2px; }
+  .slugform { flex-wrap: wrap; }
+  .slugbox { flex: 1 1 100%; height: 44px; }
+  .slugform .pill { flex: 1 1 100%; height: 44px; justify-content: center; }
+  .slugnote { font-size: 12.5px; }
+  .row:has(> .sname > small) .sname small { overflow-wrap: anywhere; }
+  .row:has(> input.field) { flex-wrap: wrap; row-gap: 8px; padding: 10px 0; }
+  .row:has(> input.field) > input.field { flex: 1 1 100%; width: 100%; height: 44px; }
+  .row:has(> input.field) > .rowend { width: 100%; justify-content: flex-end; gap: 12px; }
+  .row:has(> input.field) > .rowend > .m { margin-right: auto; }
+  .sheadend { flex-wrap: wrap; width: 100%; }
+  .sheadend .pill { flex: 1 1 auto; justify-content: center; height: 42px; }
+
+  /* tables with a remove button: the button stays visible (the shared phone rule hides every 3rd cell) */
+  .strow.acols, .strow.fcols3, .strow.trustcols { grid-template-columns: minmax(0, 1fr) auto 40px; row-gap: 8px; }
+  .strow.acols > :nth-child(3), .strow.fcols3 > :nth-child(3), .strow.trustcols > :nth-child(4) { display: flex; justify-content: flex-end; }
+  .strow.acols, .strow.fcols, .strow.fcols3, .strow.trustcols { padding: 10px 12px; min-height: 56px; }
+  .strow.acols > :nth-child(1) { grid-column: 1 / 3; grid-row: 1; min-width: 0; }
+  .strow.acols > :nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
+  .strow.acols > :nth-child(3) { grid-column: 3; grid-row: 1; }
+  .strow.acols:not(:has(> .atags > *)) > :nth-child(2) { display: none; }
+  .strow.acols .atags { gap: 6px; }
+  .strow.acols .atags .chip { height: 30px; max-width: 100%; }
+  .strow.acols .atags .chip, .strow.acols .atags .cbadge { overflow-wrap: anywhere; }
+  .strow.fcols .ftag, .strow.fcols3 .ftag { font-size: 13px; }
+  /* exempt members and trusted members: the long user ID goes under the name */
+  .strow.fcols3:has(.pid) > :nth-child(2), .strow.trustcols > :nth-child(3) { grid-column: 1 / -1; grid-row: 2; display: block; }
+  .strow.fcols3:has(.pid) > :nth-child(1), .strow.trustcols > :nth-child(1) { grid-row: 1; }
+  .strow.fcols3:has(.pid) { grid-template-columns: minmax(0, 1fr) 40px; }
+  .strow.fcols3:has(.pid) > :nth-child(3) { grid-column: 2; grid-row: 1; }
+  .strow.trustcols > :nth-child(2) { grid-column: 2; grid-row: 1; justify-self: end; }
+  .strow.trustcols > :nth-child(4) { grid-column: 3; grid-row: 1; }
+  .strow.fcols3:not(:has(.pid)) > :nth-child(2) { justify-self: end; text-align: right; }
+  .fsearch { height: 44px; }
+
+  /* filters tab: name on top, its controls wrap under it */
+  .secrows .row { padding: 12px 0; gap: 10px; }
+  .secrows .row > span:first-child { flex: 1 1 100%; font-size: 15px; }
+  .secrows .row > .rowend { flex: 1 1 100%; flex-wrap: wrap; gap: 8px; }
+  .secrows .rowend > .switch { margin-left: auto; }
+  .secrows .rowend .sel { flex: 1 1 130px; margin-left: 0; }
+  .secrows .rowend .selbtn { width: 100%; height: 40px; justify-content: space-between; }
+  .secrows .ownerpick { flex: 1 1 130px; }
+  .secrows .ownerpick > .pill { width: 100%; height: 40px; justify-content: center; }
+  .ownermenu { width: min(280px, calc(100vw - 48px)); right: auto; left: 0; }
+  .ownermenu .picklist { max-height: 240px; }
+  .namefield { width: 100%; max-width: 200px; height: 40px; }
+  .fstrikes { padding: 4px 14px; }
+  .fstrikehead { gap: 12px; padding: 12px 0 14px; }
+  .fgap { margin-top: 26px; }
+
+  /* security: hero cards and module lists */
+  .shero { padding: 16px; gap: 12px; flex-wrap: wrap; }
+  .shero .stext { flex: 1 1 calc(100% - 120px); }
+  .shero .stext strong { font-size: 16px; }
+  .shero .stext .m { font-size: 13.5px; }
+  .shero > .sbig { width: 100%; flex-direction: row; align-items: baseline; gap: 8px; padding-top: 10px; border-top: 1px solid rgb(255 255 255 / .06); }
+  .sbig b { font-size: 24px; }
+  .sbig small { margin-top: 0; }
+  .schips { margin-top: 10px; gap: 4px 8px; }
+  .stable > button.strow { min-height: 64px; padding: 12px; text-align: left; }
+  .stable > button.strow .sname small { font-size: 12.5px; line-height: 1.4; }
+  .sstate { min-width: 28px; justify-content: flex-end; }
+  .stable > button.strow > .scell { text-align: right; }
+  .stable > button.strow .cbadge { font-size: 13px; }
+  .hpot { padding: 2px 14px 14px; }
+  .hpot .dlgrow { gap: 10px; padding: 14px 0; }
+  .hpot .radios { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .radio { padding: 14px 16px; min-height: 56px; }
+  .dlgrow { gap: 12px; }
+  .dlgnum .field { height: 44px; }
+}
+
+@media (max-width: 400px) {
+  .pfacts b { font-size: 18px; }
+  .mtrow > .num { font-size: 14px; }
+  .pager .m { font-size: 12px; }
+  .mcasetop .when { font-size: 11.5px; }
+}

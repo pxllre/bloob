@@ -51,7 +51,7 @@ const dayLabel = (d: string) => new Date(`${d}T00:00:00`).toLocaleDateString('en
         <path :d="line" class="stroke" />
         <line v-if="hover !== null" class="cursor" :x1="x(hover)" :x2="x(hover)" y1="0" :y2="H" />
       </svg>
-      <div v-if="hover !== null && days" class="tip" :style="{ left: `${(x(hover) / W) * 100}%` }">
+      <div v-if="hover !== null && days" class="tip" :style="{ left: `clamp(70px, ${(x(hover) / W) * 100}%, calc(100% - 70px))` }">
         <span>{{ dayLabel(days[hover]) }}</span><b>{{ fmt(values[hover]) }}</b>
       </div>
     </div>
