@@ -1,0 +1,56 @@
+# Weekly update PRs, grouped so there's one PR per ecosystem instead of dozens.
+# CI runs on each PR; merge when it's green.
+version: 2
+updates:
+  - package-ecosystem: uv
+    directory: /bot
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      python:
+        patterns: ["*"]
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: docker
+    directories: [/bot, /dashboard]
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      docker:
+        patterns: ["*"]
+
+  - package-ecosystem: npm
+    directory: /dashboard
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      npm:
+        patterns: ["*"]
+
+  - package-ecosystem: docker-compose
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    # A new major Postgres can't open the existing data volume without pg_upgrade,
+    # and Redis majors change persistence formats. Upgrade those by hand.
+    ignore:
+      - dependency-name: postgres
+        update-types: ["version-update:semver-major"]
+      - dependency-name: redis
+        update-types: ["version-update:semver-major"]
+    groups:
+      compose:
+        patterns: ["*"]

@@ -1,0 +1,40 @@
+/* Tickets page rows: the same look as Confessions and Birthdays (section heading, box, one setting per row:
+   bold label, muted description under it, the control under that; switches sit at the row's right) */
+.tix .csec { margin-top: 26px; }
+.tix .crowhead { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+.tix .crowhead > span { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.tix .gcard { padding: 0 22px; }
+.tix .gopen { padding-bottom: 16px; }
+.tix .grow { display: flex; flex-direction: column; gap: 4px; padding: 18px 0; min-width: 0; }
+.tix .grow + .grow { border-top: 1px solid rgb(255 255 255 / .06); }
+.tix .grow b { font-weight: 600; }
+.tix .grow small { color: var(--muted); font-size: 13px; line-height: 1.45; }
+.tix .grow code { font: 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--ink2); }
+.tix .grow > .field, .tix .grow > .gnum, .tix .grow > .gtext, .tix .grow > .gchips { margin-top: 10px; }
+.tix .grow .field { flex: none; width: 100%; height: 44px; border-radius: 14px; }
+.tix .gline { flex-direction: row; align-items: center; justify-content: space-between; gap: 18px; }
+.tix .gline > span { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.tix .gline > .switch { flex-shrink: 0; }
+.tix .gpair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; }
+.tix .gpair > .grow + .grow { border-top: 0; }
+.tix .gcard > .gpair + .grow, .tix .gcard > .grow + .gpair { border-top: 1px solid rgb(255 255 255 / .06); }
+@media (max-width: 760px) { .tix .gpair { grid-template-columns: minmax(0, 1fr); } .tix .gpair > .grow + .grow { border-top: 1px solid rgb(255 255 255 / .06); } }
+.tix .gnum { display: inline-flex; align-items: center; gap: 10px; color: var(--muted); font-size: 13.5px; }
+.tix .gnum .field { width: 110px; }
+.tix .gsel { width: 100%; margin: 10px 0 0; }
+.tix .gsel.sel, .tix .gsel .sel { margin-left: 0; width: 100%; }
+.tix .gsel .selbtn { width: 100%; height: 44px; padding: 0 14px; border-radius: 14px; font-size: 14px; font-weight: 500; }
+.tix .gsel .sellab { flex: 1; min-width: 0; text-align: left; overflow: hidden; text-overflow: ellipsis; }
+.tix .gsel .selmenu { left: 0; right: 0; max-width: none; max-height: 320px; transform-origin: 50% 0; }
+.tix .gsel .selopt { height: 40px; font-size: 14px; }
+.tix .gsel .picksearch { height: 40px; border-radius: 12px; }
+.tix .gtext { display: block; width: 100%; min-height: 112px; padding: 12px 14px; resize: vertical; border: 0; border-radius: 14px; background: var(--fill); box-shadow: var(--ring-raised); color: var(--ink); font: 13.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; outline: none; }
+.tix .gtext:focus { box-shadow: var(--ring-focus); background: var(--fill-hover); }
+.tix .gchips { display: flex; flex-wrap: wrap; gap: 8px; }
+.tix .gfoot { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 14px 0 0; border-top: 1px solid rgb(255 255 255 / .06); }
+.tix .gfoot > span { margin-right: auto; font-size: 13.5px; color: var(--muted); }
+.tix .gwarn { display: flex; align-items: center; gap: 10px; margin: 12px 0 0; color: var(--ink2); font-size: 13.5px; }
+.tix .gwarn .ic { width: 16px; height: 16px; flex-shrink: 0; color: #f0b232; }
+.tix .glight { background: var(--ink); color: var(--page); box-shadow: inset 0 1px 0 rgb(255 255 255 / .6); }
+.tix .glight:hover:not(:disabled) { background: #fff; }
+.tix .slead { margin: 0 0 14px; }

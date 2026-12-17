@@ -1,0 +1,237 @@
+from __future__ import annotations
+
+import discord
+import embeds.embed as embeds
+from commands.server.levels import get_level_from_xp, get_xp_for_level
+from discord import app_commands
+from discord.ext import commands
+from utils import slash
+from utils.setup import hybrid
+
+
+def _format_ts(dt) -> str:
+    ts = int(dt.timestamp())
+    return f"<t:{ts}:D> (<t:{ts}:R>)"
+
+
+def _join_position(guild: discord.Guild | None, user: discord.abc.User) -> int | None:
+    if not guild or not isinstance(user, discord.Member) or not user.joined_at:
+        return None
+    members = [m for m in guild.members if m.joined_at is not None]
+    members.sort(key=lambda m: m.joined_at)
+    for idx, m in enumerate(members, start=1):
+        if m.id == user.id:
+            return idx
+    return None
+
+
+class UserInfoView(discord.ui.LayoutView):
+    def __init__(
+        self,
+        bot: commands.Bot,
+        author_id: int,
+        user: discord.abc.User,
+        guild: discord.Guild | None,
+        accent_colour: int | None = None,
+        show_history: bool = False,
+    ):
+        super().__init__(timeout=180.0)
+        self.bot = bot
+        self.author_id = author_id
+        self.target = user
+        self.guild = guild
+        self.accent_colour = accent_colour
+        self.show_history = show_history
+        self.active_tab = "info"
+        self.body_text = self._build_info_body()
+        self._render()
+
+    def _header_text(self) -> str:
+        name = self.target.name
+        return f"### {name} (`{self.target.id}`)"
+
+    def _footer_text(self) -> str:
+        mutuals = len(self.target.mutual_guilds) if hasattr(self.target, "mutual_guilds") else 0
+        parts = []
+        pos = _join_position(self.guild, self.target)
+        if pos is not None:
+            parts.append(f"Join position {pos}")
+        parts.append(f"{mutuals} mutual server{'s' if mutuals != 1 else ''}")
+        return "-# " + " • ".join(parts)
+
+    def _build_info_body(self) -> str:
+        lines = [f"**Created**: {_format_ts(self.target.created_at)}"]
+        if isinstance(self.target, discord.Member):
+            if self.target.joined_at:
+                lines.append(f"**Joined**: {_format_ts(self.target.joined_at)}")
+            if self.target.premium_since:
+                lines.append(f"**Boosted**: {_format_ts(self.target.premium_since)}")
+
+            roles = [r for r in reversed(self.target.roles) if r.name != "@everyone"]
+            if roles:
+                shown = roles[:12]
+                roles_str = " ".join(r.mention for r in shown)
+                if len(roles) > len(shown):
+                    roles_str += "..."
+                lines.append("")
+                lines.append(f"**Roles ({len(roles)})**")
+                lines.append(roles_str)
+        return "\n".join(lines)
+
+    async def _build_level_body(self) -> str:
+        if not self.guild:
+            return "Server levels are only available inside a server."
+        if self.target.bot:
+            return "Bots do not earn levels."
+
+        xp = 0
+        try:
+            xp = await self.bot.usersdb.get_xp(str(self.target.id), str(self.guild.id))
+        except Exception:
+            xp = 0
+
+        level = get_level_from_xp(xp)
+        current_xp = get_xp_for_level(level)
+        next_xp = get_xp_for_level(level + 1)
+        progress = max(0, xp - current_xp)
+        needed = max(1, next_xp - current_xp)
+
+        lines = [
+            f"**Level**: {level}",
+            f"**Total XP**: `{xp:,}`",
+            f"**Progress**: `{progress:,} / {needed:,}` XP to Level {level + 1}",
+        ]
+        return "\n".join(lines)
+
+    async def _build_names_body(self) -> str:
+        history = []
+        try:
+            history = await self.bot.usersdb.get_name_history(str(self.target.id))
+        except Exception:
+            history = []
+
+        if not history:
+            return f"**{self.target.name}** has no recorded name history."
+
+        lines = []
+        for idx, entry in enumerate(history[:12], start=1):
+            old_name = entry.get("old_name", "Unknown")
+            changed_at = entry.get("changed_at")
+            ts = f"<t:{int(changed_at.timestamp())}:R>" if changed_at else "Unknown"
+            lines.append(f"`{idx}.` **{old_name}** — {ts}")
+        if len(history) > 12:
+            lines.append(f"-# +{len(history) - 12} more")
+        return "\n".join(lines)
+
+    async def _build_history_body(self) -> str:
+        if not self.guild:
+            return "Moderation history is only available inside a server."
+        try:
+            cases = await self.bot.guildsdb.get_cases(str(self.guild.id))
+        except Exception:
+            cases = []
+
+        target_cases = [c for c in cases if str(c.get("target_id")) == str(self.target.id)]
+        if not target_cases:
+            return f"**{self.target.name}** has no moderation history in this server."
+
+        lines = []
+        for case in target_cases[:8]:
+            cid = case.get("case_id", "?")
+            action = str(case.get("action", "case")).title()
+            reason = (case.get("reason") or "No reason provided")[:60]
+            created = case.get("created_at")
+            ts = f"<t:{int(created.timestamp())}:R>" if created else ""
+            lines.append(f"`#{cid}` **{action}** {ts}\n-# {reason}")
+        if len(target_cases) > 8:
+            lines.append(f"-# +{len(target_cases) - 8} more cases")
+        return "\n".join(lines)
+
+    def _make_tab_button(self, tab_key: str, label: str) -> discord.ui.Button:
+        is_active = self.active_tab == tab_key
+        btn = discord.ui.Button(
+            label=label,
+            style=discord.ButtonStyle.success if is_active else discord.ButtonStyle.secondary,
+            disabled=is_active,
+        )
+
+        async def _callback(interaction: discord.Interaction):
+            if interaction.user.id != self.author_id:
+                return await interaction.response.send_message(
+                    view=embeds.interaction_card("This panel isn't for you.", level="warn"),
+                    ephemeral=True,
+                )
+            self.active_tab = tab_key
+            if tab_key == "info":
+                self.body_text = self._build_info_body()
+            elif tab_key == "level":
+                self.body_text = await self._build_level_body()
+            elif tab_key == "names":
+                self.body_text = await self._build_names_body()
+            elif tab_key == "history":
+                self.body_text = await self._build_history_body()
+            self._render()
+            await interaction.response.edit_message(view=self)
+
+        btn.callback = _callback
+        return btn
+
+    def _render(self) -> None:
+        self.clear_items()
+        container = discord.ui.Container(accent_colour=self.accent_colour)
+
+        row = discord.ui.ActionRow(
+            self._make_tab_button("info", "Info"),
+            self._make_tab_button("level", "Level"),
+            self._make_tab_button("names", "Names"),
+        )
+        if self.show_history:
+            row.add_item(self._make_tab_button("history", "History"))
+        container.add_item(row)
+
+        section = discord.ui.Section(
+            discord.ui.TextDisplay(self._header_text()),
+            accessory=discord.ui.Thumbnail(self.target.display_avatar.url),
+        )
+        container.add_item(section)
+        container.add_item(discord.ui.Separator())
+        container.add_item(discord.ui.TextDisplay(self.body_text))
+        container.add_item(discord.ui.TextDisplay(self._footer_text()))
+
+        self.add_item(container)
+
+
+class Whois(commands.Cog):
+    def __init__(self, bot: commands.Bot):
+        self.bot = bot
+
+    @hybrid.command(
+        name="userinfo",
+        aliases=["whois", "ui"],
+        description="View information about a member or yourself",
+        syntax="/user info (user)",
+        example="/user info bob",
+        permission="none",
+        bot="none",
+    )
+    @app_commands.describe(user="The user to look up (defaults to you)")
+    async def whois(self, ctx: commands.Context, user: discord.User = None):
+        if not user:
+            target = ctx.author
+        else:
+            result = await self.bot.find.user(ctx, user)
+            if not result.found:
+                return await embeds.warn(ctx, result.error)
+            target = result.result
+
+        accent = await embeds.getcolor(ctx)
+        # Moderation cases are for the people who can read them with /case list (Manage Messages)
+        show_history = bool(ctx.guild) and (await self.bot.perms.resolve(ctx.guild, ctx.author, "manage_messages"))[0]
+        view = UserInfoView(self.bot, ctx.author.id, target, ctx.guild, accent_colour=accent, show_history=show_history)
+        await ctx.send(view=view, allowed_mentions=discord.AllowedMentions.none())
+
+
+async def setup(bot: commands.Bot):
+    cog = Whois(bot)
+    slash.mount(bot, cog, "user", {"userinfo": "info"})
+    await bot.add_cog(cog)

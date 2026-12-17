@@ -1,0 +1,2658 @@
+{
+  "ahuitzotl": {
+    "id": "ahuitzotl",
+    "name": "Ahuitzotl",
+    "rarity": "Absurdly Rare",
+    "is_boss": true,
+    "locations": [
+      "camp_guillermo"
+    ],
+    "min_weight": 40.0,
+    "max_weight": 450.0,
+    "base_coins": 300000,
+    "base_tokens": 75,
+    "emote": "<:ahuitzotl:1561427254490177556>",
+    "image_url": "https://cdn.discordapp.com/emojis/1168411408325672991.png",
+    "description": "The guardian of the lake, or sent to collect the souls of mortals? You decide."
+  },
+  "anglerfish": {
+    "id": "anglerfish",
+    "name": "Anglerfish",
+    "rarity": "Absurdly Rare",
+    "is_boss": true,
+    "locations": [
+      "underwater_sanctuary"
+    ],
+    "min_weight": 40.0,
+    "max_weight": 450.0,
+    "base_coins": 300000,
+    "base_tokens": 75,
+    "emote": "<:anglerfish:1561427258701254698>",
+    "image_url": "https://cdn.discordapp.com/emojis/1168411686152196146.png",
+    "description": "A fearsome creature born from mother nature's most wicked dreams."
+  },
+  "aspidochelone": {
+    "id": "aspidochelone",
+    "name": "Aspidochelone",
+    "rarity": "Absurdly Rare",
+    "is_boss": true,
+    "locations": [
+      "camp_guillermo"
+    ],
+    "min_weight": 40.0,
+    "max_weight": 450.0,
+    "base_coins": 300000,
+    "base_tokens": 75,
+    "emote": "<:aspidochelone:1561427263352864830>",
+    "image_url": "https://cdn.discordapp.com/emojis/1113389063001616396.png",
+    "description": "Do you ever really capture the Aspidochelone, or does it capture you?"
+  },
+  "bathochordaeus": {
+    "id": "bathochordaeus",
+    "name": "Bathochordaeus",
+    "rarity": "Absurdly Rare",
+    "is_boss": true,
+    "locations": [
+      "crypt_keepers_pond"
+    ],
+    "min_weight": 40.0,
+    "max_weight": 450.0,
+    "base_coins": 300000,
+    "base_tokens": 75,
+    "emote": "<a:bathochordaeus:1561427267467485370>",
+    "image_url": "https://cdn.discordapp.com/emojis/1532180325659054100.gif",
+    "description": "Built a mansion out of mucus. The rent is unbeatable."
+  },
+  "colorful_hoopfish": {
+    "id": "colorful_hoopfish",
+    "name": "Colorful Hoopfish",
+    "rarity": "Absurdly Rare",
+    "is_boss": true,
+    "locations": [
+      "vertigo_beach",
+      "underwater_sanctuary"
+    ],
+    "min_weight": 40.0,
+    "max_weight": 450.0,
+    "base_coins": 300000,
+    "base_tokens": 75,
+    "emote": "<:colorful_hoopfish:1561507992359407689>",
+    "image_url": "https://cdn.discordapp.com/emojis/1264283656067878912.png",
+    "description": "A hoopfish found in the wild on a planet other than ours."
+  },
+  "diamond_hoopfish": {
+    "id": "diamond_hoopfish",
+    "name": "Diamond Hoopfish",
+    "rarity": "Absurdly Rare",
+    "is_boss": true,
+    "locations": [
+      "vertigo_beach",
+      "underwater_sanctuary"
+    ],
+    "min_weight": 40.0,
+    "max_weight": 450.0,
+    "base_coins": 300000,
+    "base_tokens": 75,
+    "emote": "<:diamond_hoopfish:1561508212618829967>",
+    "image_url": "https://cdn.discordapp.com/emojis/1264283336549994671.png",
+    "description": "A hoopfish found in the wild on a planet other than ours, with incredibly hard skin."
+  },
+  "golden_hoopfish": {
+    "id": "golden_hoopfish",
+    "name": "Golden Hoopfish",
+    "rarity": "Absurdly Rare",
+    "is_boss": true,
+    "locations": [
+      "vertigo_beach",
+      "underwater_sanctuary"
+    ],
+    "min_weight": 40.0,
+    "max_weight": 450.0,
+    "base_coins": 300000,
+    "base_tokens": 75,
+    "emote": "<:golden_hoopfish:1561508216465268786>",
+    "image_url": "https://cdn.discordapp.com/emojis/1264283335325253703.png",
+    "description": "A hoopfish found in the wild on a planet other than ours, who lives in a golden biome."
+  },
+  "leviathan": {
+    "id": "leviathan",
+    "name": "Leviathan",
+    "rarity": "Absurdly Rare",
+    "is_boss": true,
+    "locations": [
+      "underwater_sanctuary"
+    ],
+    "min_weight": 40.0,
+    "max_weight": 450.0,
+    "base_coins": 300000,
+    "base_tokens": 75,
+    "emote": "<:leviathan:1561508220206321724>",
+    "image_url": "https://cdn.discordapp.com/emojis/1110260339334983710.png",
+    "description": "Your ego must be as big as this monster if you think you can catch it. Good luck!"
+  },
+  "amethyst_hoopfish": {
+    "id": "amethyst_hoopfish",
+    "name": "Amethyst Hoopfish",
+    "rarity": "Mythical",
+    "is_boss": false,
+    "locations": [
+      "underwater_sanctuary",
+      "crypt_keepers_pond"
+    ],
+    "min_weight": 0.2,
+    "max_weight": 5.0,
+    "base_coins": 1000000,
+    "base_tokens": 200,
+    "emote": "<:amethyst_hoopfish:1561427298664710316>",
+    "image_url": "https://cdn.discordapp.com/emojis/1264283654755057714.png",
+    "description": "A hoopfish found in the wild on a planet other than ours, loves watching a purple dinosaur at home."
+  },
+  "black_neontetra": {
+    "id": "black_neontetra",
+    "name": "Black Neontetra",
+    "rarity": "Mythical",
+    "is_boss": false,
+    "locations": [
+      "crypt_keepers_pond",
+      "snowy_mountains"
+    ],
+    "min_weight": 0.2,
+    "max_weight": 5.0,
+    "base_coins": 1000000,
+    "base_tokens": 200,
+    "emote": "<:black_neontetra:1561427303701942444>",
+    "image_url": "https://cdn.discordapp.com/emojis/1266856989162602608.png",
+    "description": "Black Neontetra? I need this in my tank."
+  },
+  "bloodfin_neontetra": {
+    "id": "bloodfin_neontetra",
+    "name": "Bloodfin Neontetra",
+    "rarity": "Mythical",
+    "is_boss": false,
+    "locations": [
+      "snowy_mountains",
+      "underwater_sanctuary"
+    ],
+    "min_weight": 0.2,
+    "max_weight": 5.0,
+    "base_coins": 1000000,
+    "base_tokens": 200,
+    "emote": "<:bloodfin_neontetra:1561427308181594233>",
+    "image_url": "https://cdn.discordapp.com/emojis/1266856937211957349.png",
+    "description": "A mysterious Bloodfin Neontetra lurking beneath the water."
+  },
+  "arapaima": {
+    "id": "arapaima",
+    "name": "Arapaima",
+    "rarity": "Very Rare",
+    "is_boss": false,
+    "locations": [
+      "wily_river",
+      "snowy_mountains"
+    ],
+    "min_weight": 20.0,
+    "max_weight": 120.0,
+    "base_coins": 80000,
+    "base_tokens": 25,
+    "emote": "<:arapaima:1561427272076894241>",
+    "image_url": "https://cdn.discordapp.com/emojis/1183094353762205798.png",
+    "description": "This isn't just a fish, it's a tank with fins."
+  },
+  "butterfly_fish": {
+    "id": "butterfly_fish",
+    "name": "Butterfly Fish",
+    "rarity": "Very Rare",
+    "is_boss": false,
+    "locations": [
+      "vertigo_beach",
+      "underwater_sanctuary"
+    ],
+    "min_weight": 20.0,
+    "max_weight": 120.0,
+    "base_coins": 80000,
+    "base_tokens": 25,
+    "emote": "<:butterfly_fish:1561508224031527014>",
+    "image_url": "https://cdn.discordapp.com/emojis/970794371869995058.png",
+    "description": "Butterfly in the sky, or fish in your net? Both are just as dreamy."
+  },
+  "golden_dorado": {
+    "id": "golden_dorado",
+    "name": "Golden Dorado",
+    "rarity": "Very Rare",
+    "is_boss": false,
+    "locations": [
+      "wily_river"
+    ],
+    "min_weight": 20.0,
+    "max_weight": 120.0,
+    "base_coins": 80000,
+    "base_tokens": 25,
+    "emote": "<:golden_dorado:1561508227471122574>",
+    "image_url": "https://cdn.discordapp.com/emojis/1157186816844243014.png",
+    "description": "Do NOT call it a goldfish! She is a golden princess of good fortune."
+  },
+  "spectral_fish": {
+    "id": "spectral_fish",
+    "name": "Spectral Fish",
+    "rarity": "Very Rare",
+    "is_boss": false,
+    "locations": [
+      "crypt_keepers_pond",
+      "mystic_pond",
+      "snowy_mountains"
+    ],
+    "min_weight": 20.0,
+    "max_weight": 120.0,
+    "base_coins": 80000,
+    "base_tokens": 25,
+    "emote": "<:spectral_fish:1561508230478438412>",
+    "image_url": "https://cdn.discordapp.com/emojis/1156475115048013905.png",
+    "description": "This fish is eerie, but not in a threatening way. It seems to watch you as if it's pondering your intentions."
+  },
+  "beluga_whale": {
+    "id": "beluga_whale",
+    "name": "Beluga Whale",
+    "rarity": "Rare",
+    "is_boss": false,
+    "locations": [
+      "ice_caves"
+    ],
+    "min_weight": 8.0,
+    "max_weight": 40.0,
+    "base_coins": 25000,
+    "base_tokens": 10,
+    "emote": "<:beluga_whale:1561427276292165842>",
+    "image_url": "https://cdn.discordapp.com/emojis/1175888406832746566.png",
+    "description": "There's a reason its head is so big. It's full of secrets."
+  },
+  "flying_fish": {
+    "id": "flying_fish",
+    "name": "Flying Fish",
+    "rarity": "Rare",
+    "is_boss": false,
+    "locations": [
+      "mystic_pond",
+      "snowy_mountains",
+      "ice_caves"
+    ],
+    "min_weight": 8.0,
+    "max_weight": 40.0,
+    "base_coins": 25000,
+    "base_tokens": 10,
+    "emote": "<:flying_fish:1561508234143998023>",
+    "image_url": "https://cdn.discordapp.com/emojis/1111807929738342453.png",
+    "description": "Is it a bird? Is it a plane? No, it's a fish!"
+  },
+  "ghost_fish": {
+    "id": "ghost_fish",
+    "name": "Ghost Fish",
+    "rarity": "Rare",
+    "is_boss": false,
+    "locations": [
+      "crypt_keepers_pond"
+    ],
+    "min_weight": 8.0,
+    "max_weight": 40.0,
+    "base_coins": 25000,
+    "base_tokens": 10,
+    "emote": "<a:ghost_fish:1561508237952684112>",
+    "image_url": "https://cdn.discordapp.com/emojis/1155808322214187099.gif",
+    "description": "This creature is spooky. Not because of the ghost cosplay, but spooky because... how does the sheet still look dry underwater???"
+  },
+  "parrotfish": {
+    "id": "parrotfish",
+    "name": "Parrotfish",
+    "rarity": "Rare",
+    "is_boss": false,
+    "locations": [
+      "underwater_sanctuary"
+    ],
+    "min_weight": 8.0,
+    "max_weight": 40.0,
+    "base_coins": 25000,
+    "base_tokens": 10,
+    "emote": "<:parrotfish:1561508241102602332>",
+    "image_url": "https://cdn.discordapp.com/emojis/1221076514498547722.png",
+    "description": "An underwater pirate's favorite companion!"
+  },
+  "pufferfish": {
+    "id": "pufferfish",
+    "name": "Pufferfish",
+    "rarity": "Rare",
+    "is_boss": false,
+    "locations": [
+      "vertigo_beach"
+    ],
+    "min_weight": 8.0,
+    "max_weight": 40.0,
+    "base_coins": 25000,
+    "base_tokens": 10,
+    "emote": "<:pufferfish:1561508245720408216>",
+    "image_url": "https://cdn.discordapp.com/emojis/1111710037228920953.png",
+    "description": "Totally cute, but also a tiny bit stabby."
+  },
+  "swordfish": {
+    "id": "swordfish",
+    "name": "Swordfish",
+    "rarity": "Rare",
+    "is_boss": false,
+    "locations": [
+      "underwater_sanctuary"
+    ],
+    "min_weight": 8.0,
+    "max_weight": 40.0,
+    "base_coins": 25000,
+    "base_tokens": 10,
+    "emote": "<:swordfish:1561508251462533211>",
+    "image_url": "https://cdn.discordapp.com/emojis/1110215553416691743.png",
+    "description": "Fishing is usually easier when the fish aren't armed."
+  },
+  "turkey_fish": {
+    "id": "turkey_fish",
+    "name": "Turkey Fish",
+    "rarity": "Rare",
+    "is_boss": false,
+    "locations": [
+      "vertigo_beach",
+      "camp_guillermo"
+    ],
+    "min_weight": 8.0,
+    "max_weight": 40.0,
+    "base_coins": 25000,
+    "base_tokens": 10,
+    "emote": "<:turkey_fish:1561508255203725433>",
+    "image_url": "https://cdn.discordapp.com/emojis/1168411411861475368.png",
+    "description": "GOBBLE THIS LIMITED TIME CREATURE UP!"
+  },
+  "barracuda": {
+    "id": "barracuda",
+    "name": "Barracuda",
+    "rarity": "Regular",
+    "is_boss": false,
+    "locations": [
+      "underwater_sanctuary"
+    ],
+    "min_weight": 3.0,
+    "max_weight": 15.0,
+    "base_coins": 8000,
+    "base_tokens": 4,
+    "emote": "<:barracuda:1561427280788725983>",
+    "image_url": "https://cdn.discordapp.com/emojis/1110527407934418954.png",
+    "description": "Don't let its smile fool you, it will NOT be your friend."
+  },
+  "goldfish": {
+    "id": "goldfish",
+    "name": "Goldfish",
+    "rarity": "Regular",
+    "is_boss": false,
+    "locations": [
+      "camp_guillermo",
+      "mystic_pond"
+    ],
+    "min_weight": 3.0,
+    "max_weight": 15.0,
+    "base_coins": 8000,
+    "base_tokens": 4,
+    "emote": "<:goldfish:1561508259427258519>",
+    "image_url": "https://cdn.discordapp.com/emojis/1154308949722529832.png",
+    "description": "Goldfish don't have teeth and crush food with their throats. Just like my Grandpa!"
+  },
+  "lionfish": {
+    "id": "lionfish",
+    "name": "Lionfish",
+    "rarity": "Regular",
+    "is_boss": false,
+    "locations": [
+      "underwater_sanctuary",
+      "vertigo_beach"
+    ],
+    "min_weight": 3.0,
+    "max_weight": 15.0,
+    "base_coins": 8000,
+    "base_tokens": 4,
+    "emote": "<:lionfish:1561508262849937510>",
+    "image_url": "https://cdn.discordapp.com/emojis/1221076507305316363.png",
+    "description": "Little bastard is invasive in this area. Hunt it! Rawr! (lionfish say this, I've heard it)"
+  },
+  "skeleton_fish": {
+    "id": "skeleton_fish",
+    "name": "Skeleton Fish",
+    "rarity": "Regular",
+    "is_boss": false,
+    "locations": [
+      "crypt_keepers_pond"
+    ],
+    "min_weight": 3.0,
+    "max_weight": 15.0,
+    "base_coins": 8000,
+    "base_tokens": 4,
+    "emote": "<:skeleton_fish:1561508266532409466>",
+    "image_url": "https://cdn.discordapp.com/emojis/1150777832977469521.png",
+    "description": "One might expect to find fish bones, but not alive like this and riding a spider. Wait, wrong skeleton."
+  },
+  "starfish": {
+    "id": "starfish",
+    "name": "Starfish",
+    "rarity": "Regular",
+    "is_boss": false,
+    "locations": [
+      "vertigo_beach"
+    ],
+    "min_weight": 3.0,
+    "max_weight": 15.0,
+    "base_coins": 8000,
+    "base_tokens": 4,
+    "emote": "<:starfish:1561508270160744538>",
+    "image_url": "https://cdn.discordapp.com/emojis/1151886763560804522.png",
+    "description": "Hopefully this starfish doesn't turn into a divafish."
+  },
+  "arctic_char": {
+    "id": "arctic_char",
+    "name": "Arctic Char",
+    "rarity": "Common",
+    "is_boss": false,
+    "locations": [
+      "ice_caves",
+      "snowy_mountains"
+    ],
+    "min_weight": 1.0,
+    "max_weight": 8.0,
+    "base_coins": 2500,
+    "base_tokens": 2,
+    "emote": "<:arctic_char:1561427284957728780>",
+    "image_url": "https://cdn.discordapp.com/emojis/1175888405322805319.png",
+    "description": "A little fire, a little ice, and a whole lot of fight."
+  },
+  "bass": {
+    "id": "bass",
+    "name": "Bass",
+    "rarity": "Common",
+    "is_boss": false,
+    "locations": [
+      "camp_guillermo",
+      "mystic_pond",
+      "snowy_mountains"
+    ],
+    "min_weight": 1.0,
+    "max_weight": 8.0,
+    "base_coins": 2500,
+    "base_tokens": 2,
+    "emote": "<:bass:1561427289844220024>",
+    "image_url": "https://cdn.discordapp.com/emojis/1109186607120130049.png",
+    "description": "When catching, you'll likely notice some sass."
+  },
+  "blue_tang": {
+    "id": "blue_tang",
+    "name": "Blue Tang",
+    "rarity": "Common",
+    "is_boss": false,
+    "locations": [
+      "underwater_sanctuary",
+      "vertigo_beach"
+    ],
+    "min_weight": 1.0,
+    "max_weight": 8.0,
+    "base_coins": 2500,
+    "base_tokens": 2,
+    "emote": "<:blue_tang:1561427294306705550>",
+    "image_url": "https://cdn.discordapp.com/emojis/1221076511210340413.png",
+    "description": "Does not taste as tangy as you might expect!"
+  },
+  "crayfish": {
+    "id": "crayfish",
+    "name": "Crayfish",
+    "rarity": "Common",
+    "is_boss": false,
+    "locations": [
+      "wily_river",
+      "mystic_pond"
+    ],
+    "min_weight": 1.0,
+    "max_weight": 8.0,
+    "base_coins": 2500,
+    "base_tokens": 2,
+    "emote": "<:crayfish:1561508273469788272>",
+    "image_url": "https://cdn.discordapp.com/emojis/1112017991253630996.png",
+    "description": "Lobsters have the fame, but crayfish know how to get down and dirty."
+  },
+  "jellyfish": {
+    "id": "jellyfish",
+    "name": "Jellyfish",
+    "rarity": "Common",
+    "is_boss": false,
+    "locations": [
+      "vertigo_beach",
+      "ice_caves",
+      "underwater_sanctuary"
+    ],
+    "min_weight": 1.0,
+    "max_weight": 8.0,
+    "base_coins": 2500,
+    "base_tokens": 2,
+    "emote": "<:jellyfish:1561508277031014460>",
+    "image_url": "https://cdn.discordapp.com/emojis/971160094349869126.png",
+    "description": "The jellyfish's dance can mesmerize you into submission. Look away!"
+  },
+  "zombie_fish": {
+    "id": "zombie_fish",
+    "name": "Zombie Fish",
+    "rarity": "Common",
+    "is_boss": false,
+    "locations": [
+      "crypt_keepers_pond"
+    ],
+    "min_weight": 1.0,
+    "max_weight": 8.0,
+    "base_coins": 2500,
+    "base_tokens": 2,
+    "emote": "<:zombie_fish:1561508280159698946>",
+    "image_url": "https://cdn.discordapp.com/emojis/1152181887800979506.png",
+    "description": "Keeping this fish in a tank with other fish, is just ASKING for a tank full of more of them. (Not real)"
+  },
+  "catfish": {
+    "id": "catfish",
+    "name": "Catfish",
+    "rarity": "Very Common",
+    "is_boss": false,
+    "locations": [
+      "wily_river",
+      "ice_caves"
+    ],
+    "min_weight": 0.5,
+    "max_weight": 3.5,
+    "base_coins": 1200,
+    "base_tokens": 1,
+    "emote": "<:catfish:1561508284052283554>",
+    "image_url": "https://cdn.discordapp.com/emojis/1151812947010670692.png",
+    "description": "This is the fish that looks like a cat, not the one sliding into your DMs."
+  },
+  "minnow": {
+    "id": "minnow",
+    "name": "Minnow",
+    "rarity": "Absurdly Common",
+    "is_boss": false,
+    "locations": [
+      "wily_river",
+      "camp_guillermo",
+      "snowy_mountains"
+    ],
+    "min_weight": 0.1,
+    "max_weight": 1.5,
+    "base_coins": 500,
+    "base_tokens": 1,
+    "emote": "<:fish_minnow:1561427095287111803>",
+    "image_url": "https://cdn.discordapp.com/emojis/1111645414802870372.png",
+    "description": "Sometimes you have to catch a mound of minnows before you can find the marlin of your dreams."
+  },
+  "bluegill": {
+    "id": "bluegill",
+    "name": "Bluegill",
+    "rarity": "Common",
+    "is_boss": false,
+    "locations": [
+      "underwater_sanctuary",
+      "crypt_keepers_pond"
+    ],
+    "min_weight": 1.0,
+    "max_weight": 8.0,
+    "base_coins": 2500,
+    "base_tokens": 2,
+    "emote": "<:bluegill:1561508287717965895>",
+    "image_url": "https://cdn.discordapp.com/emojis/1109207286909517834.png",
+    "description": "Chasing your blues away one fin twitch at a time."
+  },
+  "bony_crescent_fish": {
+    "id": "bony_crescent_fish",
+    "name": "Bony Crescent Fish",
+    "rarity": "Regular",
+    "is_boss": false,
+    "locations": [
+      "camp_guillermo",
+      "ice_caves"
+    ],
+    "min_weight": 3.0,
+    "max_weight": 15.0,
+    "base_coins": 8000,
+    "base_tokens": 4,
+    "emote": "<a:bony_crescent_fish:1561508291169755217>",
+    "image_url": "https://cdn.discordapp.com/emojis/1387602764766642197.gif",
+    "description": "Similar to a skeleton fish, this creature mysteriously lives and even thrives past life."
+  },
+  "box_turtle": {
+    "id": "box_turtle",
+    "name": "Box Turtle",
+    "rarity": "Common",
+    "is_boss": false,
+    "locations": [
+      "love_island",
+      "wily_river"
+    ],
+    "min_weight": 1.0,
+    "max_weight": 8.0,
+    "base_coins": 2500,
+    "base_tokens": 2,
+    "emote": "<:box_turtle:1561508294764265523>",
+    "image_url": "https://cdn.discordapp.com/emojis/1174910072023961700.png",
+    "description": "It's a little shy, but if you knock politely it might stick its head out."
+  },
+  "boxfish": {
+    "id": "boxfish",
+    "name": "Boxfish",
+    "rarity": "Regular",
+    "is_boss": false,
+    "locations": [
+      "snowy_mountains",
+      "underwater_sanctuary"
+    ],
+    "min_weight": 3.0,
+    "max_weight": 15.0,
+    "base_coins": 8000,
+    "base_tokens": 4,
+    "emote": "<:boxfish:1561508298233094164>",
+    "image_url": "https://cdn.discordapp.com/emojis/1260027031010414592.png",
+    "description": "It's a fish in a box, the musical."
+  },
+  "bullfrog": {
+    "id": "bullfrog",
+    "name": "Bullfrog",
+    "rarity": "Rare",
+    "is_boss": false,
+    "locations": [
+      "ice_caves",
+      "vertigo_beach"
+    ],
+    "min_weight": 8.0,
+    "max_weight": 40.0,
+    "base_coins": 25000,
+    "base_tokens": 10,
+    "emote": "<:bullfrog:1561508301131481100>",
+    "image_url": "https://cdn.discordapp.com/emojis/1174910103753850913.png",
+    "description": "It's not the prince you hoped for, but you can still kiss it anyway."
+  },
+  "bunyip": {
+    "id": "bunyip",
+    "name": "Bunyip",
+    "rarity": "Common",
+    "is_boss": false,
+    "locations": [
+      "ice_caves",
+      "vertigo_beach"
+    ],
+    "min_weight": 1.0,
+    "max_weight": 8.0,
+    "base_coins": 2500,
+    "base_tokens": 2,
+    "emote": "<:bunyip:1561508305107554354>",
+    "image_url": "https://cdn.discordapp.com/emojis/1178677279698718750.png",
+    "description": "As you stare into the endless void of its eyes, you wonder, did you reel in a catch or a curse?"
+  },
+  "cave_creeper": {
+    "id": "cave_creeper",
+    "name": "Cave Creeper",
+    "rarity": "Regular",
+    "is_boss": false,
+    "locations": [
+      "wily_river",
+      "mystic_pond"
+    ],
+    "min_weight": 3.0,
+    "max_weight": 15.0,
+    "base_coins": 8000,
+    "base_tokens": 4,
+    "emote": "<:cave_creeper:1561508308794220654>",
+    "image_url": "https://cdn.discordapp.com/emojis/1352279606543122466.png",
+    "description": "Aggressive and travels in packs usually. Ew."
+  },
+  "cephy": {
+    "id": "cephy",
+    "name": "Cephy",
+    "rarity": "Very Rare",
+    "is_boss": false,
+    "locations": [
+      "ice_caves",
+      "vertigo_beach"
+    ],
+    "min_weight": 20.0,
+    "max_weight": 120.0,
+    "base_coins": 80000,
+    "base_tokens": 25,
+    "emote": "<a:cephy:1561508312061837342>",
+    "image_url": "https://cdn.discordapp.com/emojis/1532179983907291247.gif",
+    "description": "Just a little guy with a lot on its tentacles."
+  },
+  "charybdis": {
+    "id": "charybdis",
+    "name": "Charybdis",
+    "rarity": "Common",
+    "is_boss": false,
+    "locations": [
+      "snowy_mountains",
+      "underwater_sanctuary"
+    ],
+    "min_weight": 1.0,
+    "max_weight": 8.0,
+    "base_coins": 2500,
+    "base_tokens": 2,
+    "emote": "<:charybdis:1561508315727667230>",
+    "image_url": "https://cdn.discordapp.com/emojis/1111764149786120195.png",
+    "description": "WARNING: Avoid entrapment, or be swallowed into its vortex of doom."
+  },
+  "chocolate_fish": {
+    "id": "chocolate_fish",
+    "name": "Chocolate Fish",
+    "rarity": "Regular",
+    "is_boss": false,
+    "locations": [
+      "vertigo_beach",
+      "camp_guillermo"
+    ],
+    "min_weight": 3.0,
+    "max_weight": 15.0,
+    "base_coins": 8000,
+    "base_tokens": 4,
+    "emote": "<:chocolate_fish:1561508319351410688>",
+    "image_url": "https://cdn.discordapp.com/emojis/1470472213575766070.png",
+    "description": "Do not eat this, it's FAKE chocolate!"
+  },
+  "clown_loach": {
+    "id": "clown_loach",
+    "name": "Clown Loach",
+    "rarity": "Common",
+    "is_boss": false,
+    "locations": [
+      "vertigo_beach",
+      "camp_guillermo"
+    ],
+    "min_weight": 1.0,
+    "max_weight": 8.0,
+    "base_coins": 2500,
+    "base_tokens": 2,
+    "emote": "<:clown_loach:1561507990471966800>",
+    "image_url": "https://cdn.discordapp.com/emojis/1260027094814036068.png",
+    "description": "Clowning is their approach, the loach."
+  },
+  "clownfish": {
+    "id": "clownfish",
+    "name": "Clownfish",
+    "rarity": "Regular",
+    "is_boss": false,
+    "locations": [
+      "wily_river",
+      "mystic_pond"
+    ],
+    "min_weight": 3.0,
+    "max_weight": 15.0,
+    "base_coins": 8000,
+    "base_tokens": 4,
+    "emote": "<:clownfish:1561508322446671923>",
+    "image_url": "https://cdn.discordapp.com/emojis/1168411688899461130.png",
+    "description": "This species NEVER loses their sons. Never."
+  },
+  "coco_claw_fish": {
+    "id": "coco_claw_fish",
+    "name": "Coco Claw Fish",
+    "rarity": "Rare",
+    "is_boss": false,
+    "locations": [
+      "wily_river",
+      "mystic_pond"
+    ],
+    "min_weight": 8.0,
+    "max_weight": 40.0,
+    "base_coins": 25000,
+    "base_tokens": 10,
+    "emote": "<:coco_claw_fish:1561508326393778298>",
+    "image_url": "https://cdn.discordapp.com/emojis/1352748312884936851.png",
+    "description": "The people of Naboon fear this."
+  },
+  "cod": {
+    "id": "cod",
+    "name": "Cod",
+    "rarity": "Common",
+    "is_boss": false,
+    "locations": [
+      "mystic_pond",
+      "love_island"
+    ],
+    "min_weight": 1.0,
+    "max_weight": 8.0,
+    "base_coins": 2500,
+    "base_tokens": 2,
+    "emote": "<:cod:1561508329736503419>",
+    "image_url": "https://cdn.discordapp.com/emojis/1111363785274441832.png",
+    "description": "This isn't that kind of COD. Stop shooting!"
+  },
+  "coelacanth": {
+    "id": "coelacanth",
+    "name": "Coelacanth",
+    "rarity": "Regular",
+    "is_boss": false,
+    "locations": [
+      "love_island",
+      "wily_river"
+    ],
+    "min_weight": 3.0,
+    "max_weight": 15.0,
+    "base_coins": 8000,
+    "base_tokens": 4,
+    "emote": "<:coelacanth:1561508333473497200>",
+    "image_url": "https://cdn.discordapp.com/emojis/1183094548533096619.png",
+    "description": "This thing's going to outlive us all. You might as well throw it back."
+  },
+  "colorful_leech": {
+    "id": "colorful_leech",
+    "name": "Colorful Leech",
+    "rarity": "Very Rare",
+    "is_boss": false,
+    "locations": [
+      "underwater_sanctuary",
+      "crypt_keepers_pond"
+    ],
+    "min_weight": 20.0,
+    "max_weight": 120.0,
+    "base_coins": 80000,
+    "base_tokens": 25,
+    "emote": "<:colorful_leech:1561508336992784384>",
+    "image_url": "https://cdn.discordapp.com/emojis/1262537716881424496.png",
+    "description": "A bunch of color leeches are sucking on my arm. Stop them, Kenny. Make them STOP."
+  },
+  "crabshank": {
+    "id": "crabshank",
+    "name": "Crabshank",
+    "rarity": "Common",
+    "is_boss": false,
+    "locations": [
+      "crypt_keepers_pond",
+      "snowy_mountains"
+    ],
+    "min_weight": 1.0,
+    "max_weight": 8.0,
+    "base_coins": 2500,
+    "base_tokens": 2,
+    "emote": "<:crabshank:1561508340427657306>",
+    "image_url": "https://cdn.discordapp.com/emojis/1352280063864733766.png",
+    "description": "What happens if you mix a crab, a snake, and a prison shank? This guy."
+  },
+  "crappie": {
+    "id": "crappie",
+    "name": "Crappie",
+    "rarity": "Regular",
+    "is_boss": false,
+    "locations": [
+      "underwater_sanctuary",
+      "crypt_keepers_pond"
+    ],
+    "min_weight": 3.0,
+    "max_weight": 15.0,
+    "base_coins": 8000,
+    "base_tokens": 4,
+    "emote": "<:crappie:1561508343913250978>",
+    "image_url": "https://cdn.discordapp.com/emojis/1151504745316499519.png",
+    "description": "Despite being named crappie, it actually is a pretty clean fish by fish standards."
+  },
+  "crispfin": {
+    "id": "crispfin",
+    "name": "Crispfin",
+    "rarity": "Common",
+    "is_boss": false,
+    "locations": [
+      "love_island",
+      "wily_river"
+    ],
+    "min_weight": 1.0,
+    "max_weight": 8.0,
+    "base_coins": 2500,
+    "base_tokens": 2,
+    "emote": "<:crispfin:1561508346971033743>",
+    "image_url": "https://cdn.discordapp.com/emojis/1282003338082123959.png",
+    "description": "This creature has normalized existing in extremely volatile water temperatures."
+  },
+  "cupid_fish": {
+    "id": "cupid_fish",
+    "name": "Cupid Fish",
+    "rarity": "Regular",
+    "is_boss": false,
+    "locations": [
+      "love_island"
+    ],
+    "min_weight": 3.0,
+    "max_weight": 15.0,
+    "base_coins": 8000,
+    "base_tokens": 4,
+    "emote": "<:cupid_fish:1561508351513198692>",
+    "image_url": "https://cdn.discordapp.com/emojis/1470508067115499621.png",
+    "description": "A rarity on Love Island, this fish inspires all the other fish to love each other instead of rising up against their oppressors."
+  },
+  "deeppod": {
+    "id": "deeppod",
+    "name": "Deeppod",
+    "rarity": "Rare",
+    "is_boss": false,
+    "locations": [
+      "underwater_sanctuary"
+    ],
+    "min_weight": 8.0,
+    "max_weight": 40.0,
+    "base_coins": 25000,
+    "base_tokens": 10,
+    "emote": "<a:deeppod:1561508355263041636>",
+    "image_url": "https://cdn.discordapp.com/emojis/1532178700383162370.gif",
+    "description": "A roly-poly that took the elevator way too far down."
+  },
+  "demonfish": {
+    "id": "demonfish",
+    "name": "Demonfish",
+    "rarity": "Common",
+    "is_boss": false,
+    "locations": [
+      "crypt_keepers_pond"
+    ],
+    "min_weight": 1.0,
+    "max_weight": 8.0,
+    "base_coins": 2500,
+    "base_tokens": 2,
+    "emote": "<:demonfish:1561508359159545897>",
+    "image_url": "https://cdn.discordapp.com/emojis/1282003346101764146.png",
+    "description": "This creature knows your deepest desires and how to exploit them."
+  },
+  "desolate_yetifish": {
+    "id": "desolate_yetifish",
+    "name": "Desolate Yetifish",
+    "rarity": "Regular",
+    "is_boss": false,
+    "locations": [
+      "ice_caves",
+      "snowy_mountains"
+    ],
+    "min_weight": 3.0,
+    "max_weight": 15.0,
+    "base_coins": 8000,
+    "base_tokens": 4,
+    "emote": "<:desolate_yetifish:1561508362737291265>",
+    "image_url": "https://cdn.discordapp.com/emojis/1319850183663681616.png",
+    "description": "Intelligent creature, only falls for intelligent fisherfolk tricks."
+  },
+  "draethar": {
+    "id": "draethar",
+    "name": "Draethar",
+    "rarity": "Very Rare",
+    "is_boss": false,
+    "locations": [
+      "ice_caves",
+      "vertigo_beach"
+    ],
+    "min_weight": 20.0,
+    "max_weight": 120.0,
+    "base_coins": 80000,
+    "base_tokens": 25,
+    "emote": "<:draethar:1561508366105313303>",
+    "image_url": "https://cdn.discordapp.com/emojis/1284851946565406872.png",
+    "description": "While seeming impractical, this demonic entity uses legs to effectively attack nearby victims."
+  },
+  "electric_eel": {
+    "id": "electric_eel",
+    "name": "Electric Eel",
+    "rarity": "Common",
+    "is_boss": false,
+    "locations": [
+      "ice_caves",
+      "vertigo_beach"
+    ],
+    "min_weight": 1.0,
+    "max_weight": 8.0,
+    "base_coins": 2500,
+    "base_tokens": 2,
+    "emote": "<:electric_eel:1561507978396565605>",
+    "image_url": "https://cdn.discordapp.com/emojis/1111745593405100093.png",
+    "description": "Charged and ready to light up your day!"
+  },
+  "festive_koi": {
+    "id": "festive_koi",
+    "name": "Festive Koi",
+    "rarity": "Regular",
+    "is_boss": false,
+    "locations": [
+      "ice_caves",
+      "vertigo_beach"
+    ],
+    "min_weight": 3.0,
+    "max_weight": 15.0,
+    "base_coins": 8000,
+    "base_tokens": 4,
+    "emote": "<a:festive_koi:1561508370509340682>",
+    "image_url": "https://cdn.discordapp.com/emojis/1387602682981908493.gif",
+    "description": "Not only is this koi beautiful, but somehow it has adapted to live in salty water."
+  },
+  "fleshbiter": {
+    "id": "fleshbiter",
+    "name": "Fleshbiter",
+    "rarity": "Common",
+    "is_boss": false,
+    "locations": [
+      "crypt_keepers_pond"
+    ],
+    "min_weight": 1.0,
+    "max_weight": 8.0,
+    "base_coins": 2500,
+    "base_tokens": 2,
+    "emote": "<:fleshbiter:1561508373868847225>",
+    "image_url": "https://cdn.discordapp.com/emojis/1282003340099719188.png",
+    "description": "This demonic entity not only bites, but also infects the mind of the victim with their bite."
+  },
+  "fleshfish": {
+    "id": "fleshfish",
+    "name": "Fleshfish",
+    "rarity": "Regular",
+    "is_boss": false,
+    "locations": [
+      "crypt_keepers_pond"
+    ],
+    "min_weight": 3.0,
+    "max_weight": 15.0,
+    "base_coins": 8000,
+    "base_tokens": 4,
+    "emote": "<:fleshfish:1561508377249448026>",
+    "image_url": "https://cdn.discordapp.com/emojis/1282003333162471424.png",
+    "description": "This is made from what seems to be the flesh of deceased creatures."
+  },
+  "flounder": {
+    "id": "flounder",
+    "name": "Flounder",
+    "rarity": "Rare",
+    "is_boss": false,
+    "locations": [
+      "snowy_mountains",
+      "underwater_sanctuary"
+    ],
+    "min_weight": 8.0,
+    "max_weight": 40.0,
+    "base_coins": 25000,
+    "base_tokens": 10,
+    "emote": "<:flounder:1561508380579856525>",
+    "image_url": "https://cdn.discordapp.com/emojis/1157404684043165756.png",
+    "description": "Now you see it, now you don't."
+  },
+  "fodderfeed": {
+    "id": "fodderfeed",
+    "name": "Fodderfeed",
+    "rarity": "Common",
+    "is_boss": false,
+    "locations": [
+      "ice_caves",
+      "vertigo_beach"
+    ],
+    "min_weight": 1.0,
+    "max_weight": 8.0,
+    "base_coins": 2500,
+    "base_tokens": 2,
+    "emote": "<:fodderfeed:1561508383855607808>",
+    "image_url": "https://cdn.discordapp.com/emojis/1282003344331767849.png",
+    "description": "This creature has developed a way to survive being eaten by generating new flesh constantly."
+  },
+  "forktail_biter": {
+    "id": "forktail_biter",
+    "name": "Forktail Biter",
+    "rarity": "Regular",
+    "is_boss": false,
+    "locations": [
+      "mystic_pond",
+      "love_island"
+    ],
+    "min_weight": 3.0,
+    "max_weight": 15.0,
+    "base_coins": 8000,
+    "base_tokens": 4,
+    "emote": "<:forktail_biter:1561508387232161905>",
+    "image_url": "https://cdn.discordapp.com/emojis/1282003343312420906.png",
+    "description": "When threatened by other creatures, this fish points its tail at the attacker."
+  },
+  "garryfesh": {
+    "id": "garryfesh",
+    "name": "Garryfesh",
+    "rarity": "Very Rare",
+    "is_boss": false,
+    "locations": [
+      "snowy_mountains",
+      "underwater_sanctuary"
+    ],
+    "min_weight": 20.0,
+    "max_weight": 120.0,
+    "base_coins": 80000,
+    "base_tokens": 25,
+    "emote": "<:garryfesh:1561508390629539862>",
+    "image_url": "https://cdn.discordapp.com/emojis/1352279699031724143.png",
+    "description": "A fish named Garry. Edible, funny looking, massive ego."
+  },
+  "giant_squid": {
+    "id": "giant_squid",
+    "name": "Giant Squid",
+    "rarity": "Common",
+    "is_boss": false,
+    "locations": [
+      "underwater_sanctuary"
+    ],
+    "min_weight": 1.0,
+    "max_weight": 8.0,
+    "base_coins": 2500,
+    "base_tokens": 2,
+    "emote": "<:giant_squid:1561508394559610923>",
+    "image_url": "https://cdn.discordapp.com/emojis/1110527391954124832.png",
+    "description": "World's best hugger 5 years in a row, with only one accidental murder on record."
+  },
+  "glowlight_neontetra": {
+    "id": "glowlight_neontetra",
+    "name": "Glowlight Neontetra",
+    "rarity": "Regular",
+    "is_boss": false,
+    "locations": [
+      "crypt_keepers_pond",
+      "snowy_mountains"
+    ],
+    "min_weight": 3.0,
+    "max_weight": 15.0,
+    "base_coins": 8000,
+    "base_tokens": 4,
+    "emote": "<:glowlight_neontetra:1561508398745387078>",
+    "image_url": "https://cdn.discordapp.com/emojis/1266856966966480896.png",
+    "description": "Glowing bright like a diamond? No that's not the right lyrics."
+  },
+  "golden_fairy_basslet": {
+    "id": "golden_fairy_basslet",
+    "name": "Golden Fairy Basslet",
+    "rarity": "Common",
+    "is_boss": false,
+    "locations": [
+      "ice_caves",
+      "vertigo_beach"
+    ],
+    "min_weight": 1.0,
+    "max_weight": 8.0,
+    "base_coins": 2500,
+    "base_tokens": 2,
+    "emote": "<a:golden_fairy_basslet:1561508402365210726>",
+    "image_url": "https://cdn.discordapp.com/emojis/1499961009530605719.gif",
+    "description": "Tinkerbell's juicer cousin. Glittery, golden, and absolutely will not grant you wishes."
+  },
+  "golden_smooth_trunkfish": {
+    "id": "golden_smooth_trunkfish",
+    "name": "Golden Smooth Trunkfish",
+    "rarity": "Regular",
+    "is_boss": false,
+    "locations": [
+      "mystic_pond",
+      "love_island"
+    ],
+    "min_weight": 3.0,
+    "max_weight": 15.0,
+    "base_coins": 8000,
+    "base_tokens": 4,
+    "emote": "<a:golden_smooth_trunkfish:1561508405812666560>",
+    "image_url": "https://cdn.discordapp.com/emojis/1499962016838975499.gif",
+    "description": "Smooth like a baby's behind, except it's a fish and also armored."
+  },
+  "goobafish": {
+    "id": "goobafish",
+    "name": "Goobafish",
+    "rarity": "Rare",
+    "is_boss": false,
+    "locations": [
+      "wily_river",
+      "mystic_pond"
+    ],
+    "min_weight": 8.0,
+    "max_weight": 40.0,
+    "base_coins": 25000,
+    "base_tokens": 10,
+    "emote": "<:goobafish:1561508409352912906>",
+    "image_url": "https://cdn.discordapp.com/emojis/1352747832867815484.png",
+    "description": "IM A GOOFY GOOBER YEAH"
+  },
+  "gorgolox": {
+    "id": "gorgolox",
+    "name": "Gorgolox",
+    "rarity": "Common",
+    "is_boss": false,
+    "locations": [
+      "snowy_mountains",
+      "underwater_sanctuary"
+    ],
+    "min_weight": 1.0,
+    "max_weight": 8.0,
+    "base_coins": 2500,
+    "base_tokens": 2,
+    "emote": "<:gorgolox:1561508413152694496>",
+    "image_url": "https://cdn.discordapp.com/emojis/1160324742587363329.png",
+    "description": "It knows no fear, but you soon will, as this eerily heavy creature plots your demise."
+  },
+  "green_neontetra": {
+    "id": "green_neontetra",
+    "name": "Green Neontetra",
+    "rarity": "Regular",
+    "is_boss": false,
+    "locations": [
+      "love_island",
+      "wily_river"
+    ],
+    "min_weight": 3.0,
+    "max_weight": 15.0,
+    "base_coins": 8000,
+    "base_tokens": 4,
+    "emote": "<:green_neontetra:1561508416864657429>",
+    "image_url": "https://cdn.discordapp.com/emojis/1266856977615818784.png",
+    "description": "Is the green in the room with us now?"
+  },
+  "guppy": {
+    "id": "guppy",
+    "name": "Guppy",
+    "rarity": "Very Rare",
+    "is_boss": false,
+    "locations": [
+      "love_island",
+      "wily_river"
+    ],
+    "min_weight": 20.0,
+    "max_weight": 120.0,
+    "base_coins": 80000,
+    "base_tokens": 25,
+    "emote": "<:guppy:1561508420555907223>",
+    "image_url": "https://cdn.discordapp.com/emojis/1151705822343200848.png",
+    "description": "One example of a beautiful creature that sometimes has thyroid issues."
+  },
+  "hammerhead_shark": {
+    "id": "hammerhead_shark",
+    "name": "Hammerhead Shark",
+    "rarity": "Common",
+    "is_boss": false,
+    "locations": [
+      "underwater_sanctuary"
+    ],
+    "min_weight": 1.0,
+    "max_weight": 8.0,
+    "base_coins": 2500,
+    "base_tokens": 2,
+    "emote": "<:hammerhead_shark:1561508424179650660>",
+    "image_url": "https://cdn.discordapp.com/emojis/1111457207993770014.png",
+    "description": "You better bring the right tools if you want to nail this catch."
+  },
+  "heartbreaker": {
+    "id": "heartbreaker",
+    "name": "Heartbreaker",
+    "rarity": "Regular",
+    "is_boss": false,
+    "locations": [
+      "love_island"
+    ],
+    "min_weight": 3.0,
+    "max_weight": 15.0,
+    "base_coins": 8000,
+    "base_tokens": 4,
+    "emote": "<a:heartbreaker:1561508427757260881>",
+    "image_url": "https://cdn.discordapp.com/emojis/1470523739656683565.gif",
+    "description": "A dystopian creature that cannot be trusted with your heart."
+  },
+  "honeycomb_cowfish": {
+    "id": "honeycomb_cowfish",
+    "name": "Honeycomb Cowfish",
+    "rarity": "Common",
+    "is_boss": false,
+    "locations": [
+      "crypt_keepers_pond",
+      "snowy_mountains"
+    ],
+    "min_weight": 1.0,
+    "max_weight": 8.0,
+    "base_coins": 2500,
+    "base_tokens": 2,
+    "emote": "<a:honeycomb_cowfish:1561508431251374222>",
+    "image_url": "https://cdn.discordapp.com/emojis/1499963361851342900.gif",
+    "description": "Honey, I'm cooomb! ...okay sorry, please continue."
+  },
+  "insane_fish": {
+    "id": "insane_fish",
+    "name": "Insane Fish",
+    "rarity": "Regular",
+    "is_boss": false,
+    "locations": [
+      "love_island",
+      "wily_river"
+    ],
+    "min_weight": 3.0,
+    "max_weight": 15.0,
+    "base_coins": 8000,
+    "base_tokens": 4,
+    "emote": "<a:insane_fish:1561508434891767920>",
+    "image_url": "https://cdn.discordapp.com/emojis/1308906823704903831.gif",
+    "description": "This fish is both insanely lucky to catch, and insane in its little brain."
+  },
+  "issrakr": {
+    "id": "issrakr",
+    "name": "Issrakr",
+    "rarity": "Rare",
+    "is_boss": false,
+    "locations": [
+      "underwater_sanctuary",
+      "crypt_keepers_pond"
+    ],
+    "min_weight": 8.0,
+    "max_weight": 40.0,
+    "base_coins": 25000,
+    "base_tokens": 10,
+    "emote": "<:issrakr:1561508438310387762>",
+    "image_url": "https://cdn.discordapp.com/emojis/1175888398402211880.png",
+    "description": "A nightmare that thrives in cold, dark waters, always lurking deep beneath the surface."
+  },
+  "jormungandr": {
+    "id": "jormungandr",
+    "name": "Jormungandr",
+    "rarity": "Common",
+    "is_boss": false,
+    "locations": [
+      "camp_guillermo",
+      "ice_caves"
+    ],
+    "min_weight": 1.0,
+    "max_weight": 8.0,
+    "base_coins": 2500,
+    "base_tokens": 2,
+    "emote": "<:jormungandr:1561508442152239236>",
+    "image_url": "https://cdn.discordapp.com/emojis/1111558459813531669.png",
+    "description": "You can circle the globe and never catch a glimpse of this elusive legend."
+  },
+  "kathzilla": {
+    "id": "kathzilla",
+    "name": "Kathzilla",
+    "rarity": "Regular",
+    "is_boss": false,
+    "locations": [
+      "wily_river",
+      "mystic_pond"
+    ],
+    "min_weight": 3.0,
+    "max_weight": 15.0,
+    "base_coins": 8000,
+    "base_tokens": 4,
+    "emote": "<:kathzilla:1561508445549633576>",
+    "image_url": "https://cdn.discordapp.com/emojis/1221076500405817384.png",
+    "description": "A fearsome creature with a keen eye for decoration."
+  },
+  "killer_triangle": {
+    "id": "killer_triangle",
+    "name": "Killer Triangle",
+    "rarity": "Very Rare",
+    "is_boss": false,
+    "locations": [
+      "crypt_keepers_pond"
+    ],
+    "min_weight": 20.0,
+    "max_weight": 120.0,
+    "base_coins": 80000,
+    "base_tokens": 25,
+    "emote": "<a:killer_triangle:1561508449441947688>",
+    "image_url": "https://cdn.discordapp.com/emojis/1387602935055253729.gif",
+    "description": "Don't let this tiny creature fool you. It does NOT go in the round hole. Deadly."
+  },
+  "koi": {
+    "id": "koi",
+    "name": "Koi",
+    "rarity": "Common",
+    "is_boss": false,
+    "locations": [
+      "snowy_mountains",
+      "underwater_sanctuary"
+    ],
+    "min_weight": 1.0,
+    "max_weight": 8.0,
+    "base_coins": 2500,
+    "base_tokens": 2,
+    "emote": "<:koi:1561508452960833669>",
+    "image_url": "https://cdn.discordapp.com/emojis/1112742616216371202.png",
+    "description": "Did you steal this from someone's pond? Not cool!"
+  },
+  "kraken": {
+    "id": "kraken",
+    "name": "Kraken",
+    "rarity": "Regular",
+    "is_boss": false,
+    "locations": [
+      "ice_caves",
+      "vertigo_beach"
+    ],
+    "min_weight": 3.0,
+    "max_weight": 15.0,
+    "base_coins": 8000,
+    "base_tokens": 4,
+    "emote": "<:kraken:1561508456513544292>",
+    "image_url": "https://cdn.discordapp.com/emojis/1054468271841214566.png",
+    "description": "Everyone says release the kraken, but no one asks the kraken if it wants to be released."
+  },
+  "lanternfish": {
+    "id": "lanternfish",
+    "name": "Lanternfish",
+    "rarity": "Common",
+    "is_boss": false,
+    "locations": [
+      "camp_guillermo",
+      "ice_caves"
+    ],
+    "min_weight": 1.0,
+    "max_weight": 8.0,
+    "base_coins": 2500,
+    "base_tokens": 2,
+    "emote": "<a:lanternfish:1561508460225626172>",
+    "image_url": "https://cdn.discordapp.com/emojis/1532178900665503817.gif",
+    "description": "Bright idea, terrible hiding spot."
+  },
+  "leafy_sea_dragon": {
+    "id": "leafy_sea_dragon",
+    "name": "Leafy Sea Dragon",
+    "rarity": "Regular",
+    "is_boss": false,
+    "locations": [
+      "underwater_sanctuary",
+      "crypt_keepers_pond"
+    ],
+    "min_weight": 3.0,
+    "max_weight": 15.0,
+    "base_coins": 8000,
+    "base_tokens": 4,
+    "emote": "<:leafy_sea_dragon:1561508463811493980>",
+    "image_url": "https://cdn.discordapp.com/emojis/1174910052516233266.png",
+    "description": "Oh no, it's a dangerous dragon! Rawr."
+  },
+  "lonely_fish": {
+    "id": "lonely_fish",
+    "name": "Lonely Fish",
+    "rarity": "Rare",
+    "is_boss": false,
+    "locations": [
+      "wily_river",
+      "mystic_pond"
+    ],
+    "min_weight": 8.0,
+    "max_weight": 40.0,
+    "base_coins": 25000,
+    "base_tokens": 10,
+    "emote": "<a:lonely_fish:1561508467142037575>",
+    "image_url": "https://cdn.discordapp.com/emojis/1469774158044074044.gif",
+    "description": "An incredibly lonely creature, can only be caught by hands due to how touch-deprived it is."
+  },
+  "longlure_frogfish": {
+    "id": "longlure_frogfish",
+    "name": "Longlure Frogfish",
+    "rarity": "Common",
+    "is_boss": false,
+    "locations": [
+      "crypt_keepers_pond",
+      "snowy_mountains"
+    ],
+    "min_weight": 1.0,
+    "max_weight": 8.0,
+    "base_coins": 2500,
+    "base_tokens": 2,
+    "emote": "<a:longlure_frogfish:1561508470686220392>",
+    "image_url": "https://cdn.discordapp.com/emojis/1499962413305430078.gif",
+    "description": "It's not a frog. It's not a normal fish. It's a vibes-only deep-reef war crime."
+  },
+  "longnose_lancetfish": {
+    "id": "longnose_lancetfish",
+    "name": "Longnose Lancetfish",
+    "rarity": "Regular",
+    "is_boss": false,
+    "locations": [
+      "crypt_keepers_pond",
+      "snowy_mountains"
+    ],
+    "min_weight": 3.0,
+    "max_weight": 15.0,
+    "base_coins": 8000,
+    "base_tokens": 4,
+    "emote": "<a:longnose_lancetfish:1561508474444185610>",
+    "image_url": "https://cdn.discordapp.com/emojis/1499961695022616682.gif",
+    "description": "Pinocchio if he was seven feet long, all teeth, and absolutely seething."
+  },
+  "lovecauser": {
+    "id": "lovecauser",
+    "name": "Lovecauser",
+    "rarity": "Very Rare",
+    "is_boss": false,
+    "locations": [
+      "love_island"
+    ],
+    "min_weight": 20.0,
+    "max_weight": 120.0,
+    "base_coins": 80000,
+    "base_tokens": 25,
+    "emote": "<:lovecauser:1561508478143438849>",
+    "image_url": "https://cdn.discordapp.com/emojis/1470508226968551635.png",
+    "description": "When a cupid fish faces resistance from anti-fascist heartfish, it becomes a lovecauser."
+  },
+  "lusca": {
+    "id": "lusca",
+    "name": "Lusca",
+    "rarity": "Common",
+    "is_boss": false,
+    "locations": [
+      "crypt_keepers_pond",
+      "snowy_mountains"
+    ],
+    "min_weight": 1.0,
+    "max_weight": 8.0,
+    "base_coins": 2500,
+    "base_tokens": 2,
+    "emote": "<:lusca:1561508481654325359>",
+    "image_url": "https://cdn.discordapp.com/emojis/1221076502377009223.png",
+    "description": "Sharks are one thing to leave alone, but if you see a hint of tentacles below them, you might as well give up."
+  },
+  "mahi_mahi": {
+    "id": "mahi_mahi",
+    "name": "Mahi Mahi",
+    "rarity": "Regular",
+    "is_boss": false,
+    "locations": [
+      "love_island",
+      "wily_river"
+    ],
+    "min_weight": 3.0,
+    "max_weight": 15.0,
+    "base_coins": 8000,
+    "base_tokens": 4,
+    "emote": "<:mahi_mahi:1561508485185802370>",
+    "image_url": "https://cdn.discordapp.com/emojis/1111382991713865728.png",
+    "description": "So much fight it had to be named twice. Are you strong enough to bring one in?"
+  },
+  "mandarinfish": {
+    "id": "mandarinfish",
+    "name": "Mandarinfish",
+    "rarity": "Common",
+    "is_boss": false,
+    "locations": [
+      "snowy_mountains",
+      "underwater_sanctuary"
+    ],
+    "min_weight": 1.0,
+    "max_weight": 8.0,
+    "base_coins": 2500,
+    "base_tokens": 2,
+    "emote": "<:mandarinfish:1561508488386056305>",
+    "image_url": "https://cdn.discordapp.com/emojis/1260027053835681893.png",
+    "description": "Mandarinfish like to pander-n-fish."
+  },
+  "marlin": {
+    "id": "marlin",
+    "name": "Marlin",
+    "rarity": "Regular",
+    "is_boss": false,
+    "locations": [
+      "mystic_pond",
+      "love_island"
+    ],
+    "min_weight": 3.0,
+    "max_weight": 15.0,
+    "base_coins": 8000,
+    "base_tokens": 4,
+    "emote": "<:marlin:1561508491712143403>",
+    "image_url": "https://cdn.discordapp.com/emojis/1110215549637644410.png",
+    "description": "An elite catch that demands speed, skill, and strength. Can you keep up?"
+  },
+  "megalodon": {
+    "id": "megalodon",
+    "name": "Megalodon",
+    "rarity": "Rare",
+    "is_boss": false,
+    "locations": [
+      "crypt_keepers_pond",
+      "snowy_mountains"
+    ],
+    "min_weight": 8.0,
+    "max_weight": 40.0,
+    "base_coins": 25000,
+    "base_tokens": 10,
+    "emote": "<:megalodon:1561508495876956260>",
+    "image_url": "https://cdn.discordapp.com/emojis/1264283657376497815.png",
+    "description": "This megalodong is not your friend. Size does matter."
+  },
+  "meowgils": {
+    "id": "meowgils",
+    "name": "Meowgils",
+    "rarity": "Common",
+    "is_boss": false,
+    "locations": [
+      "love_island",
+      "wily_river"
+    ],
+    "min_weight": 1.0,
+    "max_weight": 8.0,
+    "base_coins": 2500,
+    "base_tokens": 2,
+    "emote": "<:meowgils:1561508499282993162>",
+    "image_url": "https://cdn.discordapp.com/emojis/1352747935661822052.png",
+    "description": "A giant space whale is nothing like a cat, the name is a trick. You got tricked."
+  },
+  "mesmor": {
+    "id": "mesmor",
+    "name": "Mesmor",
+    "rarity": "Regular",
+    "is_boss": false,
+    "locations": [
+      "underwater_sanctuary",
+      "crypt_keepers_pond"
+    ],
+    "min_weight": 3.0,
+    "max_weight": 15.0,
+    "base_coins": 8000,
+    "base_tokens": 4,
+    "emote": "<:mesmor:1561508502747488356>",
+    "image_url": "https://cdn.discordapp.com/emojis/1352279937545015307.png",
+    "description": "This creature is known to... take over your mind. Are you sure you want it in a tank?"
+  },
+  "montezuma_fish": {
+    "id": "montezuma_fish",
+    "name": "Montezuma Fish",
+    "rarity": "Very Rare",
+    "is_boss": false,
+    "locations": [
+      "wily_river",
+      "mystic_pond"
+    ],
+    "min_weight": 20.0,
+    "max_weight": 120.0,
+    "base_coins": 80000,
+    "base_tokens": 25,
+    "emote": "<a:montezuma_fish:1561508506367168562>",
+    "image_url": "https://cdn.discordapp.com/emojis/1387603149006835845.gif",
+    "description": "A fashion icon, this creature is like royalty under the water."
+  },
+  "narwhal": {
+    "id": "narwhal",
+    "name": "Narwhal",
+    "rarity": "Common",
+    "is_boss": false,
+    "locations": [
+      "underwater_sanctuary",
+      "crypt_keepers_pond"
+    ],
+    "min_weight": 1.0,
+    "max_weight": 8.0,
+    "base_coins": 2500,
+    "base_tokens": 2,
+    "emote": "<:narwhal:1561508509856833646>",
+    "image_url": "https://cdn.discordapp.com/emojis/1175888408573399040.png",
+    "description": "If you say it doesnât exist, itâll stab you with its horn."
+  },
+  "nelma": {
+    "id": "nelma",
+    "name": "Nelma",
+    "rarity": "Regular",
+    "is_boss": false,
+    "locations": [
+      "camp_guillermo",
+      "ice_caves"
+    ],
+    "min_weight": 3.0,
+    "max_weight": 15.0,
+    "base_coins": 8000,
+    "base_tokens": 4,
+    "emote": "<:nelma:1561508512931119185>",
+    "image_url": "https://cdn.discordapp.com/emojis/1175888402147717281.png",
+    "description": "Enjoys long swims in icy rivers and a little bit of vodka before bedtime."
+  },
+  "neon_tiger_fish": {
+    "id": "neon_tiger_fish",
+    "name": "Neon Tiger Fish",
+    "rarity": "Common",
+    "is_boss": false,
+    "locations": [
+      "camp_guillermo",
+      "ice_caves"
+    ],
+    "min_weight": 1.0,
+    "max_weight": 8.0,
+    "base_coins": 2500,
+    "base_tokens": 2,
+    "emote": "<a:neon_tiger_fish:1561508517050060810>",
+    "image_url": "https://cdn.discordapp.com/emojis/1387602486600142910.gif",
+    "description": "This kitty doesn't say Rawr, it says blub."
+  },
+  "neontetra": {
+    "id": "neontetra",
+    "name": "Neontetra",
+    "rarity": "Regular",
+    "is_boss": false,
+    "locations": [
+      "mystic_pond",
+      "love_island"
+    ],
+    "min_weight": 3.0,
+    "max_weight": 15.0,
+    "base_coins": 8000,
+    "base_tokens": 4,
+    "emote": "<:neontetra:1561508520866746368>",
+    "image_url": "https://cdn.discordapp.com/emojis/1266856954794606694.png",
+    "description": "Neon signs taste terrible."
+  },
+  "ocean_sunfish": {
+    "id": "ocean_sunfish",
+    "name": "Ocean Sunfish",
+    "rarity": "Rare",
+    "is_boss": false,
+    "locations": [
+      "mystic_pond",
+      "love_island"
+    ],
+    "min_weight": 8.0,
+    "max_weight": 40.0,
+    "base_coins": 25000,
+    "base_tokens": 10,
+    "emote": "<:ocean_sunfish:1561508524259942411>",
+    "image_url": "https://cdn.discordapp.com/emojis/1183094475527028736.png",
+    "description": "Leave the giant floating pancake alone. It's trying."
+  },
+  "ogua": {
+    "id": "ogua",
+    "name": "Ogua",
+    "rarity": "Common",
+    "is_boss": false,
+    "locations": [
+      "crypt_keepers_pond",
+      "snowy_mountains"
+    ],
+    "min_weight": 1.0,
+    "max_weight": 8.0,
+    "base_coins": 2500,
+    "base_tokens": 2,
+    "emote": "<:ogua:1561508528005447840>",
+    "image_url": "https://cdn.discordapp.com/emojis/1262786202730500138.png",
+    "description": "Legends say this creature's cousin taught kung-foo."
+  },
+  "oopsie_sea_killer": {
+    "id": "oopsie_sea_killer",
+    "name": "Oopsie Sea Killer",
+    "rarity": "Regular",
+    "is_boss": false,
+    "locations": [
+      "crypt_keepers_pond"
+    ],
+    "min_weight": 3.0,
+    "max_weight": 15.0,
+    "base_coins": 8000,
+    "base_tokens": 4,
+    "emote": "<:oopsie_sea_killer:1561508531474272357>",
+    "image_url": "https://cdn.discordapp.com/emojis/1352748189249437716.png",
+    "description": "The name doesn't include killer for no reason..."
+  },
+  "oscar": {
+    "id": "oscar",
+    "name": "Oscar",
+    "rarity": "Very Rare",
+    "is_boss": false,
+    "locations": [
+      "crypt_keepers_pond",
+      "snowy_mountains"
+    ],
+    "min_weight": 20.0,
+    "max_weight": 120.0,
+    "base_coins": 80000,
+    "base_tokens": 25,
+    "emote": "<:oscar:1561508535072981104>",
+    "image_url": "https://cdn.discordapp.com/emojis/1262537715354964020.png",
+    "description": "This fish's acting skills deserve an Oscar."
+  },
+  "pearl_danio": {
+    "id": "pearl_danio",
+    "name": "Pearl Danio",
+    "rarity": "Common",
+    "is_boss": false,
+    "locations": [
+      "love_island",
+      "wily_river"
+    ],
+    "min_weight": 1.0,
+    "max_weight": 8.0,
+    "base_coins": 2500,
+    "base_tokens": 2,
+    "emote": "<:pearl_danio:1561508538734350497>",
+    "image_url": "https://cdn.discordapp.com/emojis/1266856862909857923.png",
+    "description": "Pearls are the cause of batmen (plural)."
+  },
+  "peters_s_elephant_nose_fish": {
+    "id": "peters_s_elephant_nose_fish",
+    "name": "Peters's Elephant-Nose Fish",
+    "rarity": "Regular",
+    "is_boss": false,
+    "locations": [
+      "mystic_pond",
+      "love_island"
+    ],
+    "min_weight": 3.0,
+    "max_weight": 15.0,
+    "base_coins": 8000,
+    "base_tokens": 4,
+    "emote": "<:peters_s_elephant_nose_fish:1561508542232666133>",
+    "image_url": "https://cdn.discordapp.com/emojis/1262538120423936140.png",
+    "description": "People always point out that this fish is snooty."
+  },
+  "pink_heartfish": {
+    "id": "pink_heartfish",
+    "name": "Pink Heartfish",
+    "rarity": "Common",
+    "is_boss": false,
+    "locations": [
+      "love_island"
+    ],
+    "min_weight": 1.0,
+    "max_weight": 8.0,
+    "base_coins": 2500,
+    "base_tokens": 2,
+    "emote": "<:pink_heartfish:1561508546179235890>",
+    "image_url": "https://cdn.discordapp.com/emojis/1469773450590687235.png",
+    "description": "This pinkish fish is the lower class of the heart fish society"
+  },
+  "pink_leech": {
+    "id": "pink_leech",
+    "name": "Pink Leech",
+    "rarity": "Regular",
+    "is_boss": false,
+    "locations": [
+      "love_island",
+      "wily_river"
+    ],
+    "min_weight": 3.0,
+    "max_weight": 15.0,
+    "base_coins": 8000,
+    "base_tokens": 4,
+    "emote": "<:pink_leech:1561508549681741954>",
+    "image_url": "https://cdn.discordapp.com/emojis/1262537718555213935.png",
+    "description": "A bunch of leeches, I'm surrounded by a BUNCH of leeches."
+  },
+  "pink_stripe": {
+    "id": "pink_stripe",
+    "name": "Pink Stripe",
+    "rarity": "Rare",
+    "is_boss": false,
+    "locations": [
+      "mystic_pond",
+      "love_island"
+    ],
+    "min_weight": 8.0,
+    "max_weight": 40.0,
+    "base_coins": 25000,
+    "base_tokens": 10,
+    "emote": "<a:pink_stripe:1561508553276268659>",
+    "image_url": "https://cdn.discordapp.com/emojis/1387602351602401302.gif",
+    "description": "Iconic pink stripe, abstracted sharp fins!"
+  },
+  "piranha": {
+    "id": "piranha",
+    "name": "Piranha",
+    "rarity": "Common",
+    "is_boss": false,
+    "locations": [
+      "wily_river",
+      "mystic_pond"
+    ],
+    "min_weight": 1.0,
+    "max_weight": 8.0,
+    "base_coins": 2500,
+    "base_tokens": 2,
+    "emote": "<:piranha:1561508556547563560>",
+    "image_url": "https://cdn.discordapp.com/emojis/1113065355649220639.png",
+    "description": "Oh, they'll definitely be biting... just make sure it's the bait and not your fingers!"
+  },
+  "pliosaur": {
+    "id": "pliosaur",
+    "name": "Pliosaur",
+    "rarity": "Regular",
+    "is_boss": false,
+    "locations": [
+      "ice_caves",
+      "snowy_mountains"
+    ],
+    "min_weight": 3.0,
+    "max_weight": 15.0,
+    "base_coins": 8000,
+    "base_tokens": 4,
+    "emote": "<:pliosaur:1561508559928164473>",
+    "image_url": "https://cdn.discordapp.com/emojis/1175888400641970377.png",
+    "description": "Swims like a dolphin, eats like a shark, and parties like it's 150 million B.C."
+  },
+  "purple_heartfish": {
+    "id": "purple_heartfish",
+    "name": "Purple Heartfish",
+    "rarity": "Very Rare",
+    "is_boss": false,
+    "locations": [
+      "love_island"
+    ],
+    "min_weight": 20.0,
+    "max_weight": 120.0,
+    "base_coins": 80000,
+    "base_tokens": 25,
+    "emote": "<:purple_heartfish:1561508563707232338>",
+    "image_url": "https://cdn.discordapp.com/emojis/1469773579691491438.png",
+    "description": "The purple heartfish is the working middle class of the heartfish society"
+  },
+  "purple_tang": {
+    "id": "purple_tang",
+    "name": "Purple Tang",
+    "rarity": "Common",
+    "is_boss": false,
+    "locations": [
+      "ice_caves",
+      "vertigo_beach"
+    ],
+    "min_weight": 1.0,
+    "max_weight": 8.0,
+    "base_coins": 2500,
+    "base_tokens": 2,
+    "emote": "<:purple_tang:1561508567255744622>",
+    "image_url": "https://cdn.discordapp.com/emojis/1260027069648338975.png",
+    "description": "I never considered purple tasting tangy, I imagined more on the sweet side."
+  },
+  "rainbow_bass": {
+    "id": "rainbow_bass",
+    "name": "Rainbow Bass",
+    "rarity": "Regular",
+    "is_boss": false,
+    "locations": [
+      "crypt_keepers_pond",
+      "snowy_mountains"
+    ],
+    "min_weight": 3.0,
+    "max_weight": 15.0,
+    "base_coins": 8000,
+    "base_tokens": 4,
+    "emote": "<:rainbow_bass:1561508570560860342>",
+    "image_url": "https://cdn.discordapp.com/emojis/1110260295781318696.png",
+    "description": "If you want to taste the rainbow, you have to catch it first."
+  },
+  "rainbow_fish": {
+    "id": "rainbow_fish",
+    "name": "Rainbow Fish",
+    "rarity": "Common",
+    "is_boss": false,
+    "locations": [
+      "ice_caves",
+      "vertigo_beach"
+    ],
+    "min_weight": 1.0,
+    "max_weight": 8.0,
+    "base_coins": 2500,
+    "base_tokens": 2,
+    "emote": "<a:rainbow_fish:1561508574939713667>",
+    "image_url": "https://cdn.discordapp.com/emojis/1308906851714207766.gif",
+    "description": "THIS RAINBOW FISH IS ICONIC... unless you don't know how to read."
+  },
+  "red_arowana": {
+    "id": "red_arowana",
+    "name": "Red Arowana",
+    "rarity": "Regular",
+    "is_boss": false,
+    "locations": [
+      "camp_guillermo",
+      "ice_caves"
+    ],
+    "min_weight": 3.0,
+    "max_weight": 15.0,
+    "base_coins": 8000,
+    "base_tokens": 4,
+    "emote": "<:red_arowana:1561508578613788742>",
+    "image_url": "https://cdn.discordapp.com/emojis/971151079096061962.png",
+    "description": "You might be surprised to know that Red Arowana did not have plastic surgery for those chins."
+  },
+  "red_heartfish": {
+    "id": "red_heartfish",
+    "name": "Red Heartfish",
+    "rarity": "Rare",
+    "is_boss": false,
+    "locations": [
+      "love_island"
+    ],
+    "min_weight": 8.0,
+    "max_weight": 40.0,
+    "base_coins": 25000,
+    "base_tokens": 10,
+    "emote": "<:red_heartfish:1561508582380273714>",
+    "image_url": "https://cdn.discordapp.com/emojis/1469773701762519195.png",
+    "description": "The red heartfish is the leech of heartfish society, exploiting other heartfish for profit."
+  },
+  "red_spot_jelly": {
+    "id": "red_spot_jelly",
+    "name": "Red Spot Jelly",
+    "rarity": "Common",
+    "is_boss": false,
+    "locations": [
+      "vertigo_beach",
+      "camp_guillermo"
+    ],
+    "min_weight": 1.0,
+    "max_weight": 8.0,
+    "base_coins": 2500,
+    "base_tokens": 2,
+    "emote": "<a:red_spot_jelly:1561508585521811567>",
+    "image_url": "https://cdn.discordapp.com/emojis/1532178074035032064.gif",
+    "description": "It's not blushing. You're just staring too hard."
+  },
+  "redbreast_sunfish": {
+    "id": "redbreast_sunfish",
+    "name": "Redbreast Sunfish",
+    "rarity": "Regular",
+    "is_boss": false,
+    "locations": [
+      "wily_river",
+      "mystic_pond"
+    ],
+    "min_weight": 3.0,
+    "max_weight": 15.0,
+    "base_coins": 8000,
+    "base_tokens": 4,
+    "emote": "<:redbreast_sunfish:1561508677150843062>",
+    "image_url": "https://cdn.discordapp.com/emojis/1262538110219194390.png",
+    "description": "It is happy to not live in the ocean, like its cousin."
+  },
+  "rosefish": {
+    "id": "rosefish",
+    "name": "Rosefish",
+    "rarity": "Very Rare",
+    "is_boss": false,
+    "locations": [
+      "love_island"
+    ],
+    "min_weight": 20.0,
+    "max_weight": 120.0,
+    "base_coins": 80000,
+    "base_tokens": 25,
+    "emote": "<:rosefish:1561508681412120678>",
+    "image_url": "https://cdn.discordapp.com/emojis/1469773835703423029.png",
+    "description": "A rosefish a day keeps the divorce away"
+  },
+  "roundnose_grenadier": {
+    "id": "roundnose_grenadier",
+    "name": "Roundnose Grenadier",
+    "rarity": "Common",
+    "is_boss": false,
+    "locations": [
+      "mystic_pond",
+      "love_island"
+    ],
+    "min_weight": 1.0,
+    "max_weight": 8.0,
+    "base_coins": 2500,
+    "base_tokens": 2,
+    "emote": "<:roundnose_grenadier:1561508684905975918>",
+    "image_url": "https://cdn.discordapp.com/emojis/1262538113293484052.png",
+    "description": "This doesn't throw grenades, but it throwing grenades would make it easier to find."
+  },
+  "ruby_hoopfish": {
+    "id": "ruby_hoopfish",
+    "name": "Ruby Hoopfish",
+    "rarity": "Regular",
+    "is_boss": false,
+    "locations": [
+      "crypt_keepers_pond",
+      "snowy_mountains"
+    ],
+    "min_weight": 3.0,
+    "max_weight": 15.0,
+    "base_coins": 8000,
+    "base_tokens": 4,
+    "emote": "<:ruby_hoopfish:1561508688362209351>",
+    "image_url": "https://cdn.discordapp.com/emojis/1264283651882090588.png",
+    "description": "A hoopfish found in the wild on a planet other than ours, red like the blood of its enemies."
+  },
+  "sablefish": {
+    "id": "sablefish",
+    "name": "Sablefish",
+    "rarity": "Common",
+    "is_boss": false,
+    "locations": [
+      "vertigo_beach",
+      "camp_guillermo"
+    ],
+    "min_weight": 1.0,
+    "max_weight": 8.0,
+    "base_coins": 2500,
+    "base_tokens": 2,
+    "emote": "<:sablefish:1561508702039711764>",
+    "image_url": "https://cdn.discordapp.com/emojis/1262538119144804523.png",
+    "description": "Put this fish into your watery stable."
+  },
+  "sad_yellow_shark": {
+    "id": "sad_yellow_shark",
+    "name": "Sad Yellow Shark",
+    "rarity": "Regular",
+    "is_boss": false,
+    "locations": [
+      "underwater_sanctuary"
+    ],
+    "min_weight": 3.0,
+    "max_weight": 15.0,
+    "base_coins": 8000,
+    "base_tokens": 4,
+    "emote": "<a:sad_yellow_shark:1561508705466450072>",
+    "image_url": "https://cdn.discordapp.com/emojis/1387602592204587020.gif",
+    "description": "Depression is a way of life for this poor lil guy."
+  },
+  "sailfish": {
+    "id": "sailfish",
+    "name": "Sailfish",
+    "rarity": "Rare",
+    "is_boss": false,
+    "locations": [
+      "crypt_keepers_pond",
+      "snowy_mountains"
+    ],
+    "min_weight": 8.0,
+    "max_weight": 40.0,
+    "base_coins": 25000,
+    "base_tokens": 10,
+    "emote": "<:sailfish:1561508708964368455>",
+    "image_url": "https://cdn.discordapp.com/emojis/1221076504843390976.png",
+    "description": "Argh matey time to set sail! Oh this is a fish."
+  },
+  "salmon": {
+    "id": "salmon",
+    "name": "Salmon",
+    "rarity": "Common",
+    "is_boss": false,
+    "locations": [
+      "underwater_sanctuary",
+      "crypt_keepers_pond"
+    ],
+    "min_weight": 1.0,
+    "max_weight": 8.0,
+    "base_coins": 2500,
+    "base_tokens": 2,
+    "emote": "<:salmon:1561508712529797130>",
+    "image_url": "https://cdn.discordapp.com/emojis/1109260042005397574.png",
+    "description": "Sometimes you have to go against the stream if you want to catch the biggest fish."
+  },
+  "sandy_aqua_monster": {
+    "id": "sandy_aqua_monster",
+    "name": "Sandy Aqua Monster",
+    "rarity": "Regular",
+    "is_boss": false,
+    "locations": [
+      "love_island",
+      "wily_river"
+    ],
+    "min_weight": 3.0,
+    "max_weight": 15.0,
+    "base_coins": 8000,
+    "base_tokens": 4,
+    "emote": "<:sandy_aqua_monster:1561508717801766963>",
+    "image_url": "https://cdn.discordapp.com/emojis/1352748060018741291.png",
+    "description": "Strong enough to beat even the mightiest sea killers. Beware."
+  },
+  "sapphire_hoopfish": {
+    "id": "sapphire_hoopfish",
+    "name": "Sapphire Hoopfish",
+    "rarity": "Very Rare",
+    "is_boss": false,
+    "locations": [
+      "wily_river",
+      "mystic_pond"
+    ],
+    "min_weight": 20.0,
+    "max_weight": 120.0,
+    "base_coins": 80000,
+    "base_tokens": 25,
+    "emote": "<:sapphire_hoopfish:1561508721606008912>",
+    "image_url": "https://cdn.discordapp.com/emojis/1264283653328863253.png",
+    "description": "A hoopfish found in the wild on a planet other than ours, thought to be sad all the time."
+  },
+  "sardine": {
+    "id": "sardine",
+    "name": "Sardine",
+    "rarity": "Common",
+    "is_boss": false,
+    "locations": [
+      "mystic_pond",
+      "love_island"
+    ],
+    "min_weight": 1.0,
+    "max_weight": 8.0,
+    "base_coins": 2500,
+    "base_tokens": 2,
+    "emote": "<:sardine:1561508725225951232>",
+    "image_url": "https://cdn.discordapp.com/emojis/1110639618031886386.png",
+    "description": "Not all fish can be bathed in gold and stunningly beautiful. Someone has to be the sardine."
+  },
+  "scylla": {
+    "id": "scylla",
+    "name": "Scylla",
+    "rarity": "Regular",
+    "is_boss": false,
+    "locations": [
+      "vertigo_beach",
+      "camp_guillermo"
+    ],
+    "min_weight": 3.0,
+    "max_weight": 15.0,
+    "base_coins": 8000,
+    "base_tokens": 4,
+    "emote": "<:scylla:1561508729038311496>",
+    "image_url": "https://cdn.discordapp.com/emojis/1168411410141818911.png",
+    "description": "Scyllaâs wrath upon the tide, where whirlpools whisper of a twin's hide."
+  },
+  "sea_drakon_leviathan": {
+    "id": "sea_drakon_leviathan",
+    "name": "Sea Drakon Leviathan",
+    "rarity": "Common",
+    "is_boss": false,
+    "locations": [
+      "underwater_sanctuary"
+    ],
+    "min_weight": 1.0,
+    "max_weight": 8.0,
+    "base_coins": 2500,
+    "base_tokens": 2,
+    "emote": "<:sea_drakon_leviathan:1561508732536357026>",
+    "image_url": "https://cdn.discordapp.com/emojis/1352279441333817374.png",
+    "description": "A leviathan class lifeform has been detected. Are you sure what you are doing is worth it?"
+  },
+  "sea_real_killer": {
+    "id": "sea_real_killer",
+    "name": "Sea-Real Killer",
+    "rarity": "Regular",
+    "is_boss": false,
+    "locations": [
+      "crypt_keepers_pond"
+    ],
+    "min_weight": 3.0,
+    "max_weight": 15.0,
+    "base_coins": 8000,
+    "base_tokens": 4,
+    "emote": "<a:sea_real_killer:1561508736030212126>",
+    "image_url": "https://cdn.discordapp.com/emojis/1423825198376812647.gif",
+    "description": "A real sea-real killer doing serial killer things really not in the sea."
+  },
+  "seaman_fish": {
+    "id": "seaman_fish",
+    "name": "Seaman Fish",
+    "rarity": "Rare",
+    "is_boss": false,
+    "locations": [
+      "love_island",
+      "wily_river"
+    ],
+    "min_weight": 8.0,
+    "max_weight": 40.0,
+    "base_coins": 25000,
+    "base_tokens": 10,
+    "emote": "<a:seaman_fish:1561508740434239500>",
+    "image_url": "https://cdn.discordapp.com/emojis/1308906839173238886.gif",
+    "description": "This fish takes on the appearance of a man at sea. Why, what were you thinking it was named after?"
+  },
+  "shad": {
+    "id": "shad",
+    "name": "Shad",
+    "rarity": "Common",
+    "is_boss": false,
+    "locations": [
+      "underwater_sanctuary",
+      "crypt_keepers_pond"
+    ],
+    "min_weight": 1.0,
+    "max_weight": 8.0,
+    "base_coins": 2500,
+    "base_tokens": 2,
+    "emote": "<:shad:1561508744053919874>",
+    "image_url": "https://cdn.discordapp.com/emojis/1262537711999520862.png",
+    "description": "Shad is bff's with Chad, right?"
+  },
+  "shrimp": {
+    "id": "shrimp",
+    "name": "Shrimp",
+    "rarity": "Regular",
+    "is_boss": false,
+    "locations": [
+      "underwater_sanctuary",
+      "crypt_keepers_pond"
+    ],
+    "min_weight": 3.0,
+    "max_weight": 15.0,
+    "base_coins": 8000,
+    "base_tokens": 4,
+    "emote": "<:shrimp:1561508747409489940>",
+    "image_url": "https://cdn.discordapp.com/emojis/1110966108841852928.png",
+    "description": "With a few cocktails, the shrimp can be the life of any party!"
+  },
+  "smooth_oreo": {
+    "id": "smooth_oreo",
+    "name": "Smooth Oreo",
+    "rarity": "Very Rare",
+    "is_boss": false,
+    "locations": [
+      "wily_river",
+      "mystic_pond"
+    ],
+    "min_weight": 20.0,
+    "max_weight": 120.0,
+    "base_coins": 80000,
+    "base_tokens": 25,
+    "emote": "<:smooth_oreo:1561508750756552808>",
+    "image_url": "https://cdn.discordapp.com/emojis/1262538117538381834.png",
+    "description": "Tastes great with milk! (lying)"
+  },
+  "snallygaster": {
+    "id": "snallygaster",
+    "name": "Snallygaster",
+    "rarity": "Common",
+    "is_boss": false,
+    "locations": [
+      "vertigo_beach",
+      "camp_guillermo"
+    ],
+    "min_weight": 1.0,
+    "max_weight": 8.0,
+    "base_coins": 2500,
+    "base_tokens": 2,
+    "emote": "<:snallygaster:1561508754132959232>",
+    "image_url": "https://cdn.discordapp.com/emojis/1262786195432144927.png",
+    "description": "His breath is as ghastly as his bite. What even is a snally?"
+  },
+  "snapping_turtle": {
+    "id": "snapping_turtle",
+    "name": "Snapping Turtle",
+    "rarity": "Regular",
+    "is_boss": false,
+    "locations": [
+      "underwater_sanctuary",
+      "crypt_keepers_pond"
+    ],
+    "min_weight": 3.0,
+    "max_weight": 15.0,
+    "base_coins": 8000,
+    "base_tokens": 4,
+    "emote": "<:snapping_turtle:1561508757585002536>",
+    "image_url": "https://cdn.discordapp.com/emojis/1174910087454797925.png",
+    "description": "You'd be snappy too if you kept getting stuck on your back."
+  },
+  "spotted_scorpionfish": {
+    "id": "spotted_scorpionfish",
+    "name": "Spotted Scorpionfish",
+    "rarity": "Common",
+    "is_boss": false,
+    "locations": [
+      "vertigo_beach",
+      "camp_guillermo"
+    ],
+    "min_weight": 1.0,
+    "max_weight": 8.0,
+    "base_coins": 2500,
+    "base_tokens": 2,
+    "emote": "<a:spotted_scorpionfish:1561507805750370416>",
+    "image_url": "https://cdn.discordapp.com/emojis/1499963090287067166.gif",
+    "description": "Has more venom than your group chat at 2am. Do not touch with bare hands. We mean it."
+  },
+  "stingray": {
+    "id": "stingray",
+    "name": "Stingray",
+    "rarity": "Regular",
+    "is_boss": false,
+    "locations": [
+      "snowy_mountains",
+      "underwater_sanctuary"
+    ],
+    "min_weight": 3.0,
+    "max_weight": 15.0,
+    "base_coins": 8000,
+    "base_tokens": 4,
+    "emote": "<:stingray:1561508761149902932>",
+    "image_url": "https://cdn.discordapp.com/emojis/1262537723084931072.png",
+    "description": "Steve died for this beautiful creature. RIP Steve."
+  },
+  "striped_sweetfish": {
+    "id": "striped_sweetfish",
+    "name": "Striped Sweetfish",
+    "rarity": "Rare",
+    "is_boss": false,
+    "locations": [
+      "vertigo_beach",
+      "camp_guillermo"
+    ],
+    "min_weight": 8.0,
+    "max_weight": 40.0,
+    "base_coins": 25000,
+    "base_tokens": 10,
+    "emote": "<:striped_sweetfish:1561508764799078491>",
+    "image_url": "https://cdn.discordapp.com/emojis/1319850172439597147.png",
+    "description": "Do not lick this creature, it looks and smells like a candy cane but it's poisonous."
+  },
+  "sturgeon": {
+    "id": "sturgeon",
+    "name": "Sturgeon",
+    "rarity": "Common",
+    "is_boss": false,
+    "locations": [
+      "crypt_keepers_pond",
+      "snowy_mountains"
+    ],
+    "min_weight": 1.0,
+    "max_weight": 8.0,
+    "base_coins": 2500,
+    "base_tokens": 2,
+    "emote": "<:sturgeon:1561508768452313197>",
+    "image_url": "https://cdn.discordapp.com/emojis/1183094439464419429.png",
+    "description": "This whiskered wonder may be old, but it will still put up one heck of a fight."
+  },
+  "subject_217": {
+    "id": "subject_217",
+    "name": "Subject 217",
+    "rarity": "Regular",
+    "is_boss": false,
+    "locations": [
+      "underwater_sanctuary",
+      "crypt_keepers_pond"
+    ],
+    "min_weight": 3.0,
+    "max_weight": 15.0,
+    "base_coins": 8000,
+    "base_tokens": 4,
+    "emote": "<:subject_217:1561508772596285600>",
+    "image_url": "https://cdn.discordapp.com/emojis/1282003341475582013.png",
+    "description": "Made in a lab with genetics from the fleshbiter and a biblical demon, it wont stop smiling at us..."
+  },
+  "trout": {
+    "id": "trout",
+    "name": "Trout",
+    "rarity": "Very Rare",
+    "is_boss": false,
+    "locations": [
+      "love_island",
+      "wily_river"
+    ],
+    "min_weight": 20.0,
+    "max_weight": 120.0,
+    "base_coins": 80000,
+    "base_tokens": 25,
+    "emote": "<a:trout:1561508776723619840>",
+    "image_url": "https://cdn.discordapp.com/emojis/1410800666007437444.gif",
+    "description": "Now this fish, the trout? That's what I'm talking about!"
+  },
+  "tuna": {
+    "id": "tuna",
+    "name": "Tuna",
+    "rarity": "Common",
+    "is_boss": false,
+    "locations": [
+      "snowy_mountains",
+      "underwater_sanctuary"
+    ],
+    "min_weight": 1.0,
+    "max_weight": 8.0,
+    "base_coins": 2500,
+    "base_tokens": 2,
+    "emote": "<:tuna:1561508781014130748>",
+    "image_url": "https://cdn.discordapp.com/emojis/957698195000025158.png",
+    "description": "Tuna outside of a can? Whoever thought of this was a genius."
+  },
+  "vampire_squid": {
+    "id": "vampire_squid",
+    "name": "Vampire Squid",
+    "rarity": "Regular",
+    "is_boss": false,
+    "locations": [
+      "underwater_sanctuary"
+    ],
+    "min_weight": 3.0,
+    "max_weight": 15.0,
+    "base_coins": 8000,
+    "base_tokens": 4,
+    "emote": "<:vampire_squid:1561508784885596281>",
+    "image_url": "https://cdn.discordapp.com/emojis/1183094511136673843.png",
+    "description": "Even a squid can have an angsty vampire phase."
+  },
+  "varper": {
+    "id": "varper",
+    "name": "Varper",
+    "rarity": "Common",
+    "is_boss": false,
+    "locations": [
+      "snowy_mountains",
+      "underwater_sanctuary"
+    ],
+    "min_weight": 1.0,
+    "max_weight": 8.0,
+    "base_coins": 2500,
+    "base_tokens": 2,
+    "emote": "<:varper:1561508788350099586>",
+    "image_url": "https://cdn.discordapp.com/emojis/1352279820062425233.png",
+    "description": "Beautiful to look at... from a distance."
+  },
+  "viperfish": {
+    "id": "viperfish",
+    "name": "Viperfish",
+    "rarity": "Regular",
+    "is_boss": false,
+    "locations": [
+      "mystic_pond",
+      "love_island"
+    ],
+    "min_weight": 3.0,
+    "max_weight": 15.0,
+    "base_coins": 8000,
+    "base_tokens": 4,
+    "emote": "<a:viperfish:1561508791684567060>",
+    "image_url": "https://cdn.discordapp.com/emojis/1532178438264193217.gif",
+    "description": "All teeth, no personal space."
+  },
+  "vodyanoy": {
+    "id": "vodyanoy",
+    "name": "Vodyanoy",
+    "rarity": "Rare",
+    "is_boss": false,
+    "locations": [
+      "love_island",
+      "wily_river"
+    ],
+    "min_weight": 8.0,
+    "max_weight": 40.0,
+    "base_coins": 25000,
+    "base_tokens": 10,
+    "emote": "<:vodyanoy:1561508794843009146>",
+    "image_url": "https://cdn.discordapp.com/emojis/1157351898551169054.png",
+    "description": "A Slavic water spirit never hurt anyone. Right?"
+  },
+  "wahoo": {
+    "id": "wahoo",
+    "name": "Wahoo",
+    "rarity": "Common",
+    "is_boss": false,
+    "locations": [
+      "underwater_sanctuary",
+      "crypt_keepers_pond"
+    ],
+    "min_weight": 1.0,
+    "max_weight": 8.0,
+    "base_coins": 2500,
+    "base_tokens": 2,
+    "emote": "<:wahoo:1561508798403977397>",
+    "image_url": "https://cdn.discordapp.com/emojis/1221076508991295498.png",
+    "description": "Clearly named after the sound it makes while being one of the fastest fish."
+  },
+  "weather_loach": {
+    "id": "weather_loach",
+    "name": "Weather Loach",
+    "rarity": "Regular",
+    "is_boss": false,
+    "locations": [
+      "love_island",
+      "wily_river"
+    ],
+    "min_weight": 3.0,
+    "max_weight": 15.0,
+    "base_coins": 8000,
+    "base_tokens": 4,
+    "emote": "<:weather_loach:1561508804137455716>",
+    "image_url": "https://cdn.discordapp.com/emojis/1266856920359370876.png",
+    "description": "Something something, beyond reproach?"
+  },
+  "white_perch": {
+    "id": "white_perch",
+    "name": "White Perch",
+    "rarity": "Very Rare",
+    "is_boss": false,
+    "locations": [
+      "vertigo_beach",
+      "camp_guillermo"
+    ],
+    "min_weight": 20.0,
+    "max_weight": 120.0,
+    "base_coins": 80000,
+    "base_tokens": 25,
+    "emote": "<:white_perch:1561508807845085344>",
+    "image_url": "https://cdn.discordapp.com/emojis/1262538108986200076.png",
+    "description": "This yellow perch looks like it's seen a ghost!"
+  },
+  "witch_fish": {
+    "id": "witch_fish",
+    "name": "Witch Fish",
+    "rarity": "Common",
+    "is_boss": false,
+    "locations": [
+      "crypt_keepers_pond"
+    ],
+    "min_weight": 1.0,
+    "max_weight": 8.0,
+    "base_coins": 2500,
+    "base_tokens": 2,
+    "emote": "<:witch_fish:1561508811750244402>",
+    "image_url": "https://cdn.discordapp.com/emojis/1421610660160077968.png",
+    "description": "Which Witch dares challenge the witchiest of the witches?"
+  },
+  "yellow_perch": {
+    "id": "yellow_perch",
+    "name": "Yellow Perch",
+    "rarity": "Regular",
+    "is_boss": false,
+    "locations": [
+      "ice_caves",
+      "vertigo_beach"
+    ],
+    "min_weight": 3.0,
+    "max_weight": 15.0,
+    "base_coins": 8000,
+    "base_tokens": 4,
+    "emote": "<:yellow_perch:1561508815151566858>",
+    "image_url": "https://cdn.discordapp.com/emojis/1262538112010031134.png",
+    "description": "Perching is not the same as poaching, FYI."
+  },
+  "zephyris": {
+    "id": "zephyris",
+    "name": "Zephyris",
+    "rarity": "Common",
+    "is_boss": false,
+    "locations": [
+      "camp_guillermo",
+      "ice_caves"
+    ],
+    "min_weight": 1.0,
+    "max_weight": 8.0,
+    "base_coins": 2500,
+    "base_tokens": 2,
+    "emote": "<:zephyris:1561508818498879569>",
+    "image_url": "https://cdn.discordapp.com/emojis/1284851951191719959.png",
+    "description": "This creature is rarely found, but often worshiped by cults making blood sacrifices."
+  }
+}

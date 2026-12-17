@@ -1,0 +1,40 @@
+# The Dockerfile copies only adore/ and adore-asset/ (plus pyproject.toml and
+# uv.lock for dependencies). Everything else is kept out of the build context.
+
+# Version control and CI
+.git
+.github
+
+# Secrets - injected at runtime via env_file, never baked into the image
+.env
+.env.*
+!.env.example
+adore-asset/cookies/*
+!adore-asset/cookies/.gitkeep
+
+# Python caches / virtualenvs
+**/__pycache__/
+**/*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+
+# Not part of the bot
+docs/
+branding/
+tests/
+*.md
+
+# Editor / OS
+.vscode/
+.idea/
+.kiro/
+.DS_Store
+Thumbs.db
+
+# Logs
+**/*.log
+**/logs/
+adore/scripts/commands.json

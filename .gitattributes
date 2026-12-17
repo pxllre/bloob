@@ -1,0 +1,3 @@
+# Store and check out text files with LF everywhere (Windows included), so
+# shell scripts, Dockerfiles and YAML behave the same locally, in CI and on the server.
+* text=auto eol=lf

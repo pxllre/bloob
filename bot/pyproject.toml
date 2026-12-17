@@ -1,0 +1,97 @@
+[project]
+name = "adore"
+version = "1.0.0"
+description = "Adore - A multi-purpose Discord bot"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    # Core Discord. Pinned to commit 026a882 on master ("Raise context menu command limit to 15"),
+    # which is not in a release yet (2.7.1 is two commits behind). Move to the next PyPI release once it ships.
+    "discord.py[voice] @ git+https://github.com/Rapptz/discord.py.git@026a882d526f04421c05951a91ada237a05d287c",
+    # E2EE voice (DAVE). davey 0.2 needs prepare_transition/execute_transition calls this discord.py never makes,
+    # so the key never activates and listeners hear silence. Keep below 0.2 until discord.py calls them.
+    "davey>=0.1.7,<0.2",
+    "jishaku>=2.5.0",
+    # Environment & configuration
+    "python-dotenv>=1.0.0",
+    # Database
+    "asyncpg>=0.29.0",
+    "redis>=5.0.0",
+    # HTTP & networking
+    "aiohttp>=3.9.0",
+    "curl_cffi>=0.7.0",
+    # Internal API
+    "fastapi>=0.115.0",
+    "uvicorn>=0.30.0",
+    # Telemetry
+    "posthog>=7.0.0",
+    # Images
+    "Pillow>=10.0.0",
+    "imageio>=2.31.0",
+    "qrcode==8.2",
+    # Data / ML (economy RAG)
+    "numpy>=1.24.0",
+    "scikit-learn>=1.3.0",
+    # Date & time
+    "pytz>=2024.1",
+    "python-dateutil>=2.8.0",
+    "pytimeparse>=1.1.8",
+    "timezonefinder>=6.2.0",
+    # Utilities
+    "geopy>=2.4.0",
+    # Media (yt-dlp: music playback and link lookups in services/music_sources.py)
+    "yt-dlp>=2024.0.0",
+    "shazamio>=0.8.0",
+    # Text
+    "uwuify>=1.2.0",
+    "emoji>=2.10.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.21.0",
+    "ruff>=0.14.0",
+    "pre-commit>=3.7.0",
+]
+
+[tool.uv]
+package = false
+
+# ============================================================================
+# Pytest
+# ============================================================================
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+# ============================================================================
+# Ruff
+# ============================================================================
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+respect-gitignore = true
+
+[tool.ruff.lint]
+select = [
+  "E",   # pycodestyle
+  "F",   # pyflakes
+  "I",   # import sorting
+  "UP",  # pyupgrade
+  "B",   # flake8-bugbear
+]
+ignore = [
+  "E501", # handled by formatter line-length
+  "E741", # single-letter names like `l` are fine here
+]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends"]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+docstring-code-format = true

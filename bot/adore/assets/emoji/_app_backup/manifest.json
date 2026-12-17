@@ -1,0 +1,870 @@
+{
+ "application_id": "1510215071559847946",
+ "captured": "2026-10-01T23:55:20",
+ "emoji": [
+  {
+   "name": "member",
+   "id": "1511021376431980707",
+   "animated": false,
+   "file": "member.png",
+   "bytes": 4299,
+   "tier": "A"
+  },
+  {
+   "name": "deny",
+   "id": "1521745507872014406",
+   "animated": false,
+   "file": "deny.png",
+   "bytes": 4147,
+   "tier": "A"
+  },
+  {
+   "name": "spotify",
+   "id": "1521748299978244227",
+   "animated": false,
+   "file": "spotify.png",
+   "bytes": 7167,
+   "tier": "A"
+  },
+  {
+   "name": "lastfm",
+   "id": "1523653234298847394",
+   "animated": false,
+   "file": "lastfm.png",
+   "bytes": 8421,
+   "tier": "A"
+  },
+  {
+   "name": "backward",
+   "id": "1523669420835344384",
+   "animated": false,
+   "file": "backward.png",
+   "bytes": 3880,
+   "tier": "A"
+  },
+  {
+   "name": "pause",
+   "id": "1523670078040707193",
+   "animated": false,
+   "file": "pause.png",
+   "bytes": 1128,
+   "tier": "A"
+  },
+  {
+   "name": "resume",
+   "id": "1523670124991873179",
+   "animated": false,
+   "file": "resume.png",
+   "bytes": 3576,
+   "tier": "A"
+  },
+  {
+   "name": "forward",
+   "id": "1523670159997534349",
+   "animated": false,
+   "file": "forward.png",
+   "bytes": 3385,
+   "tier": "A"
+  },
+  {
+   "name": "github",
+   "id": "1523670477132791838",
+   "animated": false,
+   "file": "github.png",
+   "bytes": 10074,
+   "tier": "A"
+  },
+  {
+   "name": "roblox",
+   "id": "1523670548972965929",
+   "animated": false,
+   "file": "roblox.png",
+   "bytes": 16932,
+   "tier": "A"
+  },
+  {
+   "name": "reminder",
+   "id": "1523670610616651866",
+   "animated": true,
+   "file": "reminder.gif",
+   "bytes": 7417,
+   "tier": "A"
+  },
+  {
+   "name": "instagram",
+   "id": "1523670643093143713",
+   "animated": false,
+   "file": "instagram.png",
+   "bytes": 24155,
+   "tier": "A"
+  },
+  {
+   "name": "twitch",
+   "id": "1523670687972200610",
+   "animated": false,
+   "file": "twitch.png",
+   "bytes": 11261,
+   "tier": "A"
+  },
+  {
+   "name": "twitter",
+   "id": "1523670728451424406",
+   "animated": false,
+   "file": "twitter.png",
+   "bytes": 11680,
+   "tier": "A"
+  },
+  {
+   "name": "timeout",
+   "id": "1523670792712359986",
+   "animated": false,
+   "file": "timeout.png",
+   "bytes": 9983,
+   "tier": "A"
+  },
+  {
+   "name": "category",
+   "id": "1523670820734369864",
+   "animated": false,
+   "file": "category.png",
+   "bytes": 9668,
+   "tier": "A"
+  },
+  {
+   "name": "left",
+   "id": "1523685385014738986",
+   "animated": false,
+   "file": "left.png",
+   "bytes": 1619,
+   "tier": "A"
+  },
+  {
+   "name": "right",
+   "id": "1523685417734635520",
+   "animated": false,
+   "file": "right.png",
+   "bytes": 1580,
+   "tier": "A"
+  },
+  {
+   "name": "cancel",
+   "id": "1523685911441838153",
+   "animated": false,
+   "file": "cancel.png",
+   "bytes": 5225,
+   "tier": "A"
+  },
+  {
+   "name": "shazam",
+   "id": "1526130535066501120",
+   "animated": false,
+   "file": "shazam.png",
+   "bytes": 11873,
+   "tier": "A"
+  },
+  {
+   "name": "upvote",
+   "id": "1528340308457291797",
+   "animated": false,
+   "file": "upvote.png",
+   "bytes": 3921,
+   "tier": "A"
+  },
+  {
+   "name": "downvote",
+   "id": "1528340332788453457",
+   "animated": false,
+   "file": "downvote.png",
+   "bytes": 3950,
+   "tier": "A"
+  },
+  {
+   "name": "blue_left_rounded",
+   "id": "1530209258665152613",
+   "animated": false,
+   "file": "blue_left_rounded.png",
+   "bytes": 2632,
+   "tier": "A"
+  },
+  {
+   "name": "blue",
+   "id": "1530209273358057472",
+   "animated": false,
+   "file": "blue.png",
+   "bytes": 625,
+   "tier": "A"
+  },
+  {
+   "name": "blue_right_rounded",
+   "id": "1530209286209146991",
+   "animated": false,
+   "file": "blue_right_rounded.png",
+   "bytes": 2816,
+   "tier": "A"
+  },
+  {
+   "name": "white_left_rounded",
+   "id": "1530209304257495272",
+   "animated": false,
+   "file": "white_left_rounded.png",
+   "bytes": 2670,
+   "tier": "A"
+  },
+  {
+   "name": "white",
+   "id": "1530209324448743434",
+   "animated": false,
+   "file": "white.png",
+   "bytes": 624,
+   "tier": "A"
+  },
+  {
+   "name": "white_right_rounded",
+   "id": "1530209341037084692",
+   "animated": false,
+   "file": "white_right_rounded.png",
+   "bytes": 2529,
+   "tier": "A"
+  },
+  {
+   "name": "crown",
+   "id": "1531923073962348614",
+   "animated": true,
+   "file": "crown.gif",
+   "bytes": 97006,
+   "tier": "A"
+  },
+  {
+   "name": "serverboost",
+   "id": "1536973582368768020",
+   "animated": false,
+   "file": "serverboost.png",
+   "bytes": 4791,
+   "tier": "A"
+  },
+  {
+   "name": "earlysupporter",
+   "id": "1536973666510962750",
+   "animated": false,
+   "file": "earlysupporter.png",
+   "bytes": 6010,
+   "tier": "A"
+  },
+  {
+   "name": "giftinghero",
+   "id": "1536973698328830002",
+   "animated": false,
+   "file": "giftinghero.png",
+   "bytes": 16870,
+   "tier": "A"
+  },
+  {
+   "name": "quest",
+   "id": "1536973851161010237",
+   "animated": false,
+   "file": "quest.png",
+   "bytes": 4406,
+   "tier": "A"
+  },
+  {
+   "name": "houseofbrilliance",
+   "id": "1536973908295688242",
+   "animated": false,
+   "file": "houseofbrilliance.png",
+   "bytes": 7650,
+   "tier": "A"
+  },
+  {
+   "name": "houseofbalance",
+   "id": "1536973936557039656",
+   "animated": false,
+   "file": "houseofbalance.png",
+   "bytes": 5846,
+   "tier": "A"
+  },
+  {
+   "name": "houseofbravery",
+   "id": "1536973963337400430",
+   "animated": false,
+   "file": "houseofbravery.png",
+   "bytes": 7119,
+   "tier": "A"
+  },
+  {
+   "name": "nitro",
+   "id": "1536973987924549673",
+   "animated": false,
+   "file": "nitro.png",
+   "bytes": 8550,
+   "tier": "A"
+  },
+  {
+   "name": "orbs",
+   "id": "1536974024419188736",
+   "animated": false,
+   "file": "orbs.png",
+   "bytes": 8775,
+   "tier": "A"
+  },
+  {
+   "name": "music",
+   "id": "1545163909558837278",
+   "animated": false,
+   "file": "music.png",
+   "bytes": 4138,
+   "tier": "A"
+  },
+  {
+   "name": "approve",
+   "id": "1557363033758629989",
+   "animated": false,
+   "file": "approve.png",
+   "bytes": 3772,
+   "tier": "A"
+  },
+  {
+   "name": "box",
+   "id": "1550772166553899092",
+   "animated": false,
+   "file": "box.png",
+   "bytes": 7414,
+   "tier": "C"
+  },
+  {
+   "name": "08_pinheart",
+   "id": "1550772381176299661",
+   "animated": false,
+   "file": "08_pinheart.png",
+   "bytes": 9397,
+   "tier": "C"
+  },
+  {
+   "name": "22_NailongEat",
+   "id": "1550772388625649684",
+   "animated": true,
+   "file": "22_NailongEat.gif",
+   "bytes": 114005,
+   "tier": "C"
+  },
+  {
+   "name": "22_NailongSit",
+   "id": "1550772394333966388",
+   "animated": false,
+   "file": "22_NailongSit.png",
+   "bytes": 20817,
+   "tier": "C"
+  },
+  {
+   "name": "Disabled",
+   "id": "1550772400805908520",
+   "animated": true,
+   "file": "Disabled.gif",
+   "bytes": 34271,
+   "tier": "C"
+  },
+  {
+   "name": "birthday",
+   "id": "1550772406556168203",
+   "animated": false,
+   "file": "birthday.png",
+   "bytes": 10207,
+   "tier": "C"
+  },
+  {
+   "name": "blank",
+   "id": "1550772412264480838",
+   "animated": false,
+   "file": "blank.png",
+   "bytes": 2763,
+   "tier": "C"
+  },
+  {
+   "name": "cherry",
+   "id": "1550772418350555157",
+   "animated": false,
+   "file": "cherry.png",
+   "bytes": 24050,
+   "tier": "C"
+  },
+  {
+   "name": "coinflip",
+   "id": "1550772427473035284",
+   "animated": true,
+   "file": "coinflip.gif",
+   "bytes": 81015,
+   "tier": "C"
+  },
+  {
+   "name": "confetti",
+   "id": "1550772433068236850",
+   "animated": false,
+   "file": "confetti.png",
+   "bytes": 6471,
+   "tier": "C"
+  },
+  {
+   "name": "cowcash",
+   "id": "1550772439024275457",
+   "animated": false,
+   "file": "cowcash.png",
+   "bytes": 5488,
+   "tier": "C"
+  },
+  {
+   "name": "cowoncy",
+   "id": "1550772445185704000",
+   "animated": false,
+   "file": "cowoncy.png",
+   "bytes": 23202,
+   "tier": "C"
+  },
+  {
+   "name": "eggplant",
+   "id": "1550772452043391118",
+   "animated": false,
+   "file": "eggplant.png",
+   "bytes": 23128,
+   "tier": "C"
+  },
+  {
+   "name": "enabled",
+   "id": "1550772457902841927",
+   "animated": true,
+   "file": "enabled.gif",
+   "bytes": 31750,
+   "tier": "C"
+  },
+  {
+   "name": "female1",
+   "id": "1550772464223789061",
+   "animated": false,
+   "file": "female1.png",
+   "bytes": 607,
+   "tier": "C"
+  },
+  {
+   "name": "female2",
+   "id": "1550772470955515934",
+   "animated": false,
+   "file": "female2.png",
+   "bytes": 1720,
+   "tier": "C"
+  },
+  {
+   "name": "female3",
+   "id": "1550772476815081543",
+   "animated": false,
+   "file": "female3.png",
+   "bytes": 1815,
+   "tier": "C"
+  },
+  {
+   "name": "female4",
+   "id": "1550772482603089930",
+   "animated": false,
+   "file": "female4.png",
+   "bytes": 596,
+   "tier": "C"
+  },
+  {
+   "name": "head",
+   "id": "1550772488730976286",
+   "animated": false,
+   "file": "head.png",
+   "bytes": 28995,
+   "tier": "C"
+  },
+  {
+   "name": "heart",
+   "id": "1550772495819350047",
+   "animated": false,
+   "file": "heart.png",
+   "bytes": 23016,
+   "tier": "C"
+  },
+  {
+   "name": "home",
+   "id": "1550772502303604816",
+   "animated": false,
+   "file": "home.png",
+   "bytes": 2575,
+   "tier": "C"
+  },
+  {
+   "name": "id",
+   "id": "1550772508112846890",
+   "animated": false,
+   "file": "id.png",
+   "bytes": 3495,
+   "tier": "C"
+  },
+  {
+   "name": "info",
+   "id": "1550772513745805462",
+   "animated": false,
+   "file": "info.png",
+   "bytes": 3729,
+   "tier": "A"
+  },
+  {
+   "name": "invis",
+   "id": "1550772520234393690",
+   "animated": false,
+   "file": "invis.png",
+   "bytes": 143,
+   "tier": "C"
+  },
+  {
+   "name": "likes",
+   "id": "1550772525980454922",
+   "animated": false,
+   "file": "likes.png",
+   "bytes": 4351,
+   "tier": "C"
+  },
+  {
+   "name": "link",
+   "id": "1550772531487834152",
+   "animated": false,
+   "file": "link.png",
+   "bytes": 5451,
+   "tier": "C"
+  },
+  {
+   "name": "male1",
+   "id": "1550772537191964742",
+   "animated": false,
+   "file": "male1.png",
+   "bytes": 821,
+   "tier": "C"
+  },
+  {
+   "name": "male2",
+   "id": "1550772542896218162",
+   "animated": false,
+   "file": "male2.png",
+   "bytes": 1725,
+   "tier": "C"
+  },
+  {
+   "name": "male3",
+   "id": "1550772548487090246",
+   "animated": false,
+   "file": "male3.png",
+   "bytes": 1141,
+   "tier": "C"
+  },
+  {
+   "name": "matched",
+   "id": "1550772554069708851",
+   "animated": false,
+   "file": "matched.png",
+   "bytes": 4156,
+   "tier": "C"
+  },
+  {
+   "name": "o_purple_02",
+   "id": "1550772559597805640",
+   "animated": true,
+   "file": "o_purple_02.gif",
+   "bytes": 856,
+   "tier": "C"
+  },
+  {
+   "name": "og_002",
+   "id": "1550772565541396510",
+   "animated": true,
+   "file": "og_002.gif",
+   "bytes": 4506,
+   "tier": "C"
+  },
+  {
+   "name": "og_004",
+   "id": "1550772570947719270",
+   "animated": true,
+   "file": "og_004.gif",
+   "bytes": 6978,
+   "tier": "C"
+  },
+  {
+   "name": "og_005",
+   "id": "1550772576819617953",
+   "animated": true,
+   "file": "og_005.gif",
+   "bytes": 7329,
+   "tier": "C"
+  },
+  {
+   "name": "other1",
+   "id": "1550772582444171295",
+   "animated": false,
+   "file": "other1.png",
+   "bytes": 1642,
+   "tier": "C"
+  },
+  {
+   "name": "other2",
+   "id": "1550772587951423528",
+   "animated": false,
+   "file": "other2.png",
+   "bytes": 1715,
+   "tier": "C"
+  },
+  {
+   "name": "other3",
+   "id": "1550772593668264046",
+   "animated": false,
+   "file": "other3.png",
+   "bytes": 1643,
+   "tier": "C"
+  },
+  {
+   "name": "pingspin",
+   "id": "1550772599112335432",
+   "animated": true,
+   "file": "pingspin.gif",
+   "bytes": 9042,
+   "tier": "B"
+  },
+  {
+   "name": "settings",
+   "id": "1550772604808208414",
+   "animated": false,
+   "file": "settings.png",
+   "bytes": 4161,
+   "tier": "C"
+  },
+  {
+   "name": "slot_gif",
+   "id": "1550772610298544130",
+   "animated": true,
+   "file": "slot_gif.gif",
+   "bytes": 12916,
+   "tier": "C"
+  },
+  {
+   "name": "slot_o",
+   "id": "1550772616103464971",
+   "animated": false,
+   "file": "slot_o.png",
+   "bytes": 22678,
+   "tier": "C"
+  },
+  {
+   "name": "slot_w",
+   "id": "1550772625683521556",
+   "animated": false,
+   "file": "slot_w.png",
+   "bytes": 22905,
+   "tier": "C"
+  },
+  {
+   "name": "smile",
+   "id": "1550772631266132060",
+   "animated": false,
+   "file": "smile.png",
+   "bytes": 11712,
+   "tier": "C"
+  },
+  {
+   "name": "tail",
+   "id": "1550772637393752124",
+   "animated": false,
+   "file": "tail.png",
+   "bytes": 21308,
+   "tier": "C"
+  },
+  {
+   "name": "vm_activity",
+   "id": "1550772643152658553",
+   "animated": false,
+   "file": "vm_activity.png",
+   "bytes": 3213,
+   "tier": "B"
+  },
+  {
+   "name": "vm_claim",
+   "id": "1550772648890335252",
+   "animated": false,
+   "file": "vm_claim.png",
+   "bytes": 3973,
+   "tier": "B"
+  },
+  {
+   "name": "vm_decrease",
+   "id": "1550772654787534889",
+   "animated": false,
+   "file": "vm_decrease.png",
+   "bytes": 10834,
+   "tier": "B"
+  },
+  {
+   "name": "vm_disconnect",
+   "id": "1550772660546445323",
+   "animated": false,
+   "file": "vm_disconnect.png",
+   "bytes": 2686,
+   "tier": "B"
+  },
+  {
+   "name": "vm_ghost",
+   "id": "1550772666179387473",
+   "animated": false,
+   "file": "vm_ghost.png",
+   "bytes": 1767,
+   "tier": "B"
+  },
+  {
+   "name": "vm_increase",
+   "id": "1550772672059805696",
+   "animated": false,
+   "file": "vm_increase.png",
+   "bytes": 9819,
+   "tier": "B"
+  },
+  {
+   "name": "vm_locked",
+   "id": "1550772677650685952",
+   "animated": false,
+   "file": "vm_locked.png",
+   "bytes": 3694,
+   "tier": "B"
+  },
+  {
+   "name": "vm_preview",
+   "id": "1550772683703197768",
+   "animated": false,
+   "file": "vm_preview.png",
+   "bytes": 4779,
+   "tier": "B"
+  },
+  {
+   "name": "vm_unghost",
+   "id": "1550772689310974103",
+   "animated": false,
+   "file": "vm_unghost.png",
+   "bytes": 2881,
+   "tier": "B"
+  },
+  {
+   "name": "vm_unlocked",
+   "id": "1550772696235638834",
+   "animated": false,
+   "file": "vm_unlocked.png",
+   "bytes": 4136,
+   "tier": "B"
+  },
+  {
+   "name": "files",
+   "id": "1550779152297103370",
+   "animated": false,
+   "file": "files.png",
+   "bytes": 6468,
+   "tier": "C"
+  },
+  {
+   "name": "c_pink_line",
+   "id": "1550779156499931346",
+   "animated": false,
+   "file": "c_pink_line.png",
+   "bytes": 428,
+   "tier": "C"
+  },
+  {
+   "name": "c_pink",
+   "id": "1550779160937496587",
+   "animated": false,
+   "file": "c_pink.png",
+   "bytes": 16381,
+   "tier": "C"
+  },
+  {
+   "name": "c_pink_heart8",
+   "id": "1550779165265891408",
+   "animated": false,
+   "file": "c_pink_heart8.png",
+   "bytes": 4783,
+   "tier": "C"
+  },
+  {
+   "name": "cring",
+   "id": "1551141341558349954",
+   "animated": false,
+   "file": "cring.png",
+   "bytes": 7537,
+   "tier": "C"
+  },
+  {
+   "name": "uring",
+   "id": "1551141347690283008",
+   "animated": false,
+   "file": "uring.png",
+   "bytes": 7604,
+   "tier": "C"
+  },
+  {
+   "name": "rring",
+   "id": "1551141353767964794",
+   "animated": false,
+   "file": "rring.png",
+   "bytes": 7617,
+   "tier": "C"
+  },
+  {
+   "name": "ering",
+   "id": "1551141359547711549",
+   "animated": false,
+   "file": "ering.png",
+   "bytes": 7640,
+   "tier": "C"
+  },
+  {
+   "name": "mring",
+   "id": "1551141365986099210",
+   "animated": false,
+   "file": "mring.png",
+   "bytes": 7621,
+   "tier": "C"
+  },
+  {
+   "name": "lring",
+   "id": "1551141372294209649",
+   "animated": true,
+   "file": "lring.gif",
+   "bytes": 45223,
+   "tier": "C"
+  },
+  {
+   "name": "fring",
+   "id": "1551141379089104916",
+   "animated": true,
+   "file": "fring.gif",
+   "bytes": 31083,
+   "tier": "C"
+  },
+  {
+   "name": "warn",
+   "id": "1555275129037262988",
+   "animated": false,
+   "file": "warn.png",
+   "bytes": 3302,
+   "tier": "A"
+  },
+  {
+   "name": "cooldown",
+   "id": "1557363061633974284",
+   "animated": false,
+   "file": "cooldown.png",
+   "bytes": 6144,
+   "tier": "A"
+  },
+  {
+   "name": "loading",
+   "id": "1557363852352421989",
+   "animated": true,
+   "file": "loading.gif",
+   "bytes": 28216,
+   "tier": "A"
+  }
+ ]
+}

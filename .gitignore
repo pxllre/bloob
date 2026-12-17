@@ -1,0 +1,81 @@
+# Python
+__pycache__/
+*.pyc
+*.db
+*.py[cod]
+*$py.class
+
+# Virtual Environment
+.venv/
+venv/
+ENV/
+env/
+
+# Environment files
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+.kiro/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+.AppleDouble
+.LSOverride
+
+# Logs
+*.log
+logs/
+*.log.*
+**/*.log
+
+# Database
+*.sqlite
+*.sqlite3
+
+# Node modules
+node_modules/
+package-lock.json
+!dashboard/package-lock.json
+yarn.lock
+
+# Build outputs
+dist/
+build/
+*.egg-info/
+
+# Test outputs
+test_*.png
+.pytest_cache/
+.ruff_cache/
+.coverage
+
+# Cards and media
+bot/adore/assets/cards/
+cards/
+
+# Cookies (session data - lives only on the server, mounted into the container)
+cookies/*
+**/cookies/*
+!bot/adore-asset/cookies/.gitkeep
+*.txt
+
+# Instance files
+instance.json
+
+# Agent tooling directories (per-agent skill copies, not project code)
+.agents/
+.claude/
+.devin/
+.hermes/
+.windsurf/
+
+# local secrets - never commit
+.env
+

@@ -1,0 +1,570 @@
+{
+  "beggars_bowl": {
+    "tag": "<:beg:1578347067137327196>",
+    "animated": false
+  },
+  "beg": {
+    "tag": "<:beg:1578347067137327196>",
+    "animated": false
+  },
+  "bloobcoins": {
+    "tag": "<:bloobcoin:1578347063140286467>",
+    "animated": false
+  },
+  "bloobbank": {
+    "tag": "<:bloobbank:1578342458327310427>",
+    "animated": false
+  },
+  "slot_o": {
+    "tag": "<:slot_o:1578343437793624094>",
+    "animated": false
+  },
+  "slot_gif": {
+    "tag": "<a:slot_spin:1578343447134339153>",
+    "animated": true
+  },
+  "cherry": {
+    "tag": "<:cherry:1578343428809556081>",
+    "animated": false
+  },
+  "cowoncy": {
+    "tag": "<:bloobcoin:1578347063140286467>",
+    "animated": false
+  },
+  "cowcash": {
+    "tag": "<:bloobcoin:1578347063140286467>",
+    "animated": false
+  },
+  "eggplant": {
+    "tag": "<:eggplant:1578343434614210625>",
+    "animated": false
+  },
+  "heart": {
+    "tag": "<:slot_heart:1578343431653294172>",
+    "animated": false
+  },
+  "invis": {
+    "tag": "<:invis:1558707700924284969>",
+    "animated": false
+  },
+  "card_back": {
+    "tag": "<:card_back:1558696665219862659>",
+    "animated": false
+  },
+  "card_clubs_ace": {
+    "tag": "<:card_clubs_ace:1558696667690303580>",
+    "animated": false
+  },
+  "card_clubs_eight": {
+    "tag": "<:card_clubs_eight:1558696671926427800>",
+    "animated": false
+  },
+  "card_clubs_five": {
+    "tag": "<:card_clubs_five:1558696676481302538>",
+    "animated": false
+  },
+  "card_clubs_four": {
+    "tag": "<:card_clubs_four:1558696680579137577>",
+    "animated": false
+  },
+  "card_clubs_jack": {
+    "tag": "<:card_clubs_jack:1558696684966649917>",
+    "animated": false
+  },
+  "card_clubs_king": {
+    "tag": "<:card_clubs_king:1558696688892256258>",
+    "animated": false
+  },
+  "card_clubs_nine": {
+    "tag": "<:card_clubs_nine:1558696695070466128>",
+    "animated": false
+  },
+  "card_clubs_queen": {
+    "tag": "<:card_clubs_queen:1558696698933547059>",
+    "animated": false
+  },
+  "card_clubs_seven": {
+    "tag": "<:card_clubs_seven:1558696702397915189>",
+    "animated": false
+  },
+  "card_clubs_six": {
+    "tag": "<:card_clubs_six:1558696706671910946>",
+    "animated": false
+  },
+  "card_clubs_ten": {
+    "tag": "<:card_clubs_ten:1558696711038177334>",
+    "animated": false
+  },
+  "card_clubs_three": {
+    "tag": "<:card_clubs_three:1558696714620371017>",
+    "animated": false
+  },
+  "card_clubs_two": {
+    "tag": "<:card_clubs_two:1558696720462774335>",
+    "animated": false
+  },
+  "card_diamonds_ace": {
+    "tag": "<:card_diamonds_ace:1558696725261066333>",
+    "animated": false
+  },
+  "card_diamonds_eight": {
+    "tag": "<:card_diamonds_eight:1558696729316950076>",
+    "animated": false
+  },
+  "card_diamonds_five": {
+    "tag": "<:card_diamonds_five:1558696733259726919>",
+    "animated": false
+  },
+  "card_diamonds_four": {
+    "tag": "<:card_diamonds_four:1558696737072222328>",
+    "animated": false
+  },
+  "card_diamonds_jack": {
+    "tag": "<:card_diamonds_jack:1558696741140824064>",
+    "animated": false
+  },
+  "card_diamonds_king": {
+    "tag": "<:card_diamonds_king:1558696744961843230>",
+    "animated": false
+  },
+  "card_diamonds_nine": {
+    "tag": "<:card_diamonds_nine:1558696748782723073>",
+    "animated": false
+  },
+  "card_diamonds_queen": {
+    "tag": "<:card_diamonds_queen:1558696752792477736>",
+    "animated": false
+  },
+  "card_diamonds_seven": {
+    "tag": "<:card_diamonds_seven:1558696756626329643>",
+    "animated": false
+  },
+  "card_diamonds_six": {
+    "tag": "<:card_diamonds_six:1558696761026154576>",
+    "animated": false
+  },
+  "card_diamonds_ten": {
+    "tag": "<:card_diamonds_ten:1558696765056884806>",
+    "animated": false
+  },
+  "card_diamonds_three": {
+    "tag": "<:card_diamonds_three:1558696768986685470>",
+    "animated": false
+  },
+  "card_diamonds_two": {
+    "tag": "<:card_diamonds_two:1558696772744904714>",
+    "animated": false
+  },
+  "card_hearts_ace": {
+    "tag": "<:card_hearts_ace:1558696776666447872>",
+    "animated": false
+  },
+  "card_hearts_eight": {
+    "tag": "<:card_hearts_eight:1558696780554567830>",
+    "animated": false
+  },
+  "card_hearts_five": {
+    "tag": "<:card_hearts_five:1558696784157737005>",
+    "animated": false
+  },
+  "card_hearts_four": {
+    "tag": "<:card_hearts_four:1558696788632936508>",
+    "animated": false
+  },
+  "card_hearts_jack": {
+    "tag": "<:card_hearts_jack:1558696792554602517>",
+    "animated": false
+  },
+  "card_hearts_king": {
+    "tag": "<:card_hearts_king:1558696796652437504>",
+    "animated": false
+  },
+  "card_hearts_nine": {
+    "tag": "<:card_hearts_nine:1558696800335040522>",
+    "animated": false
+  },
+  "card_hearts_queen": {
+    "tag": "<:card_hearts_queen:1558696803954724885>",
+    "animated": false
+  },
+  "card_hearts_seven": {
+    "tag": "<:card_hearts_seven:1558696808375656509>",
+    "animated": false
+  },
+  "card_hearts_six": {
+    "tag": "<:card_hearts_six:1558696812523561026>",
+    "animated": false
+  },
+  "card_hearts_ten": {
+    "tag": "<:card_hearts_ten:1558696816944619612>",
+    "animated": false
+  },
+  "card_hearts_three": {
+    "tag": "<:card_hearts_three:1558696821524799488>",
+    "animated": false
+  },
+  "card_hearts_two": {
+    "tag": "<:card_hearts_two:1558696825366642749>",
+    "animated": false
+  },
+  "card_joker": {
+    "tag": "<:card_joker:1558696829225402429>",
+    "animated": false
+  },
+  "card_spades_ace": {
+    "tag": "<:card_spades_ace:1558696832849289248>",
+    "animated": false
+  },
+  "card_spades_eight": {
+    "tag": "<:card_spades_eight:1558696862633173052>",
+    "animated": false
+  },
+  "card_spades_five": {
+    "tag": "<:card_spades_five:1558696892697813028>",
+    "animated": false
+  },
+  "card_spades_four": {
+    "tag": "<:card_spades_four:1558696921818857596>",
+    "animated": false
+  },
+  "card_spades_icon": {
+    "tag": "<:card_spades_icon:1558696951695020113>",
+    "animated": false
+  },
+  "card_spades_jack": {
+    "tag": "<:card_spades_jack:1558696982237810688>",
+    "animated": false
+  },
+  "card_spades_king": {
+    "tag": "<:card_spades_king:1558697011656523907>",
+    "animated": false
+  },
+  "card_spades_nine": {
+    "tag": "<:card_spades_nine:1558697015519481927>",
+    "animated": false
+  },
+  "card_spades_queen": {
+    "tag": "<:card_spades_queen:1558697020569686026>",
+    "animated": false
+  },
+  "card_spades_seven": {
+    "tag": "<:card_spades_seven:1558697024352944219>",
+    "animated": false
+  },
+  "card_spades_six": {
+    "tag": "<:card_spades_six:1558697028366893087>",
+    "animated": false
+  },
+  "card_spades_ten": {
+    "tag": "<:card_spades_ten:1558697032158285857>",
+    "animated": false
+  },
+  "card_spades_three": {
+    "tag": "<:card_spades_three:1558697037569069067>",
+    "animated": false
+  },
+  "card_spades_two": {
+    "tag": "<:card_spades_two:1558697041612251207>",
+    "animated": false
+  },
+  "coinflip": {
+    "tag": "<:coinflip:1578342465981653116>",
+    "animated": false
+  },
+  "coinfilip": {
+    "tag": "<:coinflip:1578342465981653116>",
+    "animated": false
+  },
+  "head": {
+    "tag": "<:bloobcoin:1578347063140286467>",
+    "animated": false
+  },
+  "tail": {
+    "tag": "<:bloobcoin:1578347063140286467>",
+    "animated": false
+  },
+  "developer_box_open": {
+    "tag": "<a:developer_box_open:1561399235772031006>",
+    "animated": true
+  },
+  "developer_box": {
+    "tag": "<a:developer_box:1561399245456548031>",
+    "animated": true
+  },
+  "booby_trap_landmine": {
+    "tag": "<a:booby_trap_landmine:1561399254889799834>",
+    "animated": true
+  },
+  "landmine": {
+    "tag": "<:landmine:1561399268424552580>",
+    "animated": false
+  },
+  "coin_bomb": {
+    "tag": "<a:coin_bomb:1561399277891227648>",
+    "animated": true
+  },
+  "cupidsbigtoe": {
+    "tag": "<:cupidsbigtoe:1561399287290659007>",
+    "animated": false
+  },
+  "cupids_big_toe": {
+    "tag": "<:cupidsbigtoe:1561399287290659007>",
+    "animated": false
+  },
+  "padlock": {
+    "tag": "<:padlock:1561399296811606046>",
+    "animated": false
+  },
+  "pepe_medal": {
+    "tag": "<a:pepe_medal:1561399305862905929>",
+    "animated": true
+  },
+  "pepe_ribbon": {
+    "tag": "<:pepe_ribbon:1561399316285751367>",
+    "animated": false
+  },
+  "pepe_crown": {
+    "tag": "<:pepe_crown:1561399325894905966>",
+    "animated": false
+  },
+  "fart_in_a_bottle": {
+    "tag": "<:fart_in_a_bottle:1561399335718224064>",
+    "animated": false
+  },
+  "fertilizer_bag": {
+    "tag": "<:fertilizer_bag:1561399429599207536>",
+    "animated": false
+  },
+  "oddeye": {
+    "tag": "<a:oddeye:1561399440663908423>",
+    "animated": true
+  },
+  "odd_eye": {
+    "tag": "<a:oddeye:1561399440663908423>",
+    "animated": true
+  },
+  "old_eye": {
+    "tag": "<a:old_eye:1561399450382110884>",
+    "animated": true
+  },
+  "melmseye": {
+    "tag": "<a:melmseye:1561399461098553395>",
+    "animated": true
+  },
+  "melms_eye": {
+    "tag": "<a:melmseye:1561399461098553395>",
+    "animated": true
+  },
+  "engagement_ring": {
+    "tag": "<:engagement_ring:1561399471047446668>",
+    "animated": false
+  },
+  "fake_id": {
+    "tag": "<:fake_id:1561410535411417208>",
+    "animated": false
+  },
+  "robber_mask": {
+    "tag": "<:robber_mask:1561410537059917916>",
+    "animated": false
+  },
+  "ahuitzotl": {
+    "tag": "<:ahuitzotl:1561427254490177556>",
+    "animated": false
+  },
+  "fish_ahuitzotl": {
+    "tag": "<:ahuitzotl:1561427254490177556>",
+    "animated": false
+  },
+  "anglerfish": {
+    "tag": "<:anglerfish:1561427258701254698>",
+    "animated": false
+  },
+  "fish_anglerfish": {
+    "tag": "<:anglerfish:1561427258701254698>",
+    "animated": false
+  },
+  "aspidochelone": {
+    "tag": "<:aspidochelone:1561427263352864830>",
+    "animated": false
+  },
+  "fish_aspidochelone": {
+    "tag": "<:aspidochelone:1561427263352864830>",
+    "animated": false
+  },
+  "bathochordaeus": {
+    "tag": "<a:bathochordaeus:1561427267467485370>",
+    "animated": true
+  },
+  "fish_bathochordaeus": {
+    "tag": "<a:bathochordaeus:1561427267467485370>",
+    "animated": true
+  },
+  "arapaima": {
+    "tag": "<:arapaima:1561427272076894241>",
+    "animated": false
+  },
+  "fish_arapaima": {
+    "tag": "<:arapaima:1561427272076894241>",
+    "animated": false
+  },
+  "beluga_whale": {
+    "tag": "<:beluga_whale:1561427276292165842>",
+    "animated": false
+  },
+  "fish_beluga_whale": {
+    "tag": "<:beluga_whale:1561427276292165842>",
+    "animated": false
+  },
+  "barracuda": {
+    "tag": "<:barracuda:1561427280788725983>",
+    "animated": false
+  },
+  "fish_barracuda": {
+    "tag": "<:barracuda:1561427280788725983>",
+    "animated": false
+  },
+  "arctic_char": {
+    "tag": "<:arctic_char:1561427284957728780>",
+    "animated": false
+  },
+  "fish_arctic_char": {
+    "tag": "<:arctic_char:1561427284957728780>",
+    "animated": false
+  },
+  "bass": {
+    "tag": "<:bass:1561427289844220024>",
+    "animated": false
+  },
+  "fish_bass": {
+    "tag": "<:bass:1561427289844220024>",
+    "animated": false
+  },
+  "blue_tang": {
+    "tag": "<:blue_tang:1561427294306705550>",
+    "animated": false
+  },
+  "fish_blue_tang": {
+    "tag": "<:blue_tang:1561427294306705550>",
+    "animated": false
+  },
+  "minnow": {
+    "tag": "<:minnow:1561427095287111803>",
+    "animated": false
+  },
+  "fish_minnow": {
+    "tag": "<:minnow:1561427095287111803>",
+    "animated": false
+  },
+  "amethyst_hoopfish": {
+    "tag": "<:amethyst_hoopfish:1561427298664710316>",
+    "animated": false
+  },
+  "fish_amethyst_hoopfish": {
+    "tag": "<:amethyst_hoopfish:1561427298664710316>",
+    "animated": false
+  },
+  "black_neontetra": {
+    "tag": "<:black_neontetra:1561427303701942444>",
+    "animated": false
+  },
+  "fish_black_neontetra": {
+    "tag": "<:black_neontetra:1561427303701942444>",
+    "animated": false
+  },
+  "bloodfin_neontetra": {
+    "tag": "<:bloodfin_neontetra:1561427308181594233>",
+    "animated": false
+  },
+  "fish_bloodfin_neontetra": {
+    "tag": "<:bloodfin_neontetra:1561427308181594233>",
+    "animated": false
+  },
+  "bare_hands": {
+    "tag": "<a:bare_hands:1561427315773276180>",
+    "animated": true
+  },
+  "fish_bare_hands": {
+    "tag": "<a:bare_hands:1561427315773276180>",
+    "animated": true
+  },
+  "fishing_rod": {
+    "tag": "<:fishing_rod:1561427323625017508>",
+    "animated": false
+  },
+  "fish_fishing_rod": {
+    "tag": "<:fishing_rod:1561427323625017508>",
+    "animated": false
+  },
+  "harpoon": {
+    "tag": "<:harpoon:1561427331225096364>",
+    "animated": false
+  },
+  "fish_harpoon": {
+    "tag": "<:harpoon:1561427331225096364>",
+    "animated": false
+  },
+  "net": {
+    "tag": "<:net:1561427340100116508>",
+    "animated": false
+  },
+  "fish_net": {
+    "tag": "<:net:1561427340100116508>",
+    "animated": false
+  },
+  "dynamite": {
+    "tag": "<a:dynamite:1561427347713032202>",
+    "animated": true
+  },
+  "fish_dynamite": {
+    "tag": "<a:dynamite:1561427347713032202>",
+    "animated": true
+  },
+  "fishing_bow": {
+    "tag": "<:fishing_bow:1561427355124109424>",
+    "animated": false
+  },
+  "fish_fishing_bow": {
+    "tag": "<:fishing_bow:1561427355124109424>",
+    "animated": false
+  },
+  "magnet_fishing_rope": {
+    "tag": "<:magnet_fishing_rope:1561427362090852524>",
+    "animated": false
+  },
+  "fish_magnet_fishing_rope": {
+    "tag": "<:magnet_fishing_rope:1561427362090852524>",
+    "animated": false
+  },
+  "level_open": {
+    "tag": "<:level_open:1561448165163409500>",
+    "animated": false
+  },
+  "level_close": {
+    "tag": "<:level_close:1561448269136269384>",
+    "animated": false
+  },
+  "level_empty": {
+    "tag": "<:level_empty:1561448277197590618>",
+    "animated": false
+  },
+  "level_full": {
+    "tag": "<:level_full:1561448285070172160>",
+    "animated": false
+  },
+  "bucket": {
+    "tag": "<:bucket:1561448291726524488>",
+    "animated": false
+  },
+  "metal_bucket": {
+    "tag": "<:metal_bucket:1561448298026504245>",
+    "animated": false
+  },
+  "fish_ghost": {
+    "tag": "<a:fish_ghost:1561448304439590975>",
+    "animated": true
+  },
+  "slot_b": {
+    "tag": "<:slot_b:1578347069779742851>",
+    "animated": false
+  }
+}

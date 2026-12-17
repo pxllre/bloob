@@ -1,0 +1,308 @@
+/* Discord Activity shell: the iframe is the page, with song colours filling it */
+html, body {
+  min-height: 100%;
+  background-color: var(--page);
+}
+body {
+  background: radial-gradient(ellipse 90vw 65vh at 50% 0%, rgb(var(--tint) / .18) 0%, rgb(var(--tint) / .06) 45%, transparent 80%) no-repeat, var(--page);
+}
+
+.actroot {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+  padding: max(16px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+}
+.actroot.pip {
+  padding: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+.actwrap {
+  position: relative;
+  z-index: 1;
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+/* the player fills whatever box Discord gives the Activity: the lyrics take the height that's left */
+.actwrap .mu.embedded { flex: 1 0 auto; }
+.actwrap .mu.embedded .mulyricspage { flex: 1 0 240px; height: auto; }
+/* side by side unless the Activity is really narrow (the dashboard stacks below 900px) */
+@media (min-width: 600px) {
+  .actwrap .munow { flex-direction: row; align-items: center; gap: 28px; }
+  .actwrap .mucover { width: 200px; margin: 0; }
+  .actwrap .mubottom { flex-direction: row; align-items: center; }
+  .actwrap .mubottom .muvolume { width: 200px; }
+}
+@media (max-height: 820px) {
+  .actwrap .mucover { width: 180px; }
+  .actwrap .muplayer { padding: 22px; }
+}
+@media (max-height: 640px) {
+  .actwrap .mucover { width: 132px; }
+  .actwrap .munow { gap: 22px; }
+  .actwrap .mulines.wave .muline { font-size: 24px; }
+}
+.acthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.actbrand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: -.01em;
+}
+.actbrand img {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  flex-shrink: 0;
+}
+.actme {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: var(--ink2);
+  font-size: 13px;
+  font-weight: 500;
+}
+.actme img {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.actme span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Song-coloured backdrop inside the Activity iframe (replaces the dashboard's body-wide .mupagebg) */
+.actbg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.actbg span {
+  will-change: transform;
+  position: absolute;
+  width: 110vmax;
+  aspect-ratio: 1;
+  left: -18vmax;
+  top: -32vmax;
+  background: center / cover;
+  filter: blur(90px) saturate(1.55);
+  opacity: .52;
+  animation: muspin 60s linear infinite;
+}
+.actbg span + span {
+  left: auto;
+  right: -22vmax;
+  top: 18vh;
+  width: 85vmax;
+  opacity: .4;
+  animation-duration: 80s;
+  animation-direction: reverse;
+}
+.actbg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(5 5 6 / .2), rgb(5 5 6 / .62));
+}
+@media (prefers-reduced-motion: reduce) {
+  .actbg span { animation: none; }
+}
+
+.mu.embedded .mutrigger,
+.mu.embedded .mutabs .tabs {
+  background: rgb(0 0 0 / .28);
+  backdrop-filter: blur(20px);
+}
+
+/* Portrait mode (driven by Discord's ORIENTATION_UPDATE or narrow viewport) */
+.actroot.portrait .muplayer { padding: 20px; }
+.actroot.portrait .munow { flex-direction: column; align-items: stretch; gap: 20px; }
+.actroot.portrait .mucover { width: min(220px, 60vw); margin: 0 auto; }
+.actroot.portrait .mubottom { flex-direction: column-reverse; align-items: stretch; }
+.actroot.portrait .mubottom .muvolume { width: 100%; }
+.actroot.portrait .mulyricspage { padding: 20px 18px 0; }
+.actroot.portrait .mulines.wave .muline { font-size: 24px; }
+
+/* Mini player: picture-in-picture, Discord's grid tile or any small window. It can't be clicked, so no buttons:
+   the song and the line being sung */
+.mupip {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100vh;
+  min-height: 96px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  overflow: hidden;
+  background: var(--surface);
+}
+.mupip::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgb(0 0 0 / .32), rgb(0 0 0 / .58));
+}
+.mupiphead { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.mupipcover {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--fill);
+  box-shadow: 0 10px 26px rgb(0 0 0 / .45);
+  display: grid;
+  place-items: center;
+}
+.mupip.haslyric .mupipcover { width: 36px; height: 36px; border-radius: 9px; }
+.mupipcover img { width: 100%; height: 100%; object-fit: cover; }
+.mupipcover svg { width: 24px; height: 24px; fill: var(--muted); }
+.mupipmeta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.mupipmeta b,
+.mupipmeta small {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.mupipmeta b { font-size: 14px; font-weight: 700; }
+.mupipmeta small { font-size: 12px; color: rgb(255 255 255 / .7); }
+.mupiplyric {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(15px, 7vmin, 34px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.mupip.ctl { flex-direction: row; align-items: center; }
+.mupip.ctl .mupiphead { flex: 1; }
+.mupipctl { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.mupip .muplay { width: 40px; height: 40px; }
+.mupip .muplay svg { width: 18px; height: 18px; }
+.mupip .muic { width: 34px; height: 34px; color: var(--ink); }
+.mupip .muic svg { width: 18px; height: 18px; }
+.mupipline-enter-active, .mupipline-leave-active { transition: opacity .3s var(--ease), translate .3s var(--ease); }
+.mupipline-enter-from { opacity: 0; translate: 0 10px; }
+.mupipline-leave-to { opacity: 0; translate: 0 -10px; }
+.mupipbar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: rgb(255 255 255 / .12);
+}
+.mupipbar i {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  transition: width .25s linear;
+}
+
+/* Calm status / error cards */
+.actstate {
+  min-height: calc(100vh - 44px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.actcard {
+  width: 100%;
+  max-width: 390px;
+  padding: 32px 24px 24px;
+  border-radius: 24px;
+  background: var(--surface);
+  box-shadow: var(--ring);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  animation: popIn .3s var(--ease);
+}
+.actcard img { width: 56px; height: 56px; border-radius: 16px; margin-bottom: 6px; }
+.actcard h1 { font-size: 21px; font-weight: 700; letter-spacing: -.015em; }
+.actcard p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--ink2); }
+.actactions {
+  margin-top: 14px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.actactions .pill { width: 100%; }
+
+/* Local preview switcher bar (only rendered when ?preview=1 outside Discord) */
+.actpreviewbar {
+  position: relative;
+  z-index: 2;
+  max-width: 920px;
+  margin: 0 auto 12px;
+  padding: 6px 10px;
+  border-radius: 14px;
+  background: rgb(17 17 20 / .85);
+  box-shadow: var(--ring);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--ink2);
+}
+.actpreviewbar button {
+  height: 26px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--ink2);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.actpreviewbar button.on {
+  background: var(--ink);
+  color: var(--page);
+}

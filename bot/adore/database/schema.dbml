@@ -1,0 +1,2082 @@
+// ============================================================================
+// Bloob Bot - PostgreSQL Schema v2 (DBML)
+// 3-Bounded-Context Architecture: SYSTEM / GUILD / USER
+// ============================================================================
+
+Project bloob {
+  database_type: 'PostgreSQL'
+  Note: 'Bloob Discord Bot - Normalized schema with 3 bounded contexts'
+}
+
+
+// ============================================================================
+// 1. SYSTEM CONTEXT - Global platform state
+// ============================================================================
+
+Table system_users {
+  user_id          bigint [pk]
+  last_seen        timestamptz
+  is_blacklisted   boolean [default: false]
+  blacklist_reason text
+
+  Note: 'Global user identity (exists even without shared guilds)'
+}
+
+Table user_premium {
+  id         serial [pk]
+  user_id    bigint [not null, ref: > system_users.user_id]
+  tier       smallint [not null, default: 1]
+  expires_at timestamptz
+  source     text
+  created_at timestamptz [default: `NOW()`]
+
+  Note: 'User premium subscriptions'
+}
+
+Table blocked_guilds {
+  guild_id   bigint [pk]
+  reason     text
+  blocked_by bigint
+  created_at timestamptz [default: `NOW()`]
+
+  Note: 'Guilds the bot refuses to stay in'
+}
+
+
+// ============================================================================
+// 2. USER CONTEXT - Per-member state & progression
+// ============================================================================
+
+Table users {
+  user_id     bigint [pk, ref: > system_users.user_id]
+  prefix      varchar(10)
+  self_prefix varchar(10)
+  birthday    date
+  timezone    varchar(50)
+  lastfm      varchar(50)
+  lastfm_cc   varchar(200)
+  lastfm_mode text
+  lastfm_color varchar(7)
+  lastfm_reactions jsonb
+  spotify     jsonb
+  namehistory jsonb [default: `'[]'`]
+  afk         jsonb [default: `'{}'`]
+  notes       jsonb [default: `'[]'`]
+  blacktea    jsonb [default: `'{}'`]
+  family      jsonb [default: `'{}'`]
+  created_at  timestamptz [default: `NOW()`]
+  updated_at  timestamptz [default: `NOW()`]
+
+  Note: 'Core user state (Discord-facing)'
+}
+
+
+Table user_afk {
+  user_id bigint [pk, ref: > users.user_id]
+  enabled boolean [default: false]
+  reason  text
+  since   timestamptz
+
+  Note: 'User AFK status (global, not per-guild)'
+}
+
+
+Table user_reminders {
+  id            serial [pk]
+  user_id       bigint [not null, ref: > users.user_id]
+  reminder_text text [not null]
+  expires_at    timestamptz [not null]
+  channel_id    bigint
+  guild_id      bigint
+  message_id    bigint
+  created_at    timestamptz [default: `NOW()`]
+
+  Note: 'User reminders (expiry-based)'
+}
+
+Table user_level_data {
+  user_id    bigint [not null, ref: > users.user_id]
+  guild_id   bigint [not null]
+  xp         integer [default: 0]
+  last_xp_at timestamptz [default: `NOW()`]
+
+  indexes {
+    (user_id, guild_id) [pk]
+    (guild_id, xp) [name: 'idx_user_level_data_guild_xp']
+  }
+
+  Note: 'Per-guild XP data (composite PK: user + guild)'
+}
+
+
+Table user_jobs {
+  user_id           bigint [pk]
+  job_id            varchar(50)
+  total_shifts      integer [not null, default: 0]
+  daily_shifts      integer [not null, default: 0]
+  daily_fails       integer [not null, default: 0]
+  consecutive_fails integer [not null, default: 0]
+  promotions        integer [not null, default: 0]
+  work_stars        integer [not null, default: 0]
+  last_shift        timestamptz
+  last_fired        timestamptz
+  last_resigned     timestamptz
+  last_day          date [default: `CURRENT_DATE`]
+  created_at        timestamptz [default: `NOW()`]
+  updated_at        timestamptz [default: `NOW()`]
+
+  Note: 'Work: each user\'s job and shift counters'
+}
+
+Table user_gambling_economy {
+  user_id                bigint [pk, ref: > users.user_id]
+  wallet                 bigint [default: 0]
+  bank                   bigint [default: 0]
+  bank_capacity          bigint [default: 100000]
+  created_at             timestamptz [default: `NOW()`]
+  updated_at             timestamptz [default: `NOW()`]
+
+  Note: 'User gambling economy (wallet/bank + daily interest + level-reward ledger)'
+}
+
+
+Table user_gambling_cooldowns {
+  user_id        bigint [pk, ref: > users.user_id]
+  last_worked    timestamptz
+  last_slut      timestamptz
+  beg_cooldown   timestamptz
+  rob_cooldown   timestamptz
+  robbed_cooldown timestamptz
+  padlock_expiry timestamptz
+
+  Note: 'User gambling cooldowns (normalized - replaces JSONB)'
+}
+
+Table user_gambling_daily {
+  user_id      bigint [pk, ref: > users.user_id]
+  last_claimed timestamptz
+  streak       integer [default: 0]
+
+  Note: 'User gambling daily (normalized - replaces JSONB)'
+}
+
+Table user_roleplay_stats {
+  id             serial [pk]
+  user_id        bigint [not null, ref: > users.user_id]
+  action_name    varchar(50) [not null]
+  target_user_id bigint
+  count          integer [default: 0]
+
+  indexes {
+    (user_id, action_name, target_user_id) [unique]
+  }
+}
+
+Table user_aliases {
+  id           serial [pk]
+  user_id      bigint [not null, ref: > users.user_id]
+  alias_name   varchar(50) [not null]
+  command_text text [not null]
+
+  indexes {
+    (user_id, alias_name) [unique]
+  }
+}
+
+
+Table user_name_history {
+  id         serial [pk]
+  user_id    bigint [not null, ref: > users.user_id]
+  old_name   text [not null]
+  changed_at timestamptz [default: `NOW()`]
+}
+
+Table user_family {
+  id         serial [pk]
+  user_id    bigint [not null, ref: > users.user_id]
+  partner_id bigint [not null]
+  relation   varchar(20) [not null]
+  married_at timestamptz [default: `NOW()`]
+
+  indexes {
+    (user_id, partner_id) [unique]
+  }
+}
+
+
+Table user_voice_time {
+  id         serial [pk]
+  user_id    bigint [not null, ref: > system_users.user_id]
+  guild_id   bigint [not null, ref: > guilds.guild_id]
+  total_time integer [default: 0]
+
+  indexes {
+    (user_id, guild_id) [unique]
+    (guild_id, total_time) [name: 'idx_user_voice_time_guild']
+    (user_id, guild_id) [name: 'idx_user_voice_time_user']
+  }
+
+  Note: 'Voice time tracking (per guild)'
+}
+
+
+// ============================================================================
+// 3. GUILD CONTEXT - Per-server config & moderation
+// ============================================================================
+
+Table guilds {
+  guild_id             bigint [pk]
+  prefix               varchar(10) [default: ',']
+  fakeowner            bigint
+  logs                 jsonb [default: `'{}'`]
+  nsfw_bypass          boolean [default: false]
+  boosterrole_baserole bigint
+  boosterrole_limit    int
+  boosterrole_share_max int
+  boosterrole_share_limit int
+  boosterrole_filter   jsonb [default: `'[]'`]
+  lockdown_role        bigint
+  lockdown_ignore      jsonb [default: `'[]'`]
+  antiraid_bot         boolean [default: false]
+  antinuke_permissions jsonb [default: `'{}'`]
+  antinuke_vanity      jsonb [default: `'{}'`]
+  boost_award          text
+  booster_roles        jsonb [default: `'{}'`]
+  namehistory          jsonb [default: `'[]'`]
+  username_config      jsonb [default: `'{}'`]
+  filter_exempt_users  jsonb [default: `'[]'`]
+  filter_exempt_role_id bigint
+  filter_config        jsonb [default: `'{}'`]
+  lastfm_hide          jsonb [default: `'[]'`]
+  lastfm_reactions     jsonb
+  activity_visibility  text [default: 'everyone', note: 'dashboard Activity page: everyone, member (7+ days), moderator, owner']
+  appeals_enabled      boolean [default: true, note: 'dashboard: whether the appeal page takes appeals']
+  appeal_review_channel bigint [note: 'dashboard: new appeals get a card with Approve and Reject here']
+  appeal_log_channel   bigint [note: 'dashboard: a line for every appeal and decision']
+  jail_role            bigint [note: 'picked on the dashboard; unset = the role named jailed']
+  mute_role            bigint [note: 'picked on the dashboard; unset = the role named muted']
+  joined_at            timestamptz [default: `NOW()`]
+  updated_at           timestamptz [default: `NOW()`]
+
+  Note: 'Core guild identity + scalar config'
+}
+
+Table guild_config {
+  guild_id         bigint [pk, ref: > guilds.guild_id]
+  customize_avatar text
+  customize_banner text
+  customize_bio    text
+  customize_color  varchar(7)
+  customize_admins boolean [not null, default: false, note: 'Administrators can change the bot profile (dashboard and /customize)']
+
+  Note: 'Guild customization settings'
+}
+
+// ----------------------------------------
+// Guild Feature Tables
+// ----------------------------------------
+
+Table guild_autoroles {
+  id       serial [pk]
+  guild_id bigint [not null, ref: > guilds.guild_id]
+  role_id  bigint [not null]
+
+  indexes {
+    (guild_id, role_id) [unique]
+  }
+}
+
+Table guild_autoresponders {
+  id                    serial [pk]
+  guild_id              bigint [not null, ref: > guilds.guild_id]
+  trigger_text          text [not null]
+  response              text [not null]
+  not_strict            boolean [default: false]
+  allowed_channel_ids   "bigint[]" [default: `'{}'`]
+  allowed_role_ids      "bigint[]" [default: `'{}'`]
+  ignore_role_id        bigint
+  cooldown_seconds      integer
+  allow_mentions        boolean [default: false]
+  reply_to_trigger      boolean [default: false]
+  delete_trigger        boolean [default: false]
+  self_destruct_seconds integer
+
+  indexes {
+    (guild_id, trigger_text) [unique]
+  }
+}
+
+Table guild_autoreacts {
+  id       serial [pk]
+  guild_id bigint [not null, ref: > guilds.guild_id]
+  trigger  text [not null]
+  emojis   "text[]" [not null]
+
+  indexes {
+    (guild_id, trigger) [unique]
+  }
+}
+
+Table guild_welcomes {
+  id             serial [pk]
+  guild_id       bigint [not null, ref: > guilds.guild_id]
+  channel_id     bigint [not null]
+  message        text [not null]
+  allow_mentions boolean [default: false]
+  self_destruct  integer
+
+  indexes {
+    (guild_id, channel_id) [unique]
+  }
+}
+
+Table guild_leaves {
+  id             serial [pk]
+  guild_id       bigint [not null, ref: > guilds.guild_id]
+  channel_id     bigint [not null]
+  message        text [not null]
+  allow_mentions boolean [default: false]
+  self_destruct  integer
+
+  indexes {
+    (guild_id, channel_id) [unique]
+  }
+}
+
+Table guild_boosts {
+  id             serial [pk]
+  guild_id       bigint [not null, ref: > guilds.guild_id]
+  channel_id     bigint [not null]
+  message        text [not null]
+  allow_mentions boolean [default: false]
+  self_destruct  integer
+
+  indexes {
+    (guild_id, channel_id) [unique]
+  }
+
+  Note: 'Boost messages'
+}
+
+
+Table guild_booster_roles {
+  id       serial [pk]
+  guild_id bigint [not null, ref: > guilds.guild_id]
+  user_id  bigint [not null]
+  role_id  bigint [not null]
+
+  indexes {
+    (guild_id, user_id) [unique]
+  }
+
+  Note: 'Booster custom roles (user → custom role mapping)'
+}
+
+Table guild_booster_role_shares {
+  id          serial [pk]
+  guild_id    bigint [not null, ref: > guilds.guild_id]
+  owner_id    bigint [not null]
+  shared_with bigint [not null]
+
+  indexes {
+    (guild_id, owner_id, shared_with) [unique]
+  }
+
+  Note: 'Booster role sharing access'
+}
+
+
+Table guild_reaction_roles {
+  id         serial [pk]
+  guild_id   bigint [not null, ref: > guilds.guild_id]
+  message_id bigint [not null]
+  channel_id bigint [not null]
+  emoji      text [not null]
+  role_id    bigint [not null]
+
+  indexes {
+    (guild_id, message_id, emoji) [unique]
+  }
+}
+
+Table guild_button_roles {
+  id         serial [pk]
+  guild_id   bigint [not null, ref: > guilds.guild_id]
+  message_id bigint [not null]
+  channel_id bigint [not null]
+  button_id  varchar(100) [not null]
+  label      varchar(80)
+  style      varchar(20) [default: 'secondary']
+  emoji      text
+  role_id    bigint [not null]
+
+  indexes {
+    (guild_id, message_id, button_id) [unique]
+  }
+}
+
+Table guild_dropdown_roles {
+  id          serial [pk]
+  guild_id    bigint [not null, ref: > guilds.guild_id]
+  message_id  bigint [not null]
+  channel_id  bigint [not null]
+  role_id     bigint [not null]
+  label       varchar(100)
+  description varchar(100)
+  emoji       text
+  position    int [default: 0]
+
+  indexes {
+    (guild_id, message_id, role_id) [unique]
+  }
+}
+
+Table guild_dropdown_settings {
+  id          serial [pk]
+  guild_id    bigint [not null, ref: > guilds.guild_id]
+  message_id  bigint [not null]
+  channel_id  bigint [not null]
+  placeholder varchar(150)
+
+  indexes {
+    (guild_id, message_id) [unique]
+  }
+}
+
+Table guild_button_responders {
+  id        serial [pk]
+  guild_id  bigint [not null, ref: > guilds.guild_id]
+  button_id varchar(100) [not null]
+  label     varchar(80) [not null]
+  style     varchar(20) [default: 'secondary']
+  emote     varchar(100)
+  response  text [not null]
+
+  indexes {
+    (guild_id, button_id) [unique]
+  }
+}
+
+Table guild_sticky_messages {
+  id              serial [pk]
+  guild_id        bigint [not null, ref: > guilds.guild_id]
+  channel_id      bigint [not null]
+  message         text [not null]
+  last_message_id bigint
+
+  indexes {
+    (guild_id, channel_id) [unique]
+  }
+}
+
+Table guild_imgonly_channels {
+  id         serial [pk]
+  guild_id   bigint [not null, ref: > guilds.guild_id]
+  channel_id bigint [not null]
+
+  indexes {
+    (guild_id, channel_id) [unique]
+  }
+}
+
+Table guild_filter_points {
+  guild_id bigint [not null, ref: > guilds.guild_id]
+  user_id  bigint [not null]
+  points   integer [not null, default: 0, note: 'filter strikes']
+  updated_at timestamptz [note: 'the last strike, for filter_config.strikes.expire']
+
+  indexes {
+    (guild_id, user_id) [pk]
+  }
+}
+
+Table guild_honeypot_channels {
+  id         serial [pk]
+  guild_id   bigint [not null, ref: > guilds.guild_id]
+  channel_id bigint [not null]
+  punishment text [not null, default: 'softban']
+  message_id bigint
+  kicks      integer [not null, default: 0]
+
+  indexes {
+    (guild_id, channel_id) [unique]
+  }
+
+  Note: 'Bait channels that punish anyone who sends a message'
+}
+
+Table guild_channel_reactions {
+  id         serial [pk]
+  guild_id   bigint [not null, ref: > guilds.guild_id]
+  channel_id bigint [not null]
+  emojis     "text[]" [not null]
+
+  indexes {
+    (guild_id, channel_id) [unique]
+  }
+
+  Note: 'Auto-react on every message in channel'
+}
+
+
+Table guild_poj_channels {
+  id         serial [pk]
+  guild_id   bigint [not null, ref: > guilds.guild_id]
+  channel_id bigint [not null]
+
+  indexes {
+    (guild_id, channel_id) [unique]
+  }
+
+  Note: 'Pin-on-join channels'
+}
+
+Table guild_music {
+  guild_id    bigint [pk, ref: > guilds.guild_id]
+  dj_role_id  bigint [note: 'needed to skip, change volume or edit the queue; null = anyone']
+  volume      integer [default: 100, note: 'percent, 0-200']
+  autoplay    boolean [default: true, note: 'keep playing similar songs when the queue runs out']
+  max_bitrate boolean [default: false, note: 'raise the voice channel to the max bitrate on join']
+  artists     jsonb [default: '{}', note: 'artist -> times requested; nudges plain-text searches']
+  stay_channel_id bigint [note: '24/7: voice channel the bot stays in and rejoins after restarts; null = off']
+  player_access varchar(16) [default: 'everyone', note: "who may open the dashboard's Player: everyone, member (7+ days), moderator, owner"]
+  everyone_controls boolean [default: false, note: 'anyone in the voice channel may use every control; the DJ role is ignored']
+}
+
+Table guild_music_history {
+  id        bigserial [pk]
+  guild_id  bigint [not null]
+  title     text [not null]
+  artist    text
+  duration  real [default: 0]
+  artwork   text
+  page_url  text [note: 'JioSaavn / SoundCloud page, plays it again']
+  link      text [note: 'Spotify link']
+  requester bigint [note: 'who queued it; the bot id for autoplay']
+  played_at timestamptz [default: `now()`]
+  indexes { (guild_id, played_at) }
+}
+
+Table guild_voicemaster {
+  guild_id         bigint [pk, ref: > guilds.guild_id]
+  enabled          boolean [default: false]
+  category_id      bigint
+  jtc_channel_id   bigint
+  panel_channel_id bigint
+  panel_message_id bigint
+  join_role_id     bigint [note: 'given while in a VoiceMaster channel']
+  lock_role_id     bigint [note: 'shut out by lock/hide; null = @everyone']
+  default_name     text [note: 'new channel name template']
+  default_region   text [note: 'new channel region; null = automatic']
+  default_bitrate  integer [note: 'new channel bitrate in kbps; null = 64']
+  send_interface   boolean [default: true, note: 'post the interface in each new channel chat']
+}
+
+Table guild_voicemaster_channels {
+  id         serial [pk]
+  guild_id   bigint [not null, ref: > guilds.guild_id]
+  channel_id bigint [not null]
+  owner_id   bigint [not null]
+
+  indexes {
+    (guild_id, channel_id) [unique]
+  }
+}
+
+Table guild_voicemaster_moderators {
+  id       serial [pk]
+  guild_id bigint [not null, ref: > guilds.guild_id]
+  role_id  bigint [not null]
+
+  indexes {
+    (guild_id, role_id) [unique]
+  }
+}
+
+
+Table guild_leveling {
+  guild_id         bigint [pk, ref: > guilds.guild_id]
+  enabled          boolean [default: false]
+  multiplier       integer [default: 1]
+  message_mode     varchar(20) [default: 'context']
+  level_up_message text [default: '{user.mention} has reached level **{level}**!']
+  channel_id       bigint
+  stack_roles      boolean [default: true]
+}
+
+Table guild_level_rewards {
+  id             serial [pk]
+  guild_id       bigint [not null, ref: > guilds.guild_id]
+  role_id        bigint [not null]
+  level_required integer [not null]
+
+  indexes {
+    (guild_id, level_required) [unique]
+  }
+}
+
+// ----------------------------------------
+// Guild Security
+// ----------------------------------------
+
+Table guild_security {
+  guild_id                bigint [pk, ref: > guilds.guild_id]
+  antinuke_enabled        boolean [default: false]
+  anti_ban                jsonb [default: `'{}'`]
+  anti_kick               jsonb [default: `'{}'`]
+  anti_channel_create     jsonb [default: `'{}'`]
+  anti_channel_delete     jsonb [default: `'{}'`]
+  anti_role_create        jsonb [default: `'{}'`]
+  anti_role_delete        jsonb [default: `'{}'`]
+  anti_webhook_create     jsonb [default: `'{}'`]
+  anti_emoji_delete       jsonb [default: `'{}'`]
+  antiraid_newaccount     boolean [default: false]
+  antiraid_avatar         boolean [default: false]
+  antiraid_join_threshold integer
+}
+
+Table guild_security_admins {
+  id       serial [pk]
+  guild_id bigint [not null, ref: > guilds.guild_id]
+  user_id  bigint [not null]
+
+  indexes {
+    (guild_id, user_id) [unique]
+  }
+}
+
+Table guild_security_whitelist {
+  id       serial [pk]
+  guild_id bigint [not null, ref: > guilds.guild_id]
+  user_id  bigint [not null]
+
+  indexes {
+    (guild_id, user_id) [unique]
+  }
+}
+
+Table guild_security_log {
+  id         bigserial [pk]
+  guild_id   bigint [not null]
+  system     text [not null, note: 'antinuke or antiraid']
+  module     text [not null, note: 'antinuke: the action type (ban, role_create, ...); antiraid: bots, new_accounts or avatars']
+  user_id    bigint [not null, note: 'who set it off']
+  punishment text [not null, note: 'strip, kick or ban']
+  done       boolean [not null, default: true, note: 'false when Discord refused the punishment']
+  created_at timestamptz [default: `NOW()`]
+
+  indexes {
+    (guild_id, created_at)
+  }
+
+  Note: 'Antinuke and antiraid punishments, for the dashboard (Security › Logs)'
+}
+
+Table guild_disabled_commands {
+  id           serial [pk]
+  guild_id     bigint [not null, ref: > guilds.guild_id]
+  scope        varchar(10) [not null]
+  scope_id     bigint
+  command_name varchar(50) [not null]
+
+  indexes {
+    (guild_id, scope, scope_id, command_name) [unique]
+  }
+}
+
+Table guild_disabled_modules {
+  id          serial [pk]
+  guild_id    bigint [not null, ref: > guilds.guild_id]
+  scope       varchar(10) [not null]
+  scope_id    bigint
+  module_name varchar(50) [not null]
+
+  indexes {
+    (guild_id, scope, scope_id, module_name) [unique]
+  }
+}
+
+Table guild_restricted_commands {
+  id           serial [pk]
+  guild_id     bigint [not null, ref: > guilds.guild_id]
+  role_id      bigint [not null]
+  command_name varchar(50) [not null]
+
+  indexes {
+    (guild_id, command_name, role_id) [unique]
+  }
+
+  Note: 'Command restrictions - requires both role AND Discord permissions'
+}
+
+Table guild_fake_permissions {
+  id              serial [pk]
+  guild_id        bigint [not null, ref: > guilds.guild_id]
+  role_id         bigint [not null]
+  permission_name varchar(50) [not null]
+
+  indexes {
+    (guild_id, role_id, permission_name) [unique]
+  }
+}
+
+// ----------------------------------------
+// Guild Moderation
+// ----------------------------------------
+
+
+Table guild_command_log {
+  id         bigserial [pk]
+  guild_id   bigint [not null]
+  user_id    bigint [not null]
+  channel_id bigint
+  command    text [not null]
+  slash      boolean [default: true]
+  used_at    timestamptz [default: `NOW()`]
+
+  indexes {
+    (guild_id, used_at)
+    used_at
+  }
+  Note: 'Every command used in a server, for the dashboard command log; events/commandstats.py writes it, kept 90 days'
+}
+
+Table guild_cases {
+  case_id      bigserial [pk]
+  guild_id     bigint [not null, ref: > guilds.guild_id]
+  action       varchar(20) [not null]
+  target_id    bigint [not null]
+  moderator_id bigint [not null]
+  reason       text
+  entries      jsonb [default: `'[]'`, note: '[channel or thread id, message id] of each mod log card']
+  created_at   timestamptz [default: `NOW()`]
+
+  Note: 'Mod cases (audit trail)'
+}
+
+Table guild_appeal_pages {
+  guild_id   bigint [pk, ref: > guilds.guild_id]
+  slug       varchar(32) [not null, unique, note: 'bloob.lol/appeal/<slug>; picked once by the owner on the dashboard']
+  created_by bigint [not null]
+  created_at timestamptz [default: `NOW()`]
+
+  Note: 'A server\'s appeal page'
+}
+
+Table guild_appeals {
+  id          serial [pk]
+  guild_id    bigint [not null, ref: > guilds.guild_id]
+  user_id     bigint [not null]
+  punishment  varchar(10) [not null, note: 'ban, timeout, jail or mute (older rows: imute, rmute)']
+  case_id     integer [note: 'the punishment\'s guild_cases case, when there is one']
+  answers     jsonb [not null, note: '[{q, a}]; older rows {why, lift, extra}']
+  status      varchar(10) [not null, default: 'pending', note: 'pending, approved or denied']
+  reviewer_id bigint
+  reviewed_at timestamptz
+  created_at  timestamptz [default: `NOW()`]
+  review_channel_id bigint [note: 'its card in the review channel']
+  review_message_id bigint
+
+  Note: 'Appeals sent through the appeal page (dashboard)'
+}
+
+Table guild_appeal_forms {
+  guild_id   bigint [not null, ref: > guilds.guild_id]
+  punishment varchar(10) [not null, note: 'ban, timeout, jail or mute']
+  questions  jsonb [not null, note: '[{label, required}]']
+
+  indexes {
+    (guild_id, punishment) [pk]
+  }
+
+  Note: 'The appeal page\'s questions for one punishment (dashboard); none, the three standard ones'
+}
+
+Table guild_member_notes {
+  id           serial [pk]
+  guild_id     bigint [not null, ref: > guilds.guild_id]
+  user_id      bigint [not null]
+  author_id    bigint [not null]
+  note         text [not null]
+  created_at   timestamptz [default: `NOW()`]
+
+  Note: 'Moderator notes on members (/case notes)'
+}
+
+Table guild_mutes {
+  id           serial [pk]
+  guild_id     bigint [not null, ref: > guilds.guild_id]
+  user_id      bigint [not null]
+  mute_type    varchar(10) [not null]
+  expires_at   timestamptz
+  moderator_id bigint
+  reason       text
+  created_at   timestamptz [default: `NOW()`]
+
+  indexes {
+    (guild_id, user_id, mute_type) [unique]
+  }
+
+  Note: 'Mutes (expiry-based)'
+}
+
+Table guild_jails {
+  id          serial [pk]
+  guild_id    bigint [not null, ref: > guilds.guild_id]
+  user_id     bigint [not null]
+  expires_at  timestamptz
+  saved_roles "bigint[]"
+  created_at  timestamptz [default: `NOW()`]
+
+  indexes {
+    (guild_id, user_id) [unique]
+  }
+
+  Note: 'Jails (expiry-based)'
+}
+
+Table guild_hardbans {
+  id       serial [pk]
+  guild_id bigint [not null, ref: > guilds.guild_id]
+  user_id  bigint [not null]
+  reason   text
+
+  indexes {
+    (guild_id, user_id) [unique]
+  }
+}
+
+Table guild_invokes {
+  id           serial [pk]
+  guild_id     bigint [not null, ref: > guilds.guild_id]
+  action       varchar(20) [not null]
+  message_type varchar(10) [not null]
+  content      text [not null]
+
+  indexes {
+    (guild_id, action, message_type) [unique]
+  }
+
+  Note: 'Custom moderation invoke messages (channel response + DM per action)'
+}
+
+Table guild_social_notifications {
+  id           serial [pk]
+  guild_id     bigint [not null, ref: > guilds.guild_id]
+  platform     varchar(20) [not null]
+  target       varchar(255) [not null]
+  channel_id   bigint [not null]
+  message      text
+  pingable     boolean [default: false]
+  options      jsonb [default: `'{}'`]
+  created_at   timestamptz [default: `NOW()`]
+
+  indexes {
+    (guild_id, platform, target, channel_id) [unique]
+  }
+
+  Note: 'Social feed notifications (YouTube, Twitter, TikTok, etc.)'
+}
+
+Table guild_forcenicks {
+  id       serial [pk]
+  guild_id bigint [not null, ref: > guilds.guild_id]
+  user_id  bigint [not null]
+  nickname varchar(32) [not null]
+
+  indexes {
+    (guild_id, user_id) [unique]
+  }
+}
+
+Table guild_scheduled_nukes {
+  id               serial [pk]
+  guild_id         bigint [not null, ref: > guilds.guild_id]
+  channel_id       bigint [not null]
+  next_nuke_at     timestamptz [not null]
+  interval_seconds integer [default: 86400]
+  nuke_message     text
+
+  indexes {
+    (guild_id, channel_id) [unique]
+  }
+}
+
+// ----------------------------------------
+// Guild Misc
+// ----------------------------------------
+
+Table guild_aliases {
+  id           serial [pk]
+  guild_id     bigint [not null, ref: > guilds.guild_id]
+  alias_name   varchar(50) [not null]
+  command_text text [not null]
+
+  indexes {
+    (guild_id, alias_name) [unique]
+  }
+
+  Note: 'Server aliases'
+}
+
+Table guild_left_members {
+  id       serial [pk]
+  guild_id bigint [not null, ref: > guilds.guild_id]
+  user_id  bigint [not null]
+  roles    "bigint[]"
+  left_at  timestamptz [default: `NOW()`]
+
+  indexes {
+    (guild_id, user_id) [unique]
+  }
+
+  Note: 'Left members (role save on leave)'
+}
+
+Table guild_name_history {
+  id         serial [pk]
+  guild_id   bigint [not null, ref: > guilds.guild_id]
+  old_name   text [not null]
+  changed_at timestamptz [default: `NOW()`]
+}
+
+Table guild_text_transform {
+  id             serial [pk]
+  guild_id       bigint [not null, ref: > guilds.guild_id]
+  user_id        bigint [not null]
+  transform_type varchar(10) [not null]
+
+  indexes {
+    (guild_id, user_id, transform_type) [unique]
+  }
+
+  Note: 'Text transform (uwu/freaky)'
+}
+
+
+Table guild_starboard {
+  guild_id   bigint [pk, ref: > guilds.guild_id]
+  channel_id bigint
+  threshold  integer [default: 5]
+  emoji      text [default: '⭐']
+
+  Note: 'Starboard configuration'
+}
+
+Table guild_starboard_messages {
+  id                   serial [pk]
+  guild_id             bigint [not null, ref: > guilds.guild_id]
+  original_message_id  bigint [not null]
+  starboard_message_id bigint [not null]
+  reaction_count       integer [default: 0]
+
+  indexes {
+    (guild_id, original_message_id) [unique]
+  }
+
+  Note: 'Starboard messages (tracks which messages are on the starboard)'
+}
+
+Table guild_starboard_ignores {
+  id          serial [pk]
+  guild_id    bigint [not null, ref: > guilds.guild_id]
+  target_type varchar(10) [not null]
+  target_id   bigint [not null]
+
+  indexes {
+    (guild_id, target_type, target_id) [unique]
+  }
+
+  Note: 'Starboard ignored channels, roles, and members'
+}
+
+Table guild_clownboard {
+  guild_id   bigint [pk, ref: > guilds.guild_id]
+  channel_id bigint
+  threshold  integer [default: 5]
+  emoji      text [default: '🤡']
+
+  Note: 'Clownboard configuration'
+}
+
+
+Table ticket_config {
+  guild_id              bigint [pk, ref: > guilds.guild_id]
+  enabled               boolean [default: true]
+  staff_role_id         bigint
+  transcript_channel_id bigint
+  event_log_channel_id  bigint
+  log_channel_id        bigint
+  profiles_enabled      boolean [default: true, note: 'Server-wide claim profiles toggle']
+  created_at            timestamptz [default: `NOW()`]
+
+  Note: 'Server-wide ticket configuration (v2). log_channel_id is deprecated; prefer transcript_channel_id / event_log_channel_id'
+}
+
+Table ticket_panels {
+  id                    serial [pk]
+  guild_id              bigint [not null, ref: > guilds.guild_id]
+  name                  text [not null]
+  channel_id            bigint
+  message_id            bigint
+  mode                  text [default: 'button']
+  delete_delay          integer [default: 0]
+  maximum_open          integer [default: 5]
+  auto_pin_controls     boolean [default: true]
+  claims_enabled        boolean [default: true]
+  staff_bypass_limit    boolean [default: false]
+  default_category_id   bigint
+  overflow_category_id  bigint
+  channel_name_format   text [default: 'case']
+  case_padding          integer [default: 4]
+  dropdown_placeholder  text
+  next_case_id          integer [default: 1]
+  log_channel_id        bigint
+  panel_message         text
+  auto_delete_message   text
+  log_message           text
+  log_ping_roles        boolean [default: false]
+  created_at            timestamptz [default: `NOW()`]
+
+  indexes {
+    guild_id
+    channel_id
+    (guild_id, name) [unique]
+  }
+
+  Note: 'Ticket panels (up to 15 per server)'
+}
+
+Table ticket_options {
+  id                        serial [pk]
+  panel_id                  integer [not null, ref: > ticket_panels.id]
+  guild_id                  bigint [not null, ref: > guilds.guild_id]
+  label                     text [not null]
+  emoji                     text
+  description               text
+  style                     text [default: 'secondary']
+  disabled                  boolean [default: false]
+  active                    boolean [default: true]
+  position                  integer [default: 0]
+  form_id                   integer
+  category_id               bigint
+  claim_category_id         bigint
+  close_category_id         bigint
+  channel_name_format       text
+  claim_rename_template     text
+  close_rename_template     text
+  inactivity_time           integer
+  auto_close_after          integer
+  auto_delete_after_close   integer
+  required_roles            bigint[] [default: `'{}'`]
+  require_all_roles         boolean [default: false]
+  creator_can_close         boolean [default: true]
+  member_permissions        text[] [default: '{attach_files,embed_links}']
+  close_on_leave            boolean [default: true]
+  keep_creator_visible      boolean [default: false]
+  keep_greeting             boolean [default: false]
+  auto_delete_on_auto_close boolean [default: false]
+  support_roles             bigint[] [default: `'{}'`]
+  keep_staff_visible        boolean [default: false]
+  staff_can_speak_claimed   boolean [default: true]
+  allow_claim_takeover      boolean [default: false]
+  support_permissions       text[] [default: '{attach_files,embed_links}']
+  trainee_roles             bigint[] [default: `'{}'`]
+  trainees_can_claim        boolean [default: false]
+  trainees_can_close        boolean [default: false]
+  trainees_can_speak        boolean [default: true]
+  keep_trainees_visible     boolean [default: true]
+  trainee_permissions       text[] [default: '{}']
+  thread_mode               boolean [default: false, note: 'Tickets open as private threads']
+  thread_channel_id         bigint [note: 'Text channel the threads open in']
+  claim_button_label        text [default: 'Claim']
+  claim_button_emoji        text
+  claim_button_style        text [default: 'primary']
+  claim_reason_popup        boolean [default: false]
+  close_button_label        text [default: 'Close']
+  close_button_emoji        text
+  close_button_style        text [default: 'secondary']
+  close_reason_popup        boolean [default: false]
+  reopen_button_label       text [default: 'Reopen']
+  reopen_button_emoji       text
+  reopen_button_style       text [default: 'secondary']
+  reopen_reason_popup       boolean [default: true]
+  delete_button_label       text [default: 'Delete']
+  delete_button_emoji       text
+  delete_button_style       text [default: 'secondary']
+  keep_open_button_label    text
+  keep_open_button_emoji    text
+  keep_open_button_style    text [default: 'secondary']
+  delete_reason_popup       boolean [default: false]
+  greeting_message          text
+  greeting_enabled          boolean [default: true]
+  greeting_dm               text
+  greeting_dm_send          boolean
+  claim_message             text
+  claim_enabled             boolean [default: true]
+  move_message              text
+  move_enabled              boolean [default: true]
+  close_message             text
+  close_dm                  text
+  close_dm_send             boolean
+  close_enabled             boolean [default: true]
+  reopen_message            text
+  reopen_enabled            boolean [default: true]
+  reopen_dm                 text
+  reopen_dm_send            boolean
+  inactivity_message        text
+  inactivity_enabled        boolean [default: false]
+  inactivity_once           boolean [default: false]
+  auto_close_message        text
+  autoclose_enabled         boolean [default: false]
+  autoclose_once            boolean [default: false]
+  auto_delete_message       text
+  autodelete_enabled        boolean [default: false]
+  required_roles_message    text
+  reqroles_enabled          boolean [default: false]
+  close_request_message     text
+  ping_roles                text[] [default: '{}']
+  created_at                timestamptz [default: `NOW()`]
+
+  indexes {
+    panel_id
+    guild_id
+  }
+
+  Note: 'Ticket options (up to 5 active per panel)'
+}
+
+Table ticket_forms {
+  id          serial [pk]
+  guild_id    bigint [not null, ref: > guilds.guild_id]
+  name        text [not null]
+  title       text [not null]
+  enabled     boolean [default: true]
+  filtering_enabled boolean [default: false]
+  created_at  timestamptz [default: `NOW()`]
+
+  indexes {
+    guild_id
+    (guild_id, name) [unique]
+  }
+
+  Note: 'Ticket forms (up to 25 per server)'
+}
+
+Table ticket_form_fields {
+  id          serial [pk]
+  form_id     integer [not null, ref: > ticket_forms.id]
+  field_key   text [not null]
+  label       text [not null]
+  field_type  text [not null]
+  required    boolean [default: true]
+  position    integer [default: 0]
+  settings    jsonb [default: `'{}'`]
+  created_at  timestamptz [default: `NOW()`]
+
+  indexes {
+    form_id
+    (form_id, field_key) [unique]
+  }
+
+  Note: 'Form fields (up to 5 per form)'
+}
+
+Table tickets {
+  id                        serial [pk]
+  guild_id                  bigint [not null, ref: > guilds.guild_id]
+  channel_id                bigint [unique]
+  panel_id                  integer [ref: > ticket_panels.id]
+  option_id                 integer [ref: > ticket_options.id]
+  case_id                   integer [not null]
+  creator_id                bigint [not null]
+  claimer_id                bigint
+  closer_id                 bigint
+  reopener_id               bigint
+  deleter_id                bigint
+  status                    text [default: 'open']
+  opened_at                 timestamptz [default: `NOW()`]
+  claimed_at                timestamptz
+  migrated_at               timestamptz
+  closed_at                 timestamptz
+  reopened_at               timestamptz
+  deleted_at                timestamptz
+  last_author_message_at    timestamptz
+  last_inactivity_notice_at timestamptz
+  auto_delete_at            timestamptz
+  controls_message_id       bigint
+  reopen_category_id        bigint
+  remind_count              integer [default: 0]
+  last_remind_at            timestamptz
+  remind_close_at           timestamptz
+  reminder_staff_id         bigint
+  close_request_reason      text
+  close_request_message_id  bigint
+  claim_reason              text
+  migrate_reason            text
+  close_reason              text
+  reopen_reason             text
+  delete_reason             text
+  closed_automatically      boolean [default: false]
+  form_data                 jsonb
+  form_meta                 jsonb
+  created_at                timestamptz [default: `NOW()`]
+
+  indexes {
+    guild_id
+    channel_id
+    creator_id
+    (guild_id, status)
+    (guild_id, case_id) [unique]
+  }
+
+  Note: 'Individual tickets'
+}
+
+Table ticket_messages {
+  id            serial [pk]
+  ticket_id     integer [not null, ref: > tickets.id]
+  message_id    bigint [not null]
+  author_id     bigint [not null]
+  author_name   text [not null]
+  author_avatar text
+  content       text
+  attachments   jsonb [default: `'[]'`]
+  embeds        jsonb [default: `'[]'`]
+  created_at    timestamptz [default: `NOW()`]
+
+  indexes {
+    ticket_id
+  }
+
+  Note: 'Ticket messages for transcripts'
+}
+
+Table ticket_transcripts {
+  id          serial [pk]
+  ticket_id   integer [not null, unique, ref: > tickets.id]
+  guild_id    bigint [not null]
+  case_id     integer [not null]
+  url         text [note: 'Link to the message carrying the transcript file']
+  created_at  timestamptz [default: `NOW()`]
+  expires_at  timestamptz
+
+  indexes {
+    (guild_id, case_id)
+  }
+
+  Note: 'Stored ticket transcripts'
+}
+
+Table ticket_profiles {
+  guild_id              bigint [not null, ref: > guilds.guild_id]
+  user_id               bigint [not null]
+  claim_category_id     bigint
+  claim_rename_template text
+  claim_message         text
+  updated_at            timestamptz [default: `NOW()`]
+
+  indexes {
+    (guild_id, user_id) [pk]
+  }
+
+  Note: 'Claim profiles (/ticket profile): blank fields use the option settings'
+}
+
+Table ticket_notes {
+  id         serial [pk]
+  ticket_id  integer [not null, ref: > tickets.id]
+  author_id  bigint [not null]
+  content    text [not null]
+  created_at timestamptz [default: `NOW()`]
+
+  indexes {
+    ticket_id
+  }
+
+  Note: 'Private staff notes (/ticket notes), 50 per ticket'
+}
+
+Table ticket_access {
+  id          serial [pk]
+  ticket_id   integer [not null, ref: > tickets.id]
+  target_id   bigint [not null]
+  target_type text [not null]
+  granted_by  bigint [not null]
+  granted_at  timestamptz [default: `NOW()`]
+
+  indexes {
+    ticket_id
+    (ticket_id, target_id, target_type) [unique]
+  }
+
+  Note: 'Manual ticket allow/deny access'
+}
+
+Table ticket_blacklist {
+  id          serial [pk]
+  guild_id    bigint [not null, ref: > guilds.guild_id]
+  target_id   bigint [not null]
+  target_type text [not null]
+  added_by    bigint [not null]
+
+  indexes {
+    guild_id
+    (guild_id, target_id, target_type) [unique]
+  }
+
+  Note: 'Ticket blacklist'
+}
+
+Table ticket_trainee_overrides {
+  id          serial [pk]
+  ticket_id   integer [not null, ref: > tickets.id]
+  target_id   bigint [not null]
+  target_type text [not null]
+  can_speak   boolean [default: true]
+  can_claim   boolean [default: false]
+  can_close   boolean [default: false]
+  granted_by  bigint [not null]
+  granted_at  timestamptz [default: `NOW()`]
+
+  indexes {
+    ticket_id
+    (ticket_id, target_id, target_type) [unique]
+  }
+
+  Note: 'Per-ticket trainee permission overrides'
+}
+
+
+Table guild_bump_reminder {
+  guild_id                bigint [pk, ref: > guilds.guild_id]
+  enabled                 boolean [default: false]
+  channel_id              bigint
+  thankyou_message        text
+  thankyou_allow_mentions boolean [default: false]
+  reminder_message        text
+  reminder_allow_mentions boolean [default: false]
+  last_bumper_id          bigint
+  last_bump_time          timestamptz
+  created_at              timestamptz [default: `NOW()`]
+
+  Note: 'Bump reminder system'
+}
+
+
+Table guild_birthday {
+  guild_id        bigint [pk, ref: > guilds.guild_id]
+  enabled         boolean [default: false]
+  role_id         bigint
+  channel_id      bigint
+  message         text
+  allow_mentions  boolean [default: false]
+  created_at      timestamptz [default: `NOW()`]
+
+  Note: 'Guild birthday celebration settings'
+}
+
+Table birthday_dm_log {
+  user_id       bigint [not null, ref: > system_users.user_id]
+  celebrated_on date [not null]
+
+  indexes {
+    (user_id, celebrated_on) [pk]
+  }
+
+  Note: 'Tracks global birthday DMs sent per day'
+}
+
+Table birthday_guild_log {
+  guild_id      bigint [not null, ref: > guilds.guild_id]
+  user_id       bigint [not null, ref: > system_users.user_id]
+  celebrated_on date [not null]
+
+  indexes {
+    (guild_id, user_id, celebrated_on) [pk]
+  }
+
+  Note: 'Tracks per-guild birthday celebrations per day'
+}
+
+Table birthday_role_grants {
+  id         serial [pk]
+  guild_id   bigint [not null, ref: > guilds.guild_id]
+  user_id    bigint [not null, ref: > system_users.user_id]
+  role_id    bigint [not null]
+  expires_at timestamptz [not null]
+  created_at timestamptz [default: `NOW()`]
+
+  indexes {
+    expires_at [name: 'idx_birthday_role_grants_expires']
+  }
+
+  Note: 'Temporary birthday role assignments (24h)'
+}
+
+// ============================================================================
+// Server Backup System (User-Owned)
+// ============================================================================
+
+Table user_backups {
+  id          serial [pk]
+  user_id     bigint [not null, ref: > system_users.user_id]
+  backup_id   text [not null]
+  backup_data jsonb [not null]
+  created_at  timestamptz [default: `NOW()`]
+
+  indexes {
+    (user_id, backup_id) [unique]
+    backup_id [unique]
+    (user_id, created_at) [name: 'idx_user_backups_user']
+    backup_id [name: 'idx_user_backups_id']
+  }
+
+  Note: 'User-owned server backups'
+}
+
+// ============================================================================
+// Activity Tracking System (Messages, Voice, Joins)
+// ============================================================================
+
+Table user_message_activity {
+  id              serial [pk]
+  user_id         bigint [not null, ref: > system_users.user_id]
+  guild_id        bigint [not null, ref: > guilds.guild_id]
+  channel_id      bigint [not null]
+  message_count   integer [default: 0]
+  last_message_at timestamptz [default: `NOW()`]
+
+  indexes {
+    (user_id, guild_id, channel_id) [unique, name: 'user_message_activity_unique']
+    (guild_id, last_message_at) [name: 'idx_user_message_activity_guild']
+    (user_id, guild_id) [name: 'idx_user_message_activity_user']
+    (channel_id, message_count) [name: 'idx_user_message_activity_channel']
+  }
+
+  Note: 'User message activity per channel (for stats tracking)'
+}
+
+Table user_voice_activity {
+  id             serial [pk]
+  user_id        bigint [not null, ref: > system_users.user_id]
+  guild_id       bigint [not null, ref: > guilds.guild_id]
+  channel_id     bigint [not null]
+  total_time     integer [default: 0]
+  last_active_at timestamptz [default: `NOW()`]
+
+  indexes {
+    (user_id, guild_id, channel_id) [unique, name: 'user_voice_activity_unique']
+    (guild_id, last_active_at) [name: 'idx_user_voice_activity_guild']
+    (user_id, guild_id) [name: 'idx_user_voice_activity_user']
+    (channel_id, total_time) [name: 'idx_user_voice_activity_channel']
+  }
+
+  Note: 'User voice activity per channel (for stats tracking)'
+}
+
+Table guild_member_joins {
+  id        serial [pk]
+  user_id   bigint [not null, ref: > system_users.user_id]
+  guild_id  bigint [not null, ref: > guilds.guild_id]
+  joined_at timestamptz [default: `NOW()`]
+
+  indexes {
+    (guild_id, joined_at) [name: 'idx_guild_member_joins_guild']
+    (user_id, guild_id) [name: 'idx_guild_member_joins_user']
+  }
+
+  Note: 'Guild member joins (for stats tracking)'
+}
+
+Table daily_message_activity {
+  id            serial [pk]
+  guild_id      bigint [not null, ref: > guilds.guild_id]
+  activity_date date [not null]
+  message_count integer [default: 0]
+  updated_at    timestamptz [default: `NOW()`]
+
+  indexes {
+    (guild_id, activity_date) [unique, name: 'daily_message_activity_unique']
+    (guild_id, activity_date) [name: 'idx_daily_message_activity']
+  }
+
+  Note: 'Daily aggregated stats for messages'
+}
+
+Table hourly_user_message_activity {
+  id             serial [pk]
+  user_id        bigint [not null, ref: > system_users.user_id]
+  guild_id       bigint [not null, ref: > guilds.guild_id]
+  activity_hour  timestamptz [not null]
+  message_count  integer [default: 0]
+
+  indexes {
+    (user_id, guild_id, activity_hour) [unique, name: 'hourly_user_message_activity_unique']
+    (guild_id, activity_hour) [name: 'idx_hourly_user_message_activity']
+  }
+
+  Note: 'Hourly messages per user (UTC hour start), for busiest-hours stats'
+}
+
+Table daily_voice_activity {
+  id            serial [pk]
+  guild_id      bigint [not null, ref: > guilds.guild_id]
+  activity_date date [not null]
+  total_seconds integer [default: 0]
+  updated_at    timestamptz [default: `NOW()`]
+
+  indexes {
+    (guild_id, activity_date) [unique, name: 'daily_voice_activity_unique']
+    (guild_id, activity_date) [name: 'idx_daily_voice_activity']
+  }
+
+  Note: 'Daily aggregated stats for voice'
+}
+
+Table daily_join_activity {
+  id            serial [pk]
+  guild_id      bigint [not null, ref: > guilds.guild_id]
+  activity_date date [not null]
+  join_count    integer [default: 0]
+  updated_at    timestamptz [default: `NOW()`]
+
+  indexes {
+    (guild_id, activity_date) [unique, name: 'daily_join_activity_unique']
+    (guild_id, activity_date) [name: 'idx_daily_join_activity']
+  }
+
+  Note: 'Daily aggregated stats for joins'
+}
+
+// ============================================================================
+// Invite Tracking System
+// ============================================================================
+
+Table guild_invites {
+  id          serial [pk]
+  guild_id    bigint [not null, ref: > guilds.guild_id]
+  invite_code text [not null]
+  inviter_id  bigint [not null]
+  uses        integer [default: 0]
+  created_at  timestamptz [default: `NOW()`]
+  updated_at  timestamptz [default: `NOW()`]
+
+  indexes {
+    (guild_id, invite_code) [unique, name: 'guild_invites_unique']
+    guild_id [name: 'idx_guild_invites_guild']
+    inviter_id [name: 'idx_guild_invites_inviter']
+  }
+
+  Note: 'Guild invite tracking (snapshot of invites)'
+}
+
+Table member_invites {
+  id          serial [pk]
+  guild_id    bigint [not null, ref: > guilds.guild_id]
+  user_id     bigint [not null, ref: > system_users.user_id]
+  inviter_id  bigint [not null]
+  invite_code text
+  joined_at   timestamptz [default: `NOW()`]
+
+  indexes {
+    (guild_id, user_id) [unique, name: 'member_invites_unique']
+    (guild_id, joined_at) [name: 'idx_member_invites_guild']
+    (inviter_id, guild_id) [name: 'idx_member_invites_inviter']
+    (user_id, guild_id) [name: 'idx_member_invites_user']
+  }
+
+  Note: 'Member invite tracking (who invited whom)'
+}
+
+// ============================================================================
+// Reply Button Tracking
+// ============================================================================
+
+Table reply_clicks {
+  message_id bigint [not null]
+  user_id    bigint [not null]
+  clicked_at timestamptz [default: `NOW()`]
+  
+  indexes {
+    (message_id, user_id) [pk]
+  }
+}
+
+Table reply_templates {
+  id         varchar(16) [pk]
+  options    jsonb [not null]
+  created_at timestamptz [default: `NOW()`]
+}
+
+// ============================================================================
+// Boost Tracking System
+// ============================================================================
+
+Table guild_boost_events {
+  id         serial [pk]
+  guild_id   bigint [not null, ref: > guilds.guild_id]
+  user_id    bigint [not null, ref: > system_users.user_id]
+  event_type text [not null]
+  event_at   timestamptz [default: `NOW()`]
+
+  indexes {
+    (guild_id, event_at) [name: 'idx_guild_boost_events_guild']
+    (user_id, guild_id) [name: 'idx_guild_boost_events_user']
+    (guild_id, event_type, event_at) [name: 'idx_guild_boost_events_type']
+  }
+
+  Note: 'Boost events tracking (gains and losses)'
+}
+
+
+// ============================================================================
+// ECONOMY INFRASTRUCTURE (ported from Cupi)
+// ============================================================================
+
+Table user_economy_items {
+  user_id    bigint [not null, ref: > users.user_id]
+  item_id    text [not null]
+  quantity   integer [default: 1]
+  equipped   boolean [default: false]
+  created_at timestamptz [default: `NOW()`]
+  updated_at timestamptz [default: `NOW()`]
+
+  indexes {
+    (user_id, item_id) [pk]
+    user_id [name: 'idx_user_economy_items_user']
+  }
+
+  Note: 'Economy inventory items (updated_at added for the ported inventory model)'
+}
+
+Table user_active_buffs {
+  id         serial [pk]
+  user_id    bigint [not null, ref: > users.user_id]
+  buff_type  varchar(50) [not null]
+  expires_at timestamptz [not null]
+  target_id  bigint
+  created_at timestamptz [default: `NOW()`]
+
+  indexes {
+    (user_id, buff_type) [unique]
+    expires_at [name: 'idx_user_active_buffs_expires']
+  }
+
+  Note: 'Active timed buffs (fake_id, robber_mask, padlock, landmine)'
+}
+
+
+Table user_business_licenses {
+  user_id    bigint [pk, ref: > users.user_id]
+  created_at timestamptz [not null, default: `NOW()`]
+
+  Note: 'Permanent business licenses'
+}
+
+Table businesses {
+  id                serial [pk]
+  owner_id          bigint [not null, unique, ref: > users.user_id]
+  name              varchar(32) [not null, default: 'My Business']
+  has_custom_name   boolean [not null, default: false]
+  tier              varchar(20) [not null]
+  level             integer [not null, default: 1]
+  total_invested    bigint [not null, default: 0]
+  last_collected_at timestamptz [not null, default: `NOW()`]
+  lifetime_earnings bigint [not null, default: 0]
+  streak_days       integer [not null, default: 0]
+  last_streak_date  date
+  created_at        timestamptz [not null, default: `NOW()`]
+
+  indexes {
+    owner_id [name: 'idx_businesses_owner']
+  }
+
+  Note: 'Player-owned businesses (passive revenue)'
+}
+
+Table business_partners {
+  business_id integer [not null, ref: > businesses.id]
+  user_id     bigint [not null, unique, ref: > users.user_id]
+  cut_percent integer [not null, default: 10]
+  joined_at   timestamptz [not null, default: `NOW()`]
+
+  indexes {
+    (business_id, user_id) [pk]
+    user_id [name: 'idx_business_partners_user']
+  }
+
+  Note: 'Business partners and their revenue cut'
+}
+
+Table user_business_tasks {
+  user_id    bigint [not null, ref: > users.user_id]
+  task_id    varchar(50) [not null]
+  reward     bigint [not null]
+  claimed_at timestamptz [not null, default: `NOW()`]
+
+  indexes {
+    (user_id, task_id) [pk]
+    user_id [name: 'idx_user_business_tasks_user']
+  }
+
+  Note: 'Claimed business milestone tasks'
+}
+
+Table user_business_level {
+  user_id    bigint [pk, ref: > users.user_id]
+  xp         bigint [not null, default: 0]
+  updated_at timestamptz [not null, default: `NOW()`]
+
+  Note: 'Global business level per user (XP from business shifts and revenue claims)'
+}
+
+
+Table market_pool {
+  item_id    varchar(50) [pk]
+  quantity   integer [not null, default: 0]
+  created_at timestamptz [default: `NOW()`]
+  updated_at timestamptz [default: `NOW()`]
+
+  indexes {
+    quantity [name: 'idx_market_pool_quantity']
+  }
+
+  Note: 'Black market shared item pool (quantity >= 0)'
+}
+
+
+Table guild_markov_corpus {
+  id         bigserial [pk]
+  guild_id   bigint [not null]
+  content    text [not null]
+  created_at timestamptz [default: `NOW()`]
+
+  indexes {
+    (guild_id, id) [name: 'idx_guild_markov_corpus_guild']
+  }
+
+  Note: 'Learned chat corpus for guild Markov text generation'
+}
+
+Table guild_markov_config {
+  guild_id         bigint [pk]
+  channel_id       bigint
+  enabled          boolean [not null, default: false]
+  cooldown_seconds integer [not null, default: 1200]
+  reply_enabled    boolean [not null, default: true]
+  reply_chance     float [not null, default: 0.30]
+  last_message_at  timestamptz
+  created_at       timestamptz [default: `NOW()`]
+  updated_at       timestamptz [default: `NOW()`]
+
+  Note: 'Markov auto-chatter configuration per guild'
+}
+
+Table guild_markov_filters {
+  id         bigserial [pk]
+  guild_id   bigint [not null]
+  word       varchar(100) [not null]
+  added_by   bigint
+  created_at timestamptz [default: `NOW()`]
+
+  indexes {
+    guild_id [name: 'idx_guild_markov_filters_guild']
+    (guild_id, word) [unique]
+  }
+
+  Note: 'Blacklisted words for guild Markov chat learning and generation'
+}
+
+Table guild_confession_config {
+  guild_id                 bigint [pk, ref: > guilds.guild_id]
+  channel_id               bigint
+  logs_channel_id          bigint
+  message                  text
+  active_button_message_id bigint
+  is_enabled               boolean [not null, default: true]
+  anonymous                boolean [not null, default: false]
+  cooldown_minutes         integer [not null, default: 0]
+  required_role_id         bigint
+  min_member_days          integer [not null, default: 0]
+  allow_attachments        boolean [not null, default: true]
+  allow_links              boolean [not null, default: true]
+  allow_mentions           boolean [not null, default: false]
+  created_at               timestamptz [default: `NOW()`]
+  updated_at               timestamptz [default: `NOW()`]
+
+  Note: 'Confession channel settings and button tracker per guild'
+}
+
+Table guild_confessions {
+  id         bigserial [pk]
+  guild_id   bigint [not null, ref: > guilds.guild_id]
+  channel_id bigint [not null]
+  message_id bigint [unique]
+  author_id  bigint [not null]
+  content    text [not null]
+  anonymous  boolean [not null, default: false]
+  number     bigint [note: 'per-server number members see']
+  created_at timestamptz [default: `NOW()`]
+
+  indexes {
+    guild_id [name: 'idx_guild_confessions_guild_id']
+    (guild_id, number) [unique, name: 'idx_guild_confessions_number']
+    (guild_id, author_id) [name: 'idx_guild_confessions_author_id']
+  }
+
+  Note: 'Anonymous confessions; the author is only shown to the owner when anonymous is false'
+}
+
+Table guild_confession_blocks {
+  guild_id   bigint [not null, ref: > guilds.guild_id]
+  user_id    bigint [not null]
+  blocked_by bigint
+  created_at timestamptz [default: `NOW()`]
+
+  indexes {
+    (guild_id, user_id) [pk]
+  }
+
+  Note: 'Users blocked from submitting confessions in a guild'
+}
+
+Table guild_confession_blacklist {
+  guild_id   bigint [not null, ref: > guilds.guild_id]
+  word       text [not null]
+  added_by   bigint
+  created_at timestamptz [not null, default: `NOW()`]
+
+  indexes {
+    (guild_id, word) [pk]
+    guild_id [name: 'idx_guild_confession_blacklist_guild_id']
+  }
+
+  Note: 'Blacklisted words for guild confessions'
+}
+
+Table guild_giveaways {
+  message_id        bigint [pk]
+  guild_id          bigint [not null, ref: > guilds.guild_id]
+  channel_id        bigint [not null]
+  host_id           bigint [not null, ref: > users.user_id]
+  prize             text [not null]
+  winners_count     integer [not null, default: 1]
+  created_at        timestamptz [not null, default: `NOW()`]
+  ends_at           timestamptz [not null]
+  ended             boolean [not null, default: false]
+  cancelled         boolean [not null, default: false]
+  color             varchar(10)
+  image_url         text
+  thumbnail_url     text
+  description       text
+  required_role_ids "bigint[]" [default: `'{}'`]
+  allowed_role_ids  "bigint[]" [default: `'{}'`]
+  min_level         integer
+  max_level         integer
+  winner_ids        "bigint[]" [default: `'{}'`]
+  emoji             text
+  entry             text [note: 'reaction or button']
+  message           text [note: 'Script for the running giveaway message']
+  end_message       text [note: 'Script for the ended giveaway message']
+  win_message       text [note: 'Script DMed to each winner']
+  hide_winners      boolean [not null, default: false]
+  award_role_ids    "bigint[]" [default: `'{}'`]
+  host_ids          "bigint[]" [default: `'{}'`]
+  account_age_days  integer
+  server_stay_days  integer
+
+  indexes {
+    (guild_id, ends_at) [name: 'idx_guild_giveaways_active']
+    ends_at [name: 'idx_guild_giveaways_pending_end']
+  }
+
+  Note: 'Guild giveaways state and configuration'
+}
+
+Table guild_giveaway_settings {
+  guild_id bigint [pk, ref: - guilds.guild_id]
+  entry    text [not null, default: 'reaction', note: 'Default entry mode: reaction or button']
+
+  Note: 'Server-wide giveaway settings'
+}
+
+Table guild_giveaway_presets {
+  id                serial [pk]
+  guild_id          bigint [not null, ref: > guilds.guild_id]
+  name              text [not null]
+  enabled           boolean [not null, default: true]
+  prize             text
+  description       text
+  winners           integer [not null, default: 1]
+  win_message       text
+  duration          text
+  hide_winners      boolean [not null, default: false]
+  emoji             text
+  entry             text [not null, default: 'default', note: 'default, reaction or button']
+  message           text
+  end_message       text
+  color             varchar(10)
+  image_url         text
+  thumbnail_url     text
+  min_level         integer
+  max_level         integer
+  account_age_days  integer
+  server_stay_days  integer
+  required_role_ids "bigint[]" [default: `'{}'`]
+  award_role_ids    "bigint[]" [default: `'{}'`]
+
+  indexes {
+    guild_id [name: 'idx_guild_giveaway_presets_guild']
+  }
+
+  Note: 'Giveaway presets (10 per server)'
+}
+
+Table giveaway_entrants {
+  message_id bigint [not null, ref: > guild_giveaways.message_id]
+  user_id    bigint [not null, ref: > users.user_id]
+  entered_at timestamptz [not null, default: `NOW()`]
+
+  indexes {
+    (message_id, user_id) [pk]
+    message_id [name: 'idx_giveaway_entrants_message_id']
+  }
+
+  Note: 'Tracked user entries for guild giveaways'
+}
+
+Table lastfm_users {
+  user_id          bigint [pk]
+  username         text [not null]
+  playcount        bigint [not null, default: 0]
+  registered_at    timestamptz
+  indexed_at       timestamptz
+  updated_at       timestamptz
+  last_scrobble_at timestamptz
+  used_at          timestamptz [not null, default: `NOW()`]
+
+  Note: '/lastfm linked accounts and their library state (.fmbot-style index + incremental update)'
+}
+
+Table lastfm_artists {
+  user_id bigint [not null, ref: > lastfm_users.user_id]
+  key     text [not null]
+  name    text [not null]
+  plays   integer [not null]
+
+  indexes {
+    (user_id, key) [pk]
+    (key, plays) [name: 'idx_lastfm_artists_key']
+  }
+
+  Note: 'Play count per artist; key is the lowercased name'
+}
+
+Table lastfm_albums {
+  user_id    bigint [not null, ref: > lastfm_users.user_id]
+  key        text [not null]
+  artist_key text [not null]
+  artist     text [not null]
+  name       text [not null]
+  plays      integer [not null]
+
+  indexes {
+    (user_id, key) [pk]
+    (user_id, artist_key, plays) [name: 'idx_lastfm_albums_artist']
+  }
+}
+
+Table lastfm_tracks {
+  user_id    bigint [not null, ref: > lastfm_users.user_id]
+  key        text [not null]
+  artist_key text [not null]
+  artist     text [not null]
+  name       text [not null]
+  plays      integer [not null]
+
+  indexes {
+    (user_id, key) [pk]
+    (user_id, artist_key, plays) [name: 'idx_lastfm_tracks_artist']
+  }
+}
+
+Table lastfm_plays {
+  user_id   bigint [not null, ref: > lastfm_users.user_id]
+  played_at timestamptz [not null]
+  artist    text [not null]
+  album     text [not null, default: '']
+  track     text [not null]
+
+  indexes {
+    (user_id, played_at) [pk]
+  }
+
+  Note: 'Recent plays; new scrobbles are found by comparing with these'
+}
+
+Table lastfm_crowns {
+  id          bigserial [pk]
+  guild_id    bigint [not null]
+  user_id     bigint [not null]
+  artist_key  text [not null]
+  artist      text [not null]
+  start_plays integer [not null]
+  plays       integer [not null]
+  active      boolean [not null, default: true]
+  seeded      boolean [not null, default: false]
+  created_at  timestamptz [not null, default: `NOW()`]
+  updated_at  timestamptz [not null, default: `NOW()`]
+
+  indexes {
+    (guild_id, artist_key) [unique, name: 'idx_lastfm_crowns_active', note: 'WHERE active']
+    (guild_id, user_id) [name: 'idx_lastfm_crowns_user', note: 'WHERE active']
+  }
+
+  Note: 'Per server, each artist crown: top listener with 30+ plays (.fmbot rules); inactive rows are history'
+}
+
+Table lastfm_artworks {
+  id         bigserial [pk]
+  album_key  text [not null]
+  artist     text [not null]
+  album      text [not null]
+  url        text [not null]
+  user_id    bigint [not null]
+  created_at timestamptz [not null, default: `NOW()`]
+
+  indexes {
+    (album_key, user_id) [unique]
+  }
+
+  Note: '/lastfm config url: album covers people submit, one each per album'
+}
+
+Table lastfm_artwork_votes {
+  album_key  text [not null]
+  user_id    bigint [not null]
+  artwork_id bigint [not null, ref: > lastfm_artworks.id]
+
+  indexes {
+    (album_key, user_id) [pk]
+  }
+
+  Note: '/lastfm vote: one vote per person per album; the most voted cover shows on now playing'
+}
+
+Table lastfm_np_posts {
+  message_id bigint [pk]
+  guild_id   bigint [not null]
+  user_id    bigint [not null]
+  up         text [not null]
+  down       text [not null]
+  upvotes    integer [not null, default: 0]
+  downvotes  integer [not null, default: 0]
+  created_at timestamptz [not null, default: `NOW()`]
+
+  indexes {
+    (guild_id, user_id) [name: 'idx_lastfm_np_posts_guild']
+  }
+
+  Note: '/lastfm now posts with up/down reactions, for /lastfm board server|global'
+}

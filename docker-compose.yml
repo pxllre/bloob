@@ -1,0 +1,101 @@
+# ============================================================================
+# bloob: the bot and its dashboard
+#   postgres  : the database (the bot creates and updates its tables on startup)
+#   redis     : cache (the bot runs without it, slower)
+#   bot       : the discord.py bot (bot/)
+#   dashboard : the web dashboard on port 3001 (dashboard/)
+#
+#   cp .env.example .env   # fill in BLOOB_TOKEN and POSTGRES_PASSWORD at least
+#   docker compose up -d --build
+#   docker compose logs -f bot
+# ============================================================================
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-bloob}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-bloob}
+      POSTGRES_DB: ${POSTGRES_DB:-bloob}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-bloob} -d ${POSTGRES_DB:-bloob}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:8-alpine
+    restart: unless-stopped
+    # Redis 8+ is required (HSETEX)
+    command: ["redis-server", "--save", "60", "1", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  bot:
+    build: bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      # Instagram / TikTok cookies, never in git
+      - ./bot/adore-asset/cookies:/app/adore-asset/cookies:ro
+      - ./bot/adore/logs:/app/adore/logs
+    # These win over the same keys in .env, so the bot uses the containers above
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_SSL: disable
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      COOKIES_DIR: /app/adore-asset/cookies
+      INTERNAL_API_HOST: 0.0.0.0
+      INTERNAL_API_PORT: "8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  dashboard:
+    build:
+      context: dashboard
+      args:
+        VITE_POSTHOG_KEY: ${VITE_POSTHOG_KEY:-}
+    restart: unless-stopped
+    # only what it uses
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_DB: ${POSTGRES_DB:-bloob}
+      POSTGRES_USER: ${POSTGRES_USER:-bloob}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-bloob}
+      BLOOB_TOKEN: ${BLOOB_TOKEN:-}
+      STATUS_DISCORD_CLIENT_ID: ${STATUS_DISCORD_CLIENT_ID:-}
+      STATUS_DISCORD_CLIENT_SECRET: ${STATUS_DISCORD_CLIENT_SECRET:-}
+      DASHBOARD_SESSION_KEY: ${DASHBOARD_SESSION_KEY:-}
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+      REDIS_DB: ${REDIS_DB:-0}
+      # the Music, Tickets and other pages talk to the bot's internal API
+      INTERNAL_API_TOKEN: ${INTERNAL_API_TOKEN:-}
+      BOT_API_URL: http://bot:8080
+      DASHBOARD_URL: ${DASHBOARD_URL:-http://localhost:3001}
+      ACTIVITY_HOST: ${ACTIVITY_HOST:-}
+      DASHBOARD_HOST: 0.0.0.0
+      DASHBOARD_API_PORT: 3001
+    ports:
+      - "${DASHBOARD_BIND:-127.0.0.1}:3001:3001"
+    depends_on:
+      - postgres
+
+volumes:
+  postgres-data:
+  redis-data:
