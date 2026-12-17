@@ -1,10 +1,13 @@
 from __future__ import annotations
 
+import copy
+
 import discord
 import embeds.embed as embeds
-from commands.server.levels import get_level_from_xp, get_xp_for_level
 from discord import app_commands
 from discord.ext import commands
+from discord.ext.commands.view import StringView
+from utils import slash
 from utils.setup import hybrid
 
 
@@ -22,6 +25,14 @@ def _join_position(guild: discord.Guild | None, user: discord.abc.User) -> int |
         if m.id == user.id:
             return idx
     return None
+
+
+class PrivateContext(commands.Context):
+    """A context for a menu click: every reply goes only to the person who clicked."""
+
+    async def send(self, *args, **kwargs):
+        kwargs["ephemeral"] = True
+        return await super().send(*args, **kwargs)
 
 
 class MenuItem(discord.ui.Item):
@@ -137,102 +148,36 @@ class UserInfoView(discord.ui.LayoutView):
                 lines.append(roles_str)
         return "\n".join(lines)
 
-    async def _build_level_body(self) -> str:
-        if not self.guild:
-            return "Server levels are only available inside a server."
-        if self.target.bot:
-            return "Bots do not earn levels."
-
-        xp = 0
-        try:
-            xp = await self.bot.usersdb.get_xp(str(self.target.id), str(self.guild.id))
-        except Exception:
-            xp = 0
-
-        level = get_level_from_xp(xp)
-        current_xp = get_xp_for_level(level)
-        next_xp = get_xp_for_level(level + 1)
-        progress = max(0, xp - current_xp)
-        needed = max(1, next_xp - current_xp)
-
-        lines = [
-            f"**Level**: {level}",
-            f"**Total XP**: `{xp:,}`",
-            f"**Progress**: `{progress:,} / {needed:,}` XP to Level {level + 1}",
-        ]
-        return "\n".join(lines)
-
-    async def _build_names_body(self) -> str:
-        history = []
-        try:
-            history = await self.bot.usersdb.get_name_history(str(self.target.id))
-        except Exception:
-            history = []
-
-        if not history:
-            return f"**{self.target.name}** has no recorded name history."
-
-        lines = []
-        for idx, entry in enumerate(history[:12], start=1):
-            old_name = entry.get("old_name", "Unknown")
-            changed_at = entry.get("changed_at")
-            ts = f"<t:{int(changed_at.timestamp())}:R>" if changed_at else "Unknown"
-            lines.append(f"`{idx}.` **{old_name}** — {ts}")
-        if len(history) > 12:
-            lines.append(f"-# +{len(history) - 12} more")
-        return "\n".join(lines)
-
-    async def _build_history_body(self) -> str:
-        if not self.guild:
-            return "Moderation history is only available inside a server."
-        try:
-            cases = await self.bot.guildsdb.get_cases(str(self.guild.id))
-        except Exception:
-            cases = []
-
-        target_cases = [c for c in cases if str(c.get("target_id")) == str(self.target.id)]
-        if not target_cases:
-            return f"**{self.target.name}** has no moderation history in this server."
-
-        lines = []
-        for case in target_cases[:8]:
-            cid = case.get("case_id", "?")
-            action = str(case.get("action", "case")).title()
-            reason = (case.get("reason") or "No reason provided")[:60]
-            created = case.get("created_at")
-            ts = f"<t:{int(created.timestamp())}:R>" if created else ""
-            lines.append(f"`#{cid}` **{action}** {ts}\n-# {reason}")
-        if len(target_cases) > 8:
-            lines.append(f"-# +{len(target_cases) - 8} more cases")
-        return "\n".join(lines)
-
-    def _make_tab_item(self, tab_key: str, label: str) -> MenuItem:
+    def _make_tab_item(self, tab_key: str, label: str, command: str) -> MenuItem:
         async def _callback(interaction: discord.Interaction):
             if interaction.user.id != self.author_id:
                 return await interaction.response.send_message(
                     view=embeds.interaction_card("This panel isn't for you.", level="warn"),
                     ephemeral=True,
                 )
-            if tab_key == "level":
-                body = await self._build_level_body()
-            elif tab_key == "names":
-                body = await self._build_names_body()
-            else:
-                body = await self._build_history_body()
-            card = discord.ui.LayoutView()
-            card.add_item(
-                discord.ui.Container(discord.ui.TextDisplay(f"### {label}\n{body}"), accent_colour=self.accent_colour)
+            await interaction.response.defer(ephemeral=True, thinking=True)
+            cmd = slash.resolve(self.bot, command)
+            message = copy.copy(interaction.message)
+            message.author = interaction.user
+            ctx = PrivateContext(
+                message=message,
+                bot=self.bot,
+                view=StringView(""),
+                prefix="/",
+                interaction=interaction,
+                command=cmd,
+                invoked_with=cmd.name,
             )
-            await interaction.response.send_message(
-                view=card, ephemeral=True, allowed_mentions=discord.AllowedMentions.none()
-            )
+            await ctx.invoke(cmd, self.target)
 
         return MenuItem(label, f"userinfo:{tab_key}", _callback)
 
     def _render(self) -> None:
-        items = [self._make_tab_item("level", "Level"), self._make_tab_item("names", "Names")]
+        items = [self._make_tab_item("names", "Names", "names history")]
+        if isinstance(self.target, discord.Member):
+            items.insert(0, self._make_tab_item("level", "Level", "level"))
         if self.show_history:
-            items.append(self._make_tab_item("history", "History"))
+            items.append(self._make_tab_item("history", "History", "case"))
 
         container = discord.ui.Container(accent_colour=self.accent_colour)
         container.add_item(MenuRow(OverflowMenu(items)))
