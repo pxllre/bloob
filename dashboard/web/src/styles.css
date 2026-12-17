@@ -44,9 +44,9 @@ h1 { margin: 0; font-size: 34px; font-weight: 700; letter-spacing: -.025em; }
 .pill.sm { height: 36px; padding: 0 14px; font-size: 13.5px; }
 
 /* segmented tabs: the highlight slides under the active tab (set --x and --w on .tabs) */
-.tabs { position: relative; display: inline-flex; padding: 4px; border-radius: 14px; background: var(--surface); box-shadow: var(--ring); }
+.tabs { position: relative; display: inline-flex; max-width: 100%; overflow-x: auto; scrollbar-width: none; padding: 4px; border-radius: 14px; background: var(--surface); box-shadow: var(--ring); }
 .tabs .hl { position: absolute; top: 4px; left: 0; height: 38px; width: var(--w, 0); translate: var(--x, 0) 0; border-radius: 10px; background: var(--fill); box-shadow: var(--ring-raised); transition: translate .36s var(--slide), width .36s var(--slide); }
-.tabs button { position: relative; height: 38px; padding: 0 10px; border: 0; border-radius: 10px; background: none; color: var(--muted); font-size: 13.5px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: color .18s var(--ease); }
+.tabs button { position: relative; flex-shrink: 0; white-space: nowrap; height: 38px; padding: 0 10px; border: 0; border-radius: 10px; background: none; color: var(--muted); font-size: 13.5px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: color .18s var(--ease); }
 .tabs button:hover, .tabs button.on { color: var(--ink); }
 .tabs .n { font-size: 12px; font-weight: 500; color: var(--muted); }
 
@@ -244,11 +244,11 @@ h1 { margin: 0; font-size: 34px; font-weight: 700; letter-spacing: -.025em; }
 .crumbs { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 13px; color: var(--ink2); }
 .crumb { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
 .crumb.here { color: var(--ink); font-weight: 500; }
-.crumbs .sep { width: 14px; height: 14px; color: var(--muted); }
+.crumbs .sep { flex-shrink: 0; width: 14px; height: 14px; color: var(--muted); }
 .crumbs a.crumb { color: inherit; text-decoration: none; }
 .crumbs a.crumb:hover { color: var(--ink); }
 .crumbs a.crumb.here { color: var(--ink); }
-.crumbid { font-variant-numeric: tabular-nums; }
+.crumbid { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
 .cicon { width: 18px; height: 18px; border-radius: 5px; overflow: hidden; background: var(--fill); }
 .cicon img { width: 100%; height: 100%; }
 .content { padding: 12px 28px 48px; }
@@ -753,6 +753,14 @@ h2.shead, .shead h2 { font-size: 17px; }
   .pwho h1 { font-size: 27px; }
   .pbadges { margin-top: 0; }
   .pfacts { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* phones: the picture and badges sit on the cover, the name and details go under them */
+@media (max-width: 700px) {
+  .phead { flex-wrap: wrap; row-gap: 10px; }
+  .pwho { flex: 1 1 100%; order: 1; padding-bottom: 0; }
+  .pbadges { margin-left: auto; align-self: flex-end; }
+  /* a member's page: Members › <id>, without the server's name */
+  .crumbs:has(.crumbid) > .crumb:first-child, .crumbs:has(.crumbid) > .crumb:first-child + .sep { display: none; }
 }
 .proles { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
 .rolechip { height: 26px; padding: 0 10px 0 6px; font-size: 12px; }
