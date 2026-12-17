@@ -1,4 +1,4 @@
-import { Hono } from 'hono'
+import { Hono, type Context } from 'hono'
 import { CLIENT_ID, exchangeActivityToken, getSession } from './auth.ts'
 import { takeKey } from './redis.ts'
 
@@ -156,8 +156,7 @@ activity.get('/mode', async (c) => {
   return c.json({ dashboard: await takeKey(`activity:dashboard:${guild}:${session.id}`) })
 })
 
-activity.get('/img', async (c) => {
-  const raw = c.req.query('u') ?? ''
+export async function serveImage(c: Context, raw: string) {
   const result = await fetchAllowedImage(raw)
   if (result.status !== 200) return c.json({ error: result.error }, result.status)
   return c.body(new Uint8Array(result.body).buffer, 200, {
@@ -165,4 +164,6 @@ activity.get('/img', async (c) => {
     'Cache-Control': 'public, max-age=86400',
     'X-Content-Type-Options': 'nosniff'
   })
-})
+}
+
+activity.get('/img', (c) => serveImage(c, c.req.query('u') ?? ''))

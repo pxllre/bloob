@@ -3,7 +3,7 @@ import { serveStatic } from '@hono/node-server/serve-static'
 import { existsSync, readFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { Hono } from 'hono'
-import { activity } from './activity.ts'
+import { activity, serveImage } from './activity.ts'
 import { decideAppeal, getAppeal, getAppealSettings, listAppeals, saveAppealSettings, sendAppeal, setAppealPage } from './appeals.ts'
 import { BASE_URL, CLIENT_ID, auth, getSession } from './auth.ts'
 import { getLyrics, getMusic, musicAction, musicHistory, musicSettings, searchMusic } from './music.ts'
@@ -105,7 +105,7 @@ export function isActivityHost(host: string | undefined): boolean {
 
 export function isAllowedActivityPath(path: string): boolean {
   if (path === '/' || path === '/api/music/lyrics' || path === '/logo.png' || path === '/favicon.ico') return true
-  return ['/activity/', '/api/', '/assets/', '/fonts/', '/ingest/'].some((p) => path.startsWith(p))
+  return ['/activity/', '/api/', '/assets/', '/cdn/', '/fonts/', '/ingest/'].some((p) => path.startsWith(p))
 }
 
 export const app = new Hono()
@@ -120,6 +120,9 @@ app.use('*', async (c, next) => {
 
 app.route('/auth', auth)
 app.route('/activity', activity)
+// the dashboard in the Activity asks for Discord's pictures as /cdn/... (patchUrlMappings); Discord's proxy sends
+// them here, so fetch them from Discord's CDN
+app.get('/cdn/*', (c) => serveImage(c, `https://cdn.discordapp.com${c.req.path.slice(4)}${new URL(c.req.url).search}`))
 
 // PostHog through our own host: inside Discord the Activity can only reach its own origin
 app.all('/ingest/*', async (c) => {
