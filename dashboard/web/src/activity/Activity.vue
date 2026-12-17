@@ -35,6 +35,20 @@ let onOrientation: ((ev: EventPayloadData<Events.ORIENTATION_UPDATE>) => void) |
 let restoreFetch: typeof fetch | null = null
 const router = useRouter()
 
+// whether /dashboard was just run here (its note, taken once)
+async function wantsDashboard(): Promise<boolean> {
+  if (!bearer.value || !guildId.value || previewMode.value) return false
+  const mode = (await fetch(`/activity/mode?guild=${guildId.value}`, { headers: { Authorization: `Bearer ${bearer.value}` } })
+    .then((r) => r.json())
+    .catch(() => null)) as { dashboard?: boolean } | null
+  return !!mode?.dashboard
+}
+
+// /dashboard while the player is already open only brings it back into view, so look again then
+async function recheck() {
+  if (status.value === 'ready' && (await wantsDashboard())) openFullDashboard(bearer.value!, guildId.value!)
+}
+
 // the whole dashboard (from /dashboard): its requests carry the Activity's token, Discord's pictures come through the
 // /cdn URL mapping (Developer Portal), and links to other sites open through Discord's "leaving Discord" prompt
 function openFullDashboard(token: string, guild: string) {
@@ -205,6 +219,7 @@ async function boot() {
 
       onLayout = ({ layout_mode }) => {
         isPip.value = layout_mode === Common.LayoutModeTypeObject.PIP || layout_mode === Common.LayoutModeTypeObject.GRID
+        if (layout_mode === Common.LayoutModeTypeObject.FOCUSED) recheck()
         pipClicks.value = layout_mode === Common.LayoutModeTypeObject.PIP && sdk?.platform === 'desktop'
       }
       onOrientation = (ev) => {
@@ -250,10 +265,7 @@ async function boot() {
     const pic = u.avatar ? `https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.png?size=64` : `https://cdn.discordapp.com/embed/avatars/${Number((BigInt(u.id) >> 22n) % 6n)}.png`
     me.value = { name: u.global_name || u.username, avatar: `/activity/img?u=${encodeURIComponent(pic)}` }
 
-    const mode = (await fetch(`/activity/mode?guild=${sdk.guildId}`, { headers: { Authorization: `Bearer ${data.token}` } })
-      .then((r) => r.json())
-      .catch(() => null)) as { dashboard?: boolean } | null
-    if (mode?.dashboard) return openFullDashboard(data.token, sdk.guildId)
+    if (await wantsDashboard()) return openFullDashboard(data.token, sdk.guildId)
 
     if (sdk.channelId) {
       sdk.commands
@@ -301,11 +313,13 @@ function onSong(song: Song | null) {
 onMounted(() => {
   measure()
   window.addEventListener('resize', measure)
+  document.addEventListener('visibilitychange', recheck)
   boot()
 })
 
 onBeforeUnmount(() => {
   window.removeEventListener('resize', measure)
+  document.removeEventListener('visibilitychange', recheck)
   if (sdk && onLayout) sdk.unsubscribe(Events.ACTIVITY_LAYOUT_MODE_UPDATE, onLayout).catch(() => {})
   if (sdk && onOrientation) sdk.unsubscribe(Events.ORIENTATION_UPDATE, onOrientation).catch(() => {})
   if (restoreFetch) window.fetch = restoreFetch
