@@ -18,4 +18,7 @@ const router = createRouter({
   ]
 })
 
+// #app is what scrolls (activity.css): a new page starts at the top
+router.afterEach(() => document.getElementById('app')?.scrollTo(0, 0))
+
 createApp({ render: () => [h(Activity), h(Toasts)] }).use(router).mount('#app')

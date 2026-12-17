@@ -1140,3 +1140,18 @@ html:has(.mupagebg) .mutrigger, html:has(.mupagebg) .mutabs .tabs { background: 
   .sthead.tprofcols > :nth-child(2), .strow.tprofcols > :nth-child(2),
   .sthead.tprofcols > :nth-child(3), .strow.tprofcols > :nth-child(3) { display: none; }
 }
+
+/* phones: iOS zooms into any text box under 16px when it's tapped, which shifts the whole page */
+@media (pointer: coarse) { input, textarea, select { font-size: 16px; } }
+/* phones: Overview's logs (their filter goes on its own line) */
+@media (max-width: 700px) {
+  .lhead { flex-wrap: wrap; }
+  .lhead > div { flex: 1 1 200px; }
+  .viewall { white-space: nowrap; }
+  /* the lists don't scroll inside the page (a swipe would move the list or the page): the first 6 show */
+  .logbox { height: auto; }
+  .cmdpane { flex: none; }
+  .bdaybox { max-height: none; }
+  .lbody { overflow: visible; }
+  .lbody > .entry:nth-child(n+7), .lbody > .cbar:nth-child(n+7), .lbody .bentry:nth-child(n+7) { display: none; }
+}

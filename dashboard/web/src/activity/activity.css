@@ -3,6 +3,9 @@ html, body {
   min-height: 100%;
   background-color: var(--page);
 }
+/* the page itself never scrolls or bounces (in Discord's phone app that drags Discord's sheet along); #app scrolls */
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+#app { height: 100vh; height: 100dvh; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
 body {
   background: radial-gradient(ellipse 90vw 65vh at 50% 0%, rgb(var(--tint) / .18) 0%, rgb(var(--tint) / .06) 45%, transparent 80%) no-repeat, var(--page);
 }
