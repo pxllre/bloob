@@ -1,6 +1,6 @@
 {
   "total_commands": 116,
-  "total_subcommands": 583,
+  "total_subcommands": 582,
   "categories": {
     "server_setup": [
       {
@@ -1292,8 +1292,8 @@
           {
             "name": "boosterrole color",
             "description": "Get your own custom booster color role",
-            "syntax": "/boosterrole color (color) [second color] [name]",
-            "example": "/boosterrole color #ff5733 #000001 Cool Role",
+            "syntax": "/boosterrole color [name]",
+            "example": "/boosterrole color Cool Role",
             "aliases": [],
             "permission": "none",
             "is_group": false,
@@ -1949,8 +1949,8 @@
           {
             "name": "role color",
             "description": "Change a role's color",
-            "syntax": "/role color (role) (color)",
-            "example": "/role color member #ff0000",
+            "syntax": "/role color (role)",
+            "example": "/role color set member",
             "aliases": [],
             "permission": "manage_roles",
             "is_group": true,
@@ -1959,23 +1959,12 @@
                 "name": "role color set",
                 "full_name": "role color set",
                 "description": "Change a role's color",
-                "syntax": "/role color set (role) (color)",
-                "example": "/role color member #ff0000",
+                "syntax": "/role color set (role)",
+                "example": "/role color set member",
                 "aliases": [],
                 "permission": "manage_roles",
                 "is_group": false,
                 "subcommands": []
-              },
-              {
-                "name": "role color gradient",
-                "description": "Set a gradient color for a role",
-                "syntax": "/role color gradient (color) (second color) (role)",
-                "example": "/role color gradient #ffffff #000001 BigMoneyBoss",
-                "aliases": [],
-                "permission": "manage_roles",
-                "is_group": false,
-                "subcommands": [],
-                "full_name": "role color gradient"
               }
             ],
             "full_name": "role color"
