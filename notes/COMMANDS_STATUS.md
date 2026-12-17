@@ -194,7 +194,7 @@ Slash commands have no aliases, so `business claim` (an alias of `collect`) had 
 | remind | `/remind add\|list\|remove` |
 | suggest | `/suggest create\|approve\|deny\|…` |
 | tag | `/tags use\|add\|remove\|edit\|list\|search` |
-| urban | `/search urbandictionary` |
+| urban | `/urban` ✅ |
 | alias, selfalias, poll, spotlight, topcommand, useful ✂ | prefix-only / needs content / novelty |
 
 ### Overview panels left

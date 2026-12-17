@@ -32,7 +32,7 @@ from handlers.decorators import CustomHybridGroup
 # verbs (add, remove, list, clear, view) underneath.
 GROUPS: dict[str, str] = {
     "server": "View this server's images, name history, invites and permissions",
-    "user": "View user info, avatars and banners",
+    "user": "View a member's server avatar and banner",
     "user server": "View a member's server avatar and banner",
     "names": "View or clear name history and rename members",
     "economy": "Bank, transfer and earn coins",

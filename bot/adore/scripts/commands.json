@@ -1,6 +1,6 @@
 {
-  "total_commands": 117,
-  "total_subcommands": 582,
+  "total_commands": 120,
+  "total_subcommands": 579,
   "categories": {
     "server_setup": [
       {
@@ -6180,15 +6180,18 @@
         "file": "image.py"
       },
       {
-        "name": "utility urban",
+        "name": "urban",
         "description": "Get the definition of a word or slang from Urban Dictionary",
-        "syntax": "/utility urban (word)",
-        "example": "/utility urban pineapple",
-        "aliases": [],
+        "syntax": "/urban (word)",
+        "example": "/urban pineapple",
+        "aliases": [
+          "ud",
+          "urbansearch"
+        ],
         "permission": "none",
         "is_group": false,
         "subcommands": [],
-        "full_name": "utility urban",
+        "full_name": "urban",
         "file": "urban.py"
       },
       {
@@ -7715,6 +7718,21 @@
         "file": "privacy.py"
       },
       {
+        "name": "userinfo",
+        "description": "View information about a member or yourself",
+        "syntax": "/userinfo (user)",
+        "example": "/userinfo bob",
+        "aliases": [
+          "whois",
+          "ui"
+        ],
+        "permission": "none",
+        "is_group": false,
+        "subcommands": [],
+        "full_name": "userinfo",
+        "file": "whois.py"
+      },
+      {
         "name": "server",
         "full_name": "server",
         "description": "View this server's images, name history, invites and permissions",
@@ -7882,6 +7900,33 @@
         "file": "afk.py"
       },
       {
+        "name": "avatar",
+        "description": "Get the avatar of a member or yourself",
+        "syntax": "/avatar (user)",
+        "example": "/avatar bob",
+        "aliases": [
+          "av",
+          "pfp"
+        ],
+        "permission": "none",
+        "is_group": false,
+        "subcommands": [],
+        "full_name": "avatar",
+        "file": "profile.py"
+      },
+      {
+        "name": "banner",
+        "description": "Get the banner of a member or yourself",
+        "syntax": "/banner (user)",
+        "example": "/banner bob",
+        "aliases": [],
+        "permission": "none",
+        "is_group": false,
+        "subcommands": [],
+        "full_name": "banner",
+        "file": "profile.py"
+      },
+      {
         "name": "timezone",
         "description": "Manage and view timezones",
         "syntax": "/timezone (user)",
@@ -8032,25 +8077,13 @@
       {
         "name": "user",
         "full_name": "user",
-        "description": "View user info, avatars and banners",
+        "description": "View a member's server avatar and banner",
         "syntax": "/user (subcommand)",
         "example": "",
         "aliases": [],
         "permission": "",
         "is_group": true,
         "subcommands": [
-          {
-            "name": "user avatar",
-            "description": "Get the avatar of a member or yourself",
-            "syntax": "/user avatar (user)",
-            "example": "/user avatar bob",
-            "aliases": [],
-            "permission": "none",
-            "is_group": false,
-            "subcommands": [],
-            "full_name": "user avatar",
-            "file": "profile.py"
-          },
           {
             "name": "user server",
             "full_name": "user server",
@@ -8087,33 +8120,8 @@
               }
             ],
             "file": "profile.py"
-          },
-          {
-            "name": "user banner",
-            "description": "Get the banner of a member or yourself",
-            "syntax": "/user banner (user)",
-            "example": "/user banner bob",
-            "aliases": [],
-            "permission": "none",
-            "is_group": false,
-            "subcommands": [],
-            "full_name": "user banner",
-            "file": "profile.py"
-          },
-          {
-            "name": "user info",
-            "description": "View information about a member or yourself",
-            "syntax": "/user info (user)",
-            "example": "/user info bob",
-            "aliases": [],
-            "permission": "none",
-            "is_group": false,
-            "subcommands": [],
-            "full_name": "user info",
-            "file": "whois.py"
           }
-        ],
-        "file": "profile.py"
+        ]
       }
     ],
     "utility": [

@@ -5,7 +5,6 @@ import embeds.embed as embeds
 from commands.server.levels import get_level_from_xp, get_xp_for_level
 from discord import app_commands
 from discord.ext import commands
-from utils import slash
 from utils.setup import hybrid
 
 
@@ -23,6 +22,69 @@ def _join_position(guild: discord.Guild | None, user: discord.abc.User) -> int |
         if m.id == user.id:
             return idx
     return None
+
+
+class MenuItem(discord.ui.Item):
+    """A Menu Action Item (component 26) in an OverflowMenu. Clicking it sends an interaction like a button."""
+
+    def __init__(self, label: str, custom_id: str, callback, *, disabled: bool = False) -> None:
+        super().__init__()
+        self.label = label
+        self.custom_id = custom_id
+        self.disabled = disabled
+        self.callback = callback
+
+    @property
+    def type(self) -> discord.ComponentType:
+        return discord.enums.try_enum(discord.ComponentType, 26)
+
+    @property
+    def view(self):
+        return self._parent.view
+
+    def is_dispatchable(self) -> bool:
+        return True
+
+    def to_component_dict(self) -> dict:
+        return {"type": 26, "custom_id": self.custom_id, "label": self.label, "disabled": self.disabled}
+
+
+class OverflowMenu(discord.ui.Item):
+    """Discord's Overflow Menu (component 25): a ⋯ button that opens a menu of MenuItems.
+    Goes in an action row or a section accessory. discord.py doesn't have it yet."""
+
+    def __init__(self, items: list[MenuItem]) -> None:
+        super().__init__()
+        self.items = items
+        for item in items:
+            item._parent = self
+
+    @property
+    def type(self) -> discord.ComponentType:
+        return discord.enums.try_enum(discord.ComponentType, 25)
+
+    @property
+    def _total_count(self) -> int:
+        return 1 + len(self.items)
+
+    def _has_children(self) -> bool:
+        return True
+
+    def walk_children(self):
+        yield from self.items
+
+    def to_component_dict(self) -> dict:
+        return {"type": 25, "groups": [{"components": [i.to_component_dict() for i in self.items]}]}
+
+
+class MenuRow(discord.ui.ActionRow):
+    """An action row that also hands its OverflowMenu's items to the view (discord.py's row doesn't look inside)."""
+
+    def walk_children(self):
+        for child in self.children:
+            yield child
+            if child._has_children():
+                yield from child.walk_children()
 
 
 class UserInfoView(discord.ui.LayoutView):
@@ -147,14 +209,7 @@ class UserInfoView(discord.ui.LayoutView):
             lines.append(f"-# +{len(target_cases) - 8} more cases")
         return "\n".join(lines)
 
-    def _make_tab_button(self, tab_key: str, label: str) -> discord.ui.Button:
-        is_active = self.active_tab == tab_key
-        btn = discord.ui.Button(
-            label=label,
-            style=discord.ButtonStyle.success if is_active else discord.ButtonStyle.secondary,
-            disabled=is_active,
-        )
-
+    def _make_tab_item(self, tab_key: str, label: str) -> MenuItem:
         async def _callback(interaction: discord.Interaction):
             if interaction.user.id != self.author_id:
                 return await interaction.response.send_message(
@@ -173,21 +228,11 @@ class UserInfoView(discord.ui.LayoutView):
             self._render()
             await interaction.response.edit_message(view=self)
 
-        btn.callback = _callback
-        return btn
+        return MenuItem(label, f"userinfo:{tab_key}", _callback, disabled=self.active_tab == tab_key)
 
     def _render(self) -> None:
         self.clear_items()
         container = discord.ui.Container(accent_colour=self.accent_colour)
-
-        row = discord.ui.ActionRow(
-            self._make_tab_button("info", "Info"),
-            self._make_tab_button("level", "Level"),
-            self._make_tab_button("names", "Names"),
-        )
-        if self.show_history:
-            row.add_item(self._make_tab_button("history", "History"))
-        container.add_item(row)
 
         section = discord.ui.Section(
             discord.ui.TextDisplay(self._header_text()),
@@ -197,6 +242,15 @@ class UserInfoView(discord.ui.LayoutView):
         container.add_item(discord.ui.Separator())
         container.add_item(discord.ui.TextDisplay(self.body_text))
         container.add_item(discord.ui.TextDisplay(self._footer_text()))
+
+        items = [
+            self._make_tab_item("info", "Info"),
+            self._make_tab_item("level", "Level"),
+            self._make_tab_item("names", "Names"),
+        ]
+        if self.show_history:
+            items.append(self._make_tab_item("history", "History"))
+        container.add_item(MenuRow(OverflowMenu(items)))
 
         self.add_item(container)
 
@@ -209,8 +263,8 @@ class Whois(commands.Cog):
         name="userinfo",
         aliases=["whois", "ui"],
         description="View information about a member or yourself",
-        syntax="/user info (user)",
-        example="/user info bob",
+        syntax="/userinfo (user)",
+        example="/userinfo bob",
         permission="none",
         bot="none",
     )
@@ -233,5 +287,4 @@ class Whois(commands.Cog):
 
 async def setup(bot: commands.Bot):
     cog = Whois(bot)
-    slash.mount(bot, cog, "user", {"userinfo": "info"})
     await bot.add_cog(cog)

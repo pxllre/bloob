@@ -5,7 +5,6 @@ from discord import app_commands
 from discord.ext import commands
 from embeds.components import ALLOWED_MENTIONS, embed_items
 from embeds.views import PagedCard
-from utils import slash
 from utils.setup import hybrid
 
 
@@ -82,5 +81,4 @@ class Urban(commands.Cog):
 
 async def setup(bot: commands.Bot):
     cog = Urban(bot)
-    slash.mount(bot, cog, "utility", {"urban": "urban"})
     await bot.add_cog(cog)

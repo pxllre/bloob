@@ -238,6 +238,5 @@ class Avatar(commands.Cog):
 
 async def setup(bot: commands.Bot):
     cog = Avatar(bot)
-    slash.mount(bot, cog, "user", {"avatar": "avatar", "banner": "banner"})
     slash.mount(bot, cog, "user server", {"serveravatar": "avatar", "serverbanner": "banner"}, guild_only=True)
     await bot.add_cog(cog)
