@@ -12,18 +12,18 @@
   },
   "dependencies": {
     "@discord/embedded-app-sdk": "2.5.0",
-    "@hono/node-server": "^2.1.11",
-    "hono": "^4.13.23",
+    "@hono/node-server": "^2.1.12",
+    "hono": "^5.0.3",
     "pg": "^8.23.1",
     "vue": "^3.5.41",
-    "vue-router": "^4.6.5"
+    "vue-router": "^5.7.1"
   },
   "devDependencies": {
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "@types/pg": "^8.23.1",
     "@vitejs/plugin-vue": "^6.0.8",
-    "typescript": "^5.9.3",
-    "vite": "^8.2.1",
-    "vue-tsc": "^3.3.9"
+    "typescript": "^7.0.2",
+    "vite": "^8.4.3",
+    "vue-tsc": "^3.4.1"
   }
 }
