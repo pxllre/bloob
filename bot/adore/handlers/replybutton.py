@@ -115,7 +115,8 @@ class ReplyButton(commands.Cog):
         res = await self._poster.send(
             channel,
             username=webhook_username(member),
-            avatar_url=member.display_avatar.url,
+            # Discord downloads this when posting; a 1024px animated one can be too big and comes out blank.
+            avatar_url=member.display_avatar.replace(size=256).url,
             content=text,
             allowed_mentions=REPLY_MENTIONS,
             wait=True,

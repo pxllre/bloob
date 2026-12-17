@@ -54,7 +54,7 @@ def sanitize_username(name: str | None) -> str:
 
 def webhook_username(user: discord.Member | discord.User) -> str:
     """As :func:`sanitize_username`, for someone still in front of us."""
-    return sanitize_username(getattr(user, "name", None))
+    return sanitize_username(getattr(user, "display_name", None) or getattr(user, "name", None))
 
 
 def can_post(channel: discord.abc.GuildChannel, me: discord.Member | None) -> bool:
