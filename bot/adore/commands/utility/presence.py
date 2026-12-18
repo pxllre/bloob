@@ -20,7 +20,6 @@ from commands.security.overview import TIMEOUT, OverviewView, Panel, Setting, wa
 from discord import app_commands
 from discord.ext import commands
 from discord.utils import escape_markdown
-from embeds.components import text_card
 from services.status_site import NotLinked, SiteError, StatusSite
 from utils.constants import SUPPORT_INVITE_URL, WEBSITE_URL, color, emote
 from utils.setup import hybrid
@@ -874,75 +873,6 @@ class PresenceStatus(commands.Cog):
             await embeds.success(ctx, f"Added **{name}** to your presets, and it's live on Discord")
         else:
             await embeds.success(ctx, f"Added **{name}** to your presets. Turn it on with **/presence presets**")
-
-    # ---- /link ------------------------------------------------------------
-
-    @hybrid.group(
-        name="link",
-        description="Connect your accounts to bloob",
-        syntax="/link (account)",
-        example="/link lastfm",
-        invoke_without_command=True,
-        permission="none",
-        bot="none",
-    )
-    @app_commands.allowed_installs(guilds=True, users=True)
-    @app_commands.allowed_contexts(guilds=True, dms=True, private_channels=True)
-    async def link(self, ctx: commands.Context):
-        return await ctx.invoke(self.bot.get_command("help"), command="link")
-
-    @link.command(
-        name="lastfm",
-        description="Connect Last.fm: your songs on your status, and scrobbles from bloob's music",
-        syntax="/link lastfm",
-        example="/link lastfm",
-        permission="none",
-        bot="none",
-    )
-    async def link_lastfm(self, ctx: commands.Context):
-        # private: whoever opens the link first and approves would connect their own Last.fm
-        await ctx.defer(ephemeral=True)
-        url = await self._call(ctx, lambda: self.site.lastfm_start(ctx.author.id))
-        if url is None:
-            return
-        await ctx.send(
-            view=LastfmLinkView(self, ctx.author.id, url),
-            ephemeral=True,
-        )
-
-
-class LastfmLinkView(discord.ui.LayoutView):
-    """/link lastfm: Last.fm's approve screen, then Done saves the account."""
-
-    def __init__(self, cog: PresenceStatus, uid: int, url: str):
-        super().__init__(timeout=900)
-        self.cog, self.uid = cog, uid
-        done = discord.ui.Button(label="Done", style=discord.ButtonStyle.secondary)
-        done.callback = self.done
-        self.add_item(
-            discord.ui.Container(
-                discord.ui.TextDisplay(
-                    "Open **Last.fm**, press **Yes, allow access**, then come back and press **Done**"
-                ),
-                discord.ui.Separator(),
-                discord.ui.ActionRow(discord.ui.Button(label="Open Last.fm", url=url), done),
-            )
-        )
-
-    async def done(self, interaction: discord.Interaction):
-        await interaction.response.defer()
-        try:
-            name = await self.cog.site.lastfm_finish(self.uid)
-        except (SiteError, NotLinked) as e:
-            text = _not_linked_text() if isinstance(e, NotLinked) else str(e)
-            return await interaction.followup.send(view=text_card(text), ephemeral=True)
-        self.stop()
-        await interaction.edit_original_response(
-            view=text_card(
-                f"Connected **{escape_markdown(name)}**. Your **lastfm** preset shows what you're listening to, "
-                "and songs you hear through bloob's music are scrobbled"
-            ),
-        )
 
 
 async def setup(bot: commands.Bot):

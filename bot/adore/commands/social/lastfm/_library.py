@@ -9,7 +9,7 @@ who-knows and crowns are database lookups instead of one Last.fm call per person
 - refresh: the cog's loop updates people who used /lastfm in the last 15 days but weren't updated
   for 48 hours.
 
-Linking on bloob.lol or with /link lastfm counts as linked too: bloob_status.users.lastfm_user is
+Linking on bloob.lol counts as linked too: bloob_status.users.lastfm_user is
 read when lastfm_users has no row, and a changed username there starts a fresh index.
 """
 
@@ -64,7 +64,7 @@ class Library:
     # ---- linking ---------------------------------------------------------------
 
     async def site_username(self, user_id: int) -> str | None:
-        """The Last.fm account connected on bloob.lol or with /link lastfm."""
+        """The Last.fm account connected on bloob.lol."""
         try:
             return await self.pg.fetchval("SELECT lastfm_user FROM bloob_status.users WHERE id = $1", str(user_id))
         except Exception:  # the status site's tables aren't there (local runs)

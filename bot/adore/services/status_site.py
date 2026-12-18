@@ -137,6 +137,17 @@ class StatusSite:
     async def template_posted(self, template_id: str, message_id: int) -> None:
         await self._feed("POST", f"/{template_id}", json={"message_id": str(message_id)})
 
+    async def next_welcome(self) -> int | None:
+        """The next new account to welcome in DMs (events/welcome_dm.py). The site gives out each one only once."""
+        url = f"{self.base}/internal/welcome/next"
+        try:
+            async with self._http().post(url) as resp:
+                resp.raise_for_status()
+                user_id = (await resp.json(content_type=None)).get("user_id")
+        except (aiohttp.ClientError, TimeoutError, ValueError) as e:
+            raise SiteError("bloob.lol didn't answer") from e
+        return int(user_id) if user_id else None
+
     async def review_template(self, template_id: str, approve: bool, by: int) -> tuple[int, dict]:
         """The review channel's Approve / Reject: (HTTP status, body). 403 = not on the team, 409 = already decided."""
         url = f"{self.base}/internal/template-review/{template_id}"
@@ -156,7 +167,7 @@ class StatusSite:
             raise SiteError("bloob.lol didn't answer") from e
 
     async def lastfm_start(self, user_id: int) -> str:
-        """Last.fm's approve screen for /link lastfm; finish with lastfm_finish once they've approved."""
+        """Last.fm's approve screen; finish with lastfm_finish once they've approved."""
         return (await self._call(user_id, "POST", "/lastfm/start", json={}))["url"]
 
     async def lastfm_finish(self, user_id: int) -> str:

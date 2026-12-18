@@ -2,8 +2,8 @@
 
 It's installed as a user app (and can be added to servers), so /presence works in DMs, group chats
 and any server, even ones bloob isn't in. It runs the same commands as the main bot
-(commands/utility/presence.py) and posts the templates channel (events/template_feed.py), with
-nothing else loaded: no database, no prefix commands, no gateway intents. Run by the `presence` compose service; off without PRESENCE_BOT_TOKEN.
+(commands/utility/presence.py), posts the templates channel (events/template_feed.py) and welcomes new
+bloob.lol accounts in DMs (events/welcome_dm.py), with nothing else loaded: no database, no prefix commands, no gateway intents. Run by the `presence` compose service; off without PRESENCE_BOT_TOKEN.
 """
 
 import asyncio
@@ -54,6 +54,7 @@ class PresenceBot(commands.Bot):
     async def setup_hook(self) -> None:
         await self.load_extension("commands.utility.presence")
         await self.load_extension("events.template_feed")  # the bloob server's templates channel
+        await self.load_extension("events.welcome_dm")  # a short DM to new bloob.lol accounts
         from events.ready import sync_global  # after the emoji swap above, like the commands
 
         synced = await sync_global(self)  # keeps the Activity's Entry Point command (it opens bloob.lol)
