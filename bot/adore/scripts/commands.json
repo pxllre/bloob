@@ -1,6 +1,6 @@
 {
-  "total_commands": 120,
-  "total_subcommands": 579,
+  "total_commands": 119,
+  "total_subcommands": 578,
   "categories": {
     "server_setup": [
       {
@@ -8293,30 +8293,6 @@
           }
         ],
         "full_name": "presence",
-        "file": "presence.py"
-      },
-      {
-        "name": "link",
-        "description": "Connect your accounts to bloob",
-        "syntax": "/link (account)",
-        "example": "/link lastfm",
-        "aliases": [],
-        "permission": "none",
-        "is_group": true,
-        "subcommands": [
-          {
-            "name": "link lastfm",
-            "description": "Connect Last.fm: your songs on your status, and scrobbles from bloob's music",
-            "syntax": "/link lastfm",
-            "example": "/link lastfm",
-            "aliases": [],
-            "permission": "none",
-            "is_group": false,
-            "subcommands": [],
-            "full_name": "link lastfm"
-          }
-        ],
-        "full_name": "link",
         "file": "presence.py"
       },
       {
