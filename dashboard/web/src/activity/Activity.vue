@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Common, DiscordSDK, Events, Orientation, patchUrlMappings, type EventPayloadData } from '@discord/embedded-app-sdk'
-import { identify } from './posthog.ts'
+import { identify, track } from './posthog.ts'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { RouterView, useRouter } from 'vue-router'
 import Player from '../components/Player.vue'
@@ -38,7 +38,10 @@ const router = useRouter()
 // whether /dashboard was just run here (its note, taken once)
 async function wantsDashboard(): Promise<boolean> {
   if (!bearer.value || !guildId.value || previewMode.value) return false
-  const mode = (await fetch(`/activity/mode?guild=${guildId.value}`, { headers: { Authorization: `Bearer ${bearer.value}` } })
+  const mode = (await fetch(`/activity/mode?guild=${guildId.value}`, {
+    headers: { Authorization: `Bearer ${bearer.value}` },
+    signal: AbortSignal.timeout(8000)
+  })
     .then((r) => r.json())
     .catch(() => null)) as { dashboard?: boolean } | null
   return !!mode?.dashboard
@@ -69,6 +72,11 @@ function openFullDashboard(token: string, guild: string) {
   })
   router.push(`/server/${guild}`)
   status.value = 'dashboard'
+}
+
+// a step that hangs (a dropped connection on a phone) ends in an error with a Try again button, not an endless spinner
+function within<T>(p: Promise<T>, ms: number, what: string): Promise<T> {
+  return Promise.race([p, new Promise<never>((_, no) => setTimeout(() => no(new Error(`${what} took too long. Try again.`)), ms))])
 }
 
 function base64Url(bytes: Uint8Array): string {
@@ -212,13 +220,19 @@ async function boot() {
     return
   }
 
+  const t0 = performance.now()
+  const times: Record<string, number> = {}
+  const mark = (step: string) => (times[step] = Math.round(performance.now() - t0))
   try {
     const clientId = await resolveClientId()
     if (!clientId) throw new Error('Activity client ID is not configured.')
 
     if (!sdk) {
       sdk = new DiscordSDK(clientId)
-      await sdk.ready()
+      await within(sdk.ready(), 20_000, 'Connecting to Discord').catch((err) => {
+        sdk = null
+        throw err
+      })
 
       onLayout = ({ layout_mode }) => {
         isPip.value = layout_mode === Common.LayoutModeTypeObject.PIP || layout_mode === Common.LayoutModeTypeObject.GRID
@@ -234,6 +248,7 @@ async function boot() {
       sdk.commands.setConfig({ use_interactive_pip: true }).catch(() => {})
     }
 
+    mark('ready')
     if (!sdk.guildId) {
       status.value = 'no_guild'
       return
@@ -241,34 +256,46 @@ async function boot() {
     guildId.value = sdk.guildId
     channelId.value = sdk.channelId
 
-    const { verifier, challenge } = await createPkce()
-    const { code } = await sdk.commands.authorize({
-      client_id: clientId,
-      response_type: 'code',
-      state: '',
-      prompt: 'none',
-      scope: ['identify', 'guilds', 'rpc.activities.write'],
-      code_challenge: challenge,
-      code_challenge_method: 'S256'
-    })
+    // Discord's code is single use: when the swap stalls or fails, ask Discord for a new one once
+    let data: { token?: string; access_token?: string } = {}
+    for (let attempt = 0; attempt < 2 && !data.token; attempt++) {
+      const { verifier, challenge } = await createPkce()
+      const { code } = await sdk.commands.authorize({
+        client_id: clientId,
+        response_type: 'code',
+        state: '',
+        prompt: 'none',
+        scope: ['identify', 'guilds', 'rpc.activities.write'],
+        code_challenge: challenge,
+        code_challenge_method: 'S256'
+      })
 
-    const res = await fetch('/activity/token', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ code, code_verifier: verifier, client_id: clientId })
-    })
-    if (!res.ok) throw new Error('Could not complete Discord sign-in.')
-    const data = (await res.json()) as { token?: string; access_token?: string }
-    if (!data.token || !data.access_token) throw new Error('Invalid sign-in response.')
+      mark('authorize')
+      const res = await fetch('/activity/token', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ code, code_verifier: verifier, client_id: clientId }),
+        signal: AbortSignal.timeout(15_000)
+      }).catch(() => null)
+      mark('token')
+      if (res?.ok) data = ((await res.json().catch(() => null)) ?? {}) as typeof data
+    }
+    if (!data.token || !data.access_token) throw new Error('Could not complete Discord sign-in.')
 
     bearer.value = data.token
-    const auth = await sdk.commands.authenticate({ access_token: data.access_token })
+    // ask whether /dashboard was just run while Discord finishes signing in, not after
+    const [auth, dashboard] = await Promise.all([
+      within(sdk.commands.authenticate({ access_token: data.access_token }), 20_000, 'Signing in'),
+      wantsDashboard()
+    ])
+    mark('signed_in')
+    track('activity_boot', { ...times, platform: sdk.platform, dashboard })
     const u = auth.user
     identify(u)
     const pic = u.avatar ? `https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.png?size=64` : `https://cdn.discordapp.com/embed/avatars/${Number((BigInt(u.id) >> 22n) % 6n)}.png`
     me.value = { name: u.global_name || u.username, avatar: `/activity/img?u=${encodeURIComponent(pic)}` }
 
-    if (await wantsDashboard()) return openFullDashboard(data.token, sdk.guildId)
+    if (dashboard) return openFullDashboard(data.token, sdk.guildId)
 
     if (sdk.channelId) {
       sdk.commands
@@ -357,7 +384,6 @@ onBeforeUnmount(() => {
       <div class="actcard">
         <img src="/logo.png" alt="" />
         <h1>Connecting to bloob…</h1>
-        <p>Signing you in and loading the music player.</p>
       </div>
     </div>
 
