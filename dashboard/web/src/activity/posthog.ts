@@ -36,8 +36,8 @@ export function identify(user: { id: string; username: string }, tries = 20): vo
   ph.identify(user.id, { username: user.username, user_id: user.id, name: `${user.username} (${user.id})` })
 }
 
-/** Sends an event once PostHog has loaded (waits up to 10s). */
-export function track(event: string, props: Record<string, unknown>, tries = 20): void {
+/** Sends an event once PostHog has loaded (waits up to a minute: slow visits matter most). */
+export function track(event: string, props: Record<string, unknown>, tries = 120): void {
   const ph = posthog()
   if (!ph?.__loaded) {
     if (tries > 0) setTimeout(() => track(event, props, tries - 1), 500)

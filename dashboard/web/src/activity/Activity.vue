@@ -30,6 +30,8 @@ const previewMode = ref(false)
 const me = ref<{ name: string; avatar: string } | null>(null)
 
 let sdk: DiscordSDK | null = null
+// Discord has finished signing this page in: its profile status and channel name work from then on
+let signedIn = false
 let onLayout: ((ev: EventPayloadData<Events.ACTIVITY_LAYOUT_MODE_UPDATE>) => void) | null = null
 let onOrientation: ((ev: EventPayloadData<Events.ORIENTATION_UPDATE>) => void) | null = null
 let restoreFetch: typeof fetch | null = null
@@ -204,6 +206,26 @@ function installPreviewStub() {
   status.value = 'ready'
 }
 
+// Discord's own sign-in, for the song on the person's profile and the voice channel's name
+async function finishSignIn(discord: DiscordSDK, accessToken: string): Promise<boolean> {
+  try {
+    await within(discord.commands.authenticate({ access_token: accessToken }), 20_000, 'Signing in')
+  } catch {
+    return false
+  }
+  signedIn = true
+  if (lastSong !== undefined) onSong(lastSong)
+  if (discord.channelId) {
+    discord.commands
+      .getChannel({ channel_id: discord.channelId })
+      .then((ch) => {
+        if (ch?.name) channelName.value = ch.name
+      })
+      .catch(() => {})
+  }
+  return true
+}
+
 async function boot() {
   status.value = 'loading'
   detail.value = ''
@@ -249,6 +271,8 @@ async function boot() {
     }
 
     mark('ready')
+    // fetched while Discord signs in, so /dashboard doesn't wait for it afterwards
+    import('../pages/Server.vue').catch(() => {})
     if (!sdk.guildId) {
       status.value = 'no_guild'
       return
@@ -257,56 +281,51 @@ async function boot() {
     channelId.value = sdk.channelId
 
     // Discord's code is single use: when the swap stalls or fails, ask Discord for a new one once
-    let data: { token?: string; access_token?: string } = {}
+    type SignIn = { token?: string; access_token?: string; dashboard?: boolean; user?: { id: string; username: string; name: string | null; avatar: string | null } }
+    let data: SignIn = {}
     for (let attempt = 0; attempt < 2 && !data.token; attempt++) {
       const { verifier, challenge } = await createPkce()
-      const { code } = await sdk.commands.authorize({
-        client_id: clientId,
-        response_type: 'code',
-        state: '',
-        prompt: 'none',
-        scope: ['identify', 'guilds', 'rpc.activities.write'],
-        code_challenge: challenge,
-        code_challenge_method: 'S256'
-      })
+      // a minute: the first time, Discord asks the person for permission here
+      const { code } = await within(
+        sdk.commands.authorize({
+          client_id: clientId,
+          response_type: 'code',
+          state: '',
+          prompt: 'none',
+          scope: ['identify', 'guilds', 'rpc.activities.write'],
+          code_challenge: challenge,
+          code_challenge_method: 'S256'
+        }),
+        60_000,
+        "Discord's permission step"
+      )
 
       mark('authorize')
       const res = await fetch('/activity/token', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ code, code_verifier: verifier, client_id: clientId }),
+        body: JSON.stringify({ code, code_verifier: verifier, client_id: clientId, guild: sdk.guildId }),
         signal: AbortSignal.timeout(15_000)
       }).catch(() => null)
       mark('token')
-      if (res?.ok) data = ((await res.json().catch(() => null)) ?? {}) as typeof data
+      if (res?.ok) data = ((await res.json().catch(() => null)) ?? {}) as SignIn
     }
-    if (!data.token || !data.access_token) throw new Error('Could not complete Discord sign-in.')
+    if (!data.token || !data.access_token || !data.user) throw new Error('Could not complete Discord sign-in.')
 
     bearer.value = data.token
-    // ask whether /dashboard was just run while Discord finishes signing in, not after
-    const [auth, dashboard] = await Promise.all([
-      within(sdk.commands.authenticate({ access_token: data.access_token }), 20_000, 'Signing in'),
-      wantsDashboard()
-    ])
-    mark('signed_in')
-    track('activity_boot', { ...times, platform: sdk.platform, dashboard })
-    const u = auth.user
-    identify(u)
+    const u = data.user
     const pic = u.avatar ? `https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.png?size=64` : `https://cdn.discordapp.com/embed/avatars/${Number((BigInt(u.id) >> 22n) % 6n)}.png`
-    me.value = { name: u.global_name || u.username, avatar: `/activity/img?u=${encodeURIComponent(pic)}` }
+    me.value = { name: u.name || u.username, avatar: `/activity/img?u=${encodeURIComponent(pic)}` }
+    identify(u)
 
-    if (dashboard) return openFullDashboard(data.token, sdk.guildId)
-
-    if (sdk.channelId) {
-      sdk.commands
-        .getChannel({ channel_id: sdk.channelId })
-        .then((ch) => {
-          if (ch?.name) channelName.value = ch.name
-        })
-        .catch(() => {})
-    }
-
-    status.value = 'ready'
+    // our own sign-in is enough to show everything; Discord's finishes behind it
+    finishSignIn(sdk, data.access_token).then((ok) => {
+      mark('signed_in')
+      track('activity_boot', { ...times, platform: sdk?.platform, dashboard: !!data.dashboard, signed_in_ok: ok })
+    })
+    if (data.dashboard) openFullDashboard(data.token, sdk.guildId)
+    else status.value = 'ready'
+    mark('shown')
   } catch (err) {
     bearer.value = null
     detail.value = err instanceof Error ? err.message : 'Something went wrong while connecting to Discord.'
@@ -318,8 +337,10 @@ async function boot() {
 type Song = { title: string; artist: string; artwork: string | null; duration: number; position: number; paused: boolean }
 let shownKey = ''
 let shownStart = 0
+let lastSong: Song | null | undefined // the latest one, shown once Discord has signed in
 function onSong(song: Song | null) {
-  if (!sdk || previewMode.value) return
+  lastSong = song
+  if (!sdk || !signedIn || previewMode.value) return
   const key = song ? `${song.title}\n${song.artist}\n${song.paused}` : ''
   const start = song && !song.paused ? Date.now() - song.position * 1000 : 0
   if (key === shownKey && Math.abs(start - shownStart) < 3000) return

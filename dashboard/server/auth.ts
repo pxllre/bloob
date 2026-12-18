@@ -1,6 +1,7 @@
 import { createCipheriv, createDecipheriv, createHash, randomBytes } from 'node:crypto'
 import { Hono, type Context } from 'hono'
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie'
+import { takeKey } from './redis.ts'
 
 // bloob's bot app, the same one bloob.lol logs in with; it's a public client, so the login uses PKCE, not a secret
 export const CLIENT_ID = process.env.STATUS_DISCORD_CLIENT_ID ?? ''
@@ -181,7 +182,7 @@ const ACTIVITY_SESSION_SECONDS = 12 * 3600
 
 // Discord Activity login: swaps the Embedded App SDK's OAuth code for a sealed Bearer token (12h)
 export async function exchangeActivityToken(c: Context) {
-  const body = await c.req.json<{ code?: unknown; code_verifier?: unknown; client_id?: unknown }>().catch(() => null)
+  const body = await c.req.json<{ code?: unknown; code_verifier?: unknown; client_id?: unknown; guild?: unknown }>().catch(() => null)
   const code = typeof body?.code === 'string' ? body.code.trim() : ''
   const verifier = typeof body?.code_verifier === 'string' ? body.code_verifier.trim() : ''
   const clientId = typeof body?.client_id === 'string' && body.client_id ? body.client_id.trim() : CLIENT_ID
@@ -228,8 +229,12 @@ export async function exchangeActivityToken(c: Context) {
       token: token.access_token,
       exp: Date.now() + ttl * 1000
     }
+    // whether /dashboard was just run here (see /activity/mode), told now to save a trip
+    const guild = typeof body?.guild === 'string' && /^\d{17,20}$/.test(body.guild) ? body.guild : ''
+    const dashboard = !!guild && (await takeKey(`activity:dashboard:${guild}:${user.id}`))
     return c.json({
       token: seal(session),
+      dashboard,
       access_token: token.access_token,
       user: { id: user.id, username: user.username, name: user.global_name, avatar: user.avatar }
     })

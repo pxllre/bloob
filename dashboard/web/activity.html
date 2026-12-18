@@ -7,7 +7,17 @@
     <link rel="icon" type="image/png" href="/logo.png" />
   </head>
   <body>
-    <div id="app"></div>
+    <!-- the loading card of Activity.vue, shown until the scripts have loaded -->
+    <div id="app">
+      <div class="actroot">
+        <div class="actstate">
+          <div class="actcard">
+            <img src="/logo.png" alt="" />
+            <h1>Connecting to bloob…</h1>
+          </div>
+        </div>
+      </div>
+    </div>
     <script type="module" src="/src/activity/main.ts"></script>
   </body>
 </html>

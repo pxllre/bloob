@@ -268,6 +268,7 @@ if (existsSync(`${DIST}/index.html`)) {
     c.header('Cache-Control', 'public, max-age=31536000, immutable')
   app.use('/assets/*', serveStatic({ root: DIST, onFound: immutable }))
   app.use('/fonts/*', serveStatic({ root: DIST, onFound: immutable }))
+  app.use('/logo.png', serveStatic({ root: DIST, onFound: (_path, c) => c.header('Cache-Control', 'public, max-age=86400') }))
   app.get('/', (c, next) => {
     if (isActivityHost(c.req.header('host')) && activityHtml) return c.html(activityHtml)
     return next()
