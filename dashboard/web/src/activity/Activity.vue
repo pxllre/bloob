@@ -4,10 +4,13 @@ import { identify, track } from './posthog.ts'
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { RouterView, useRouter } from 'vue-router'
 import Player from '../components/Player.vue'
+import { loadMe } from '../session.ts'
 
 type Status = 'loading' | 'ready' | 'dashboard' | 'no_guild' | 'forbidden' | 'auth_error'
 
 const DASHBOARD_URL = 'https://dash.bloob.lol'
+// the bloob presence app always opens the dashboard; bloob's own opens the player unless /dashboard was run
+const PRESENCE_APP_ID = '1576877882322583704'
 
 const status = ref<Status>('loading')
 const detail = ref('')
@@ -54,9 +57,10 @@ async function recheck() {
   if (status.value === 'ready' && (await wantsDashboard())) openFullDashboard(bearer.value!, guildId.value!)
 }
 
-// the whole dashboard (from /dashboard): its requests carry the Activity's token, Discord's pictures come through the
-// /cdn URL mapping (Developer Portal), and links to other sites open through Discord's "leaving Discord" prompt
-function openFullDashboard(token: string, guild: string) {
+// the whole dashboard (from /dashboard or the presence app; outside a server, the server list): its requests carry the
+// Activity's token, Discord's pictures come through the /cdn URL mapping (Developer Portal), and links to other sites
+// open through Discord's "leaving Discord" prompt
+function openFullDashboard(token: string, guild: string | null) {
   patchUrlMappings([{ prefix: '/cdn', target: 'cdn.discordapp.com' }], { patchSrcAttributes: true })
   const patched = window.fetch.bind(window)
   window.fetch = ((input: RequestInfo | URL, init?: RequestInit) => {
@@ -66,13 +70,14 @@ function openFullDashboard(token: string, guild: string) {
     headers.set('Authorization', `Bearer ${token}`)
     return patched(input, { ...init, headers })
   }) as typeof fetch
+  loadMe() // the server list shows nothing until it knows who's signed in
   document.addEventListener('click', (ev) => {
     const a = (ev.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null
     if (!a || a.origin === location.origin) return
     ev.preventDefault()
     sdk?.commands.openExternalLink({ url: a.href }).catch(() => {})
   })
-  router.push(`/server/${guild}`)
+  router.push(guild ? `/server/${guild}` : '/')
   status.value = 'dashboard'
 }
 
@@ -273,7 +278,8 @@ async function boot() {
     mark('ready')
     // fetched while Discord signs in, so /dashboard doesn't wait for it afterwards
     import('../pages/Server.vue').catch(() => {})
-    if (!sdk.guildId) {
+    const presence = clientId === PRESENCE_APP_ID
+    if (!sdk.guildId && !presence) {
       status.value = 'no_guild'
       return
     }
@@ -321,9 +327,9 @@ async function boot() {
     // our own sign-in is enough to show everything; Discord's finishes behind it
     finishSignIn(sdk, data.access_token).then((ok) => {
       mark('signed_in')
-      track('activity_boot', { ...times, platform: sdk?.platform, dashboard: !!data.dashboard, signed_in_ok: ok })
+      track('activity_boot', { ...times, platform: sdk?.platform, dashboard: presence || !!data.dashboard, signed_in_ok: ok })
     })
-    if (data.dashboard) openFullDashboard(data.token, sdk.guildId)
+    if (presence || data.dashboard) openFullDashboard(data.token, sdk.guildId)
     else status.value = 'ready'
     mark('shown')
   } catch (err) {
