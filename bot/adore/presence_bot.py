@@ -54,8 +54,10 @@ class PresenceBot(commands.Bot):
     async def setup_hook(self) -> None:
         await self.load_extension("commands.utility.presence")
         await self.load_extension("events.template_feed")  # the bloob server's templates channel
-        synced = await self.tree.sync()
-        log.info("synced %s commands: %s", len(synced), ", ".join(c.name for c in synced))
+        from events.ready import sync_global  # after the emoji swap above, like the commands
+
+        synced = await sync_global(self)  # keeps the Activity's Entry Point command (it opens activity.bloob.lol)
+        log.info("synced %s commands: %s", len(synced), ", ".join(c["name"] for c in synced))
 
     async def on_ready(self) -> None:
         log.info("bloob presence is online as %s", self.user)

@@ -86,6 +86,9 @@ async function createPkce(): Promise<{ verifier: string; challenge: string }> {
 }
 
 async function resolveClientId(): Promise<string> {
+  // Discord serves an Activity from <app id>.discordsays.com: bloob's or the bloob presence app's
+  const fromHost = /^(\d{17,20})\.discordsays\.com$/.exec(location.hostname)?.[1]
+  if (fromHost) return fromHost
   const meta = document.querySelector<HTMLMetaElement>('meta[name="discord-client-id"]')?.content?.trim()
   if (meta) return meta
   const res = await fetch('/activity/config').catch(() => null)
@@ -252,7 +255,7 @@ async function boot() {
     const res = await fetch('/activity/token', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ code, code_verifier: verifier })
+      body: JSON.stringify({ code, code_verifier: verifier, client_id: clientId })
     })
     if (!res.ok) throw new Error('Could not complete Discord sign-in.')
     const data = (await res.json()) as { token?: string; access_token?: string }
