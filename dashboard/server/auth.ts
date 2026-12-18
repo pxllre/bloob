@@ -7,12 +7,6 @@ import { takeKey } from './redis.ts'
 export const CLIENT_ID = process.env.STATUS_DISCORD_CLIENT_ID ?? ''
 // optional: only used if an Activity token exchange omits PKCE code_verifier
 const CLIENT_SECRET = (process.env.DASHBOARD_CLIENT_SECRET || process.env.STATUS_DISCORD_CLIENT_SECRET || '').trim()
-// the bloob presence app runs the same Activity; its page says which app it was opened from
-export const PRESENCE_APP_ID = (process.env.PRESENCE_APP_ID || '1576877882322583704').trim()
-const ACTIVITY_SECRETS: Record<string, string> = {
-  [CLIENT_ID]: CLIENT_SECRET,
-  [PRESENCE_APP_ID]: (process.env.PRESENCE_CLIENT_SECRET || '').trim()
-}
 // the session lives in the cookie (or Activity Bearer token) itself, encrypted with this key (64 hex characters)
 const KEY = Buffer.from(process.env.DASHBOARD_SESSION_KEY ?? '', 'hex')
 if (!CLIENT_ID || KEY.length !== 32) throw new Error('STATUS_DISCORD_CLIENT_ID and DASHBOARD_SESSION_KEY (64 hex) must be set')
@@ -182,23 +176,20 @@ const ACTIVITY_SESSION_SECONDS = 12 * 3600
 
 // Discord Activity login: swaps the Embedded App SDK's OAuth code for a sealed Bearer token (12h)
 export async function exchangeActivityToken(c: Context) {
-  const body = await c.req.json<{ code?: unknown; code_verifier?: unknown; client_id?: unknown; guild?: unknown }>().catch(() => null)
+  const body = await c.req.json<{ code?: unknown; code_verifier?: unknown; guild?: unknown }>().catch(() => null)
   const code = typeof body?.code === 'string' ? body.code.trim() : ''
   const verifier = typeof body?.code_verifier === 'string' ? body.code_verifier.trim() : ''
-  const clientId = typeof body?.client_id === 'string' && body.client_id ? body.client_id.trim() : CLIENT_ID
-  if (!Object.hasOwn(ACTIVITY_SECRETS, clientId)) return c.json({ error: 'unknown_client' }, 400)
-  const secret = ACTIVITY_SECRETS[clientId]
   if (!code) return c.json({ error: 'missing_code' }, 400)
-  if (!verifier && !secret) return c.json({ error: 'missing_verifier' }, 400)
+  if (!verifier && !CLIENT_SECRET) return c.json({ error: 'missing_verifier' }, 400)
 
   try {
     const params = new URLSearchParams({
       grant_type: 'authorization_code',
       code,
-      client_id: clientId
+      client_id: CLIENT_ID
     })
     if (verifier) params.set('code_verifier', verifier)
-    if (secret) params.set('client_secret', secret)
+    if (CLIENT_SECRET) params.set('client_secret', CLIENT_SECRET)
 
     const tokenRes = await fetch(`${API}/oauth2/token`, {
       method: 'POST',

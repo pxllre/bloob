@@ -9,8 +9,6 @@ import { loadMe } from '../session.ts'
 type Status = 'loading' | 'ready' | 'dashboard' | 'no_guild' | 'forbidden' | 'auth_error'
 
 const DASHBOARD_URL = 'https://dash.bloob.lol'
-// the bloob presence app always opens the dashboard; bloob's own opens the player unless /dashboard was run
-const PRESENCE_APP_ID = '1576877882322583704'
 
 const status = ref<Status>('loading')
 const detail = ref('')
@@ -57,10 +55,9 @@ async function recheck() {
   if (status.value === 'ready' && (await wantsDashboard())) openFullDashboard(bearer.value!, guildId.value!)
 }
 
-// the whole dashboard (from /dashboard or the presence app; outside a server, the server list): its requests carry the
-// Activity's token, Discord's pictures come through the /cdn URL mapping (Developer Portal), and links to other sites
-// open through Discord's "leaving Discord" prompt
-function openFullDashboard(token: string, guild: string | null) {
+// the whole dashboard (from /dashboard): its requests carry the Activity's token, Discord's pictures come through the
+// /cdn URL mapping (Developer Portal), and links to other sites open through Discord's "leaving Discord" prompt
+function openFullDashboard(token: string, guild: string) {
   patchUrlMappings([{ prefix: '/cdn', target: 'cdn.discordapp.com' }], { patchSrcAttributes: true })
   const patched = window.fetch.bind(window)
   window.fetch = ((input: RequestInfo | URL, init?: RequestInit) => {
@@ -77,7 +74,7 @@ function openFullDashboard(token: string, guild: string | null) {
     ev.preventDefault()
     sdk?.commands.openExternalLink({ url: a.href }).catch(() => {})
   })
-  router.push(guild ? `/server/${guild}` : '/')
+  router.push(`/server/${guild}`)
   status.value = 'dashboard'
 }
 
@@ -101,9 +98,6 @@ async function createPkce(): Promise<{ verifier: string; challenge: string }> {
 }
 
 async function resolveClientId(): Promise<string> {
-  // Discord serves an Activity from <app id>.discordsays.com: bloob's or the bloob presence app's
-  const fromHost = /^(\d{17,20})\.discordsays\.com$/.exec(location.hostname)?.[1]
-  if (fromHost) return fromHost
   const meta = document.querySelector<HTMLMetaElement>('meta[name="discord-client-id"]')?.content?.trim()
   if (meta) return meta
   const res = await fetch('/activity/config').catch(() => null)
@@ -278,8 +272,7 @@ async function boot() {
     mark('ready')
     // fetched while Discord signs in, so /dashboard doesn't wait for it afterwards
     import('../pages/Server.vue').catch(() => {})
-    const presence = clientId === PRESENCE_APP_ID
-    if (!sdk.guildId && !presence) {
+    if (!sdk.guildId) {
       status.value = 'no_guild'
       return
     }
@@ -310,7 +303,7 @@ async function boot() {
       const res = await fetch('/activity/token', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ code, code_verifier: verifier, client_id: clientId, guild: sdk.guildId }),
+        body: JSON.stringify({ code, code_verifier: verifier, guild: sdk.guildId }),
         signal: AbortSignal.timeout(15_000)
       }).catch(() => null)
       mark('token')
@@ -327,9 +320,9 @@ async function boot() {
     // our own sign-in is enough to show everything; Discord's finishes behind it
     finishSignIn(sdk, data.access_token).then((ok) => {
       mark('signed_in')
-      track('activity_boot', { ...times, platform: sdk?.platform, dashboard: presence || !!data.dashboard, signed_in_ok: ok })
+      track('activity_boot', { ...times, platform: sdk?.platform, dashboard: !!data.dashboard, signed_in_ok: ok })
     })
-    if (presence || data.dashboard) openFullDashboard(data.token, sdk.guildId)
+    if (data.dashboard) openFullDashboard(data.token, sdk.guildId)
     else status.value = 'ready'
     mark('shown')
   } catch (err) {
